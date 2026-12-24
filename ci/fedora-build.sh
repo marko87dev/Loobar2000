@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -eu
+
 export FOOYIN_DIR=$PWD
 BUILD_CCACHE="${BUILD_CCACHE:-ON}"
 BUILD_PCH="${BUILD_PCH:-ON}"

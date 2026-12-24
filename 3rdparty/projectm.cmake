@@ -25,10 +25,17 @@ function(setup_projectm)
     set(ENABLE_SDL_UI OFF)
     set(ENABLE_SYSTEM_PROJECTM_EVAL OFF)
 
+    set(projectm_version 4.1.7)
+    # The projectM version header reads the top-level CMake version variables.
+    set(CMAKE_PROJECT_VERSION "${projectm_version}")
+    string(REPLACE "." ";" projectm_version_parts "${projectm_version}")
+    list(POP_FRONT projectm_version_parts CMAKE_PROJECT_VERSION_MAJOR CMAKE_PROJECT_VERSION_MINOR
+         CMAKE_PROJECT_VERSION_PATCH)
+
     FetchContent_Declare(
         projectm
         GIT_REPOSITORY https://github.com/projectM-visualizer/projectm.git
-        GIT_TAG v4.1.7
+        GIT_TAG v${projectm_version}
         GIT_SHALLOW TRUE
         GIT_SUBMODULES_RECURSE TRUE EXCLUDE_FROM_ALL
     )

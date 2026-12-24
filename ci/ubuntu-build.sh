@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -euo pipefail
+
 BUILD_CCACHE="${BUILD_CCACHE:-ON}"
 BUILD_PCH="${BUILD_PCH:-ON}"
 INSTALL_HEADERS="${INSTALL_HEADERS:-OFF}"
