@@ -25,7 +25,7 @@ cd build
 
 cpack_args=(-G DEB)
 if [ "$INSTALL_HEADERS" = "ON" ]; then
-  cpack_args+=(-D "CPACK_INSTALL_CMAKE_PROJECTS=$PWD;fooyin;fooyin;/")
+  cpack_args+=(-D "CPACK_INSTALL_CMAKE_PROJECTS=$PWD;loobar2000;fooyin;/")
 fi
 cpack "${cpack_args[@]}"
 

@@ -105,7 +105,7 @@ FileMenu::FileMenu(ActionManager* actionManager, QObject* parent)
 
     auto* quit = new QAction(tr("&Quit"), this);
     Gui::setThemeIcon(quit, Constants::Icons::Quit);
-    quit->setStatusTip(tr("Quit fooyin"));
+    quit->setStatusTip(tr("Quit %1").arg(QCoreApplication::applicationName()));
     auto* quitCommand = m_actionManager->registerAction(quit, Constants::Actions::Exit);
     quitCommand->setCategories(fileCategory);
     quitCommand->setDefaultShortcut(QKeySequence::Quit);

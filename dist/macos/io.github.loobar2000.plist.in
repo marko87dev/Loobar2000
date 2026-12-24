@@ -6,7 +6,7 @@
     <string>@PROJECT_NAME@</string>
 
     <key>CFBundleIdentifier</key>
-    <string>org.fooyin.fooyin</string>
+    <string>io.github.loobar2000</string>
 
     <key>CFBundleName</key>
     <string>@PROJECT_NAME@</string>
@@ -24,7 +24,7 @@
     <string>APPL</string>
 
     <key>CFBundleIconFile</key>
-    <string>fooyin.icns</string>
+    <string>loobar2000.icns</string>
 
     <key>CFBundleSignature</key>
     <string>????</string>
@@ -82,7 +82,7 @@
     <array>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>org.fooyin.audio</string>
+            <string>io.github.loobar2000.audio</string>
             <key>UTTypeDescription</key>
             <string>Audio File</string>
             <key>UTTypeConformsTo</key>

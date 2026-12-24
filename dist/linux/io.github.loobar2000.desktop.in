@@ -1,16 +1,16 @@
 [Desktop Entry]
-Name=fooyin
+Name=loobar2000
 Type=Application
-GenericName=fooyin Music Player
+GenericName=Music Player
 Comment=Manage and play your local music collection
 Comment[cs]=Spravuj a přehrávej svou lokální hudební kolekci
 Comment[ru]=Организация и воспроизведение вашей локальной фонотеки
 Comment[sv]=Hantera och spela din lokala musiksamling
-Exec=fooyin %F
-TryExec=fooyin
-Icon=org.fooyin.fooyin
+Exec=loobar2000 %F
+TryExec=loobar2000
+Icon=io.github.loobar2000
 Terminal=false
 Categories=AudioVideo;Player;Qt;Audio;
 MimeType=@FOOYIN_MIMETYPES@
 StartupNotify=false
-StartupWMClass=fooyin
+StartupWMClass=loobar2000

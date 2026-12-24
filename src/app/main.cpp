@@ -237,9 +237,9 @@ int main(int argc, char** argv)
     Q_INIT_RESOURCE(data);
     Q_INIT_RESOURCE(icons);
 
-    QCoreApplication::setApplicationName(u"fooyin"_s);
+    QCoreApplication::setApplicationName(QStringLiteral(APPLICATION_NAME));
     QCoreApplication::setApplicationVersion(QStringLiteral(VERSION));
-    QGuiApplication::setDesktopFileName(u"org.fooyin.fooyin"_s);
+    QGuiApplication::setDesktopFileName(QStringLiteral(APPLICATION_DESKTOP_ID));
     QGuiApplication::setQuitOnLastWindowClosed(false);
 
 #ifdef Q_OS_WIN
@@ -255,7 +255,7 @@ int main(int argc, char** argv)
 
         if(commandLine.empty()) {
             QLoggingCategory log{"Main"};
-            qCInfo(log) << "fooyin already running";
+            qCInfo(log) << APPLICATION_NAME " already running";
             instance.sendMessage({});
         }
         else {

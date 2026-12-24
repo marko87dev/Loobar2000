@@ -20,6 +20,8 @@
 #pragma once
 
 namespace Fooyin {
+#define APPLICATION_NAME "${PROJECT_NAME}"
+#define APPLICATION_DESKTOP_ID "io.github.loobar2000"
 #define VERSION "${FOOYIN_VERSION}"
 #define VERSION_MAJOR "${FOOYIN_VERSION_MAJOR}"
 #define VERSION_MINOR "${FOOYIN_VERSION_MINOR}"

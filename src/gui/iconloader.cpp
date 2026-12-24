@@ -169,10 +169,13 @@ QIcon applicationIcon()
         }
     }
 
+    if(state.option != ApplicationIconOption::Typographic) {
+        return QIcon{u":/icons/512-loobar2000.png"_s};
+    }
+
     QIcon icon;
-    const QString suffix = state.option == ApplicationIconOption::Typographic ? u"-typographic"_s : QString{};
     for(const int size : {16, 22, 32, 48, 64, 128, 256, 512}) {
-        icon.addFile(u":/icons/%1-fooyin%2.png"_s.arg(size).arg(suffix), QSize{size, size});
+        icon.addFile(u":/icons/%1-fooyin-typographic.png"_s.arg(size), QSize{size, size});
     }
     return icon;
 }

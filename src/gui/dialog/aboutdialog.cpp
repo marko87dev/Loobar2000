@@ -51,11 +51,12 @@ QString copyright()
 {
     return u"Copyright © 2022–2026, Luke Taylor. All rights reserved.<br/>"
            "<br/>"
-           "%1 is free software released under GPL. The source code is available on %2<br/>"
+           "%1 is free software released under GPL and is based on %2<br/>"
            "<br/>"
            "You should have received a copy of the GNU General Public License along with this program. If "
            "not, see "
-           "%3"_s.arg("fooyin"_L1, R"(<a href="https://github.com/fooyin/fooyin">GitHub</a>.)"_L1,
+           "%3"_s.arg(QCoreApplication::applicationName(),
+                      R"(<a href="https://github.com/fooyin/fooyin">Fooyin</a>.)"_L1,
                       R"(<a href="http://www.gnu.org/licenses">http://www.gnu.org/licenses</a>.)"_L1);
 }
 
@@ -70,7 +71,7 @@ QString description()
     return u"<h3>%1</h3>"
            "Version: %2<br/>"
            "%3<br/>"
-           "<br/>"_s.arg("fooyin"_L1, QCoreApplication::applicationVersion(), qtVersion());
+           "<br/>"_s.arg(QCoreApplication::applicationName(), QCoreApplication::applicationVersion(), qtVersion());
 }
 } // namespace
 
@@ -79,7 +80,7 @@ AboutDialog::AboutDialog(QWidget* parent)
     : QDialog{parent}
     , m_icon{new QLabel(this)}
 {
-    setWindowTitle(tr("About fooyin"));
+    setWindowTitle(tr("About %1").arg(QCoreApplication::applicationName()));
     auto* layout = new QGridLayout(this);
     layout->setSizeConstraint(QLayout::SetFixedSize);
 

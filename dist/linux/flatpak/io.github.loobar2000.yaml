@@ -1,11 +1,10 @@
-# Keep this manifest in sync with https://github.com/flathub/org.fooyin.fooyin
-# The fooyin source is intentionally a local directory so CI builds the commit instead of the pinned release
+# Build the current checkout as a local Flatpak bundle.
 
-app-id: org.fooyin.fooyin
+app-id: io.github.loobar2000
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
-command: fooyin-wrapper
+command: loobar2000-wrapper
 finish-args:
   - --device=all # Needed for access to CD/DVD drives
   - --filesystem=xdg-download
@@ -16,7 +15,7 @@ finish-args:
   - --filesystem=/mnt
   - --filesystem=/media
   - --filesystem=/run/media
-  - --own-name=org.mpris.MediaPlayer2.fooyin
+  - --own-name=org.mpris.MediaPlayer2.loobar2000
   - --share=ipc
   - --share=network
   - --socket=fallback-x11
@@ -117,9 +116,9 @@ modules:
   - name: wrapper
     buildsystem: simple
     build-commands:
-      - install -Dm755 fooyin-wrapper /app/bin/fooyin-wrapper
-      - desktop-file-edit --set-key=Exec --set-value='/app/bin/fooyin-wrapper %F'
-        /app/share/applications/org.fooyin.fooyin.desktop
+      - install -Dm755 loobar2000-wrapper /app/bin/loobar2000-wrapper
+      - desktop-file-edit --set-key=Exec --set-value='/app/bin/loobar2000-wrapper %F'
+        /app/share/applications/io.github.loobar2000.desktop
     sources:
       - type: file
-        path: fooyin-wrapper
+        path: loobar2000-wrapper

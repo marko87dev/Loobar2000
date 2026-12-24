@@ -1,0 +1,67 @@
+# Matrice de parité
+
+Chaque ligne correspond à un comportement à spécifier et à valider. **Hérité** signifie que Fooyin présente déjà une base d'après le code ou sa documentation. **Partiel** indique un socle proche et des écarts à mesurer. **À observer** signifie que le besoin, l'écart ou le support exact doit être confirmé. **À développer** indique un besoin retenu du projet. Aucun statut ne vaut résultat d'exécution.
+
+Les phases sont décrites dans le [plan](PLAN.md). Les lignes se déclinent par Linux x86-64, Windows x86-64 et macOS ARM64. Les comportements propres à un OS sont comparés à un équivalent concret et leur limite doit figurer dans le rapport. Versionner ensuite les cas en sous-identifiants, par exemple `A03.01` pour une transition FLAC–FLAC de même format.
+
+| ID | Capacité à préserver | Point de départ | Phase | Preuve de parité attendue |
+|---|---|---|---|---|
+| A01 | PCM, formats lossless, lossy et conteneurs natifs | Hérité | P2 | Une ligne par codec/conteneur et combinaison significative, seek et métadonnées inclus. |
+| A02 | Formats rares, FFmpeg configurable, Speex et décodeurs externes | Partiel | P2/P6 | Priorités, mapping extensions, codec indisponible, reprise après erreur et inventaire par build. |
+| A03 | Gapless, priming/padding, crossfades et transitions | Hérité | P2 | Nombre de frames exact, frontière sans duplication, fades et renégociation documentés. |
+| A04 | PCM transparent, sortie partagée/directe, volume et buffers | Partiel | P2 | Formats déclarés et négociés, capture PCM, fallback explicitement choisi. |
+| A05 | Seek, pause, stop, reprise et commandes simultanées | Hérité | P2 | Table de séquences avec positions, notifications et chronologie reproductibles. |
+| A06 | Répétition, shuffle, aléatoire et arrêt après piste | Hérité | P2 | Suite attendue sur piste, album, playlist, queue et redémarrage. |
+| A07 | DSD, DSF/DFF, SACD, DoP et multicanal | Partiel | P2/P6 | Inventorier et vérifier séparément décodage, sous-pistes, sortie et périphériques. |
+| A08 | ReplayGain piste/album, préamp, crêtes, écrêtage | Hérité | P2 | Captures par mode, tags manquants, gain réel et volume unité vérifiés. |
+| A09 | Scanner ReplayGain par piste/album, modes et écriture | Partiel | P2/P5 | Mesures et tags comparés selon mode, formats et métadonnées existantes. |
+| A10 | Chaînes DSP, presets, EQ, resampling, canaux et tempo | Hérité | P2/P3 | Restaurer l'ordre, les paramètres, les taux et l'état sur lecture/conversion. |
+| A11 | VST, Audio Units et DSP externes | À observer | P6 | Hôte ou équivalent testé sur effets libres représentatifs, erreurs et latence comprises. |
+| A12 | Informations de sortie, dispositif et panne au changement | Partiel | P2 | Historique source/graphe/périphérique et reprise testée avec unplug et changement de taux. |
+| D01 | Bibliothèque, dossiers surveillés, exclusions, scan et relocalisation | Hérité | P4 | Échantillons 10k/100k/500k entrées, scan incrémental, disque démonté, renommages. |
+| D02 | Arbres de bibliothèque, filtres, regroupements et recherche | Hérité | P3/P4 | Même sélection sur tags multiples, Unicode, chemins et filtre composé. |
+| D03 | Playlists standard, onglets, ordre, doublons et tri | Hérité | P4 | Sauvegarde/rechargement et import sans changement d'ordre ni fusion. |
+| D04 | Autoplaylists, requêtes, tri et actualisation | Hérité | P3/P4 | Compter les résultats lorsque tags et règles évoluent. Comparer les requêtes référentes. |
+| D05 | File d'attente et position de lecture | Hérité | P4 | Ordre, priorité et état cohérents après réorganisation, arrêt et restauration. |
+| D06 | M3U/M3U8/PLS, CUE et sous-pistes | Partiel | P4 | Matrice lecture/écriture par format, chemins relatifs/UNC et round-trip. Import des directives `#foo-subsongs` et export de la sélection CUE numérotée. La validation croisée avec un export de foobar2000 et les cas CUE sans numéro restent ouverts. |
+| D07 | Playlists FPL et bibliothèques/profils foobar2000 | À observer | P4 | Échantillons par version, support exact ou export intermédiaire et bilan d'éléments. |
+| D08 | Statistiques, historique, notes et dates de lecture | Partiel | P4 | Contrats de comptage, import documenté et conservation des identités. |
+| D09 | Chapitres, archives, cue intégré et liens vers sous-pistes | Partiel | P4 | Identifiants stables, ordre, durées et résolution après déplacement. |
+| T01 | Édition unitaire et par lot, champs libres et multivalués | Hérité | P5 | Lire-écrire-relire sur ID3, Vorbis, MP4, APE et formats couverts. |
+| T02 | Tags historiques, champs inconnus, encodages, propriétés | Partiel | P5 | Préserver audio et champs non visés, détecter les pertes avant écriture. |
+| T03 | Tags depuis chemins, Quick Tagger et traitement de casse | Hérité | P5 | Captures de remplacement, correspondance noms/valeurs et application en lot. |
+| T04 | Pochettes embarquées/externes, rôles, recherche et affichage | Hérité | P3/P5 | Conserver rôles, ordre de recherche, fallback, résolution et données existantes. |
+| T05 | Métadonnées en ligne et appariement | Partiel | P5 | Jeux de réponses enregistrés, édition avant application, erreur et limites de fournisseur. |
+| T06 | Renommer, copier, déplacer, prévisualiser et mettre à jour les chemins | Hérité | P5 | Collision, disque plein, montage distant, annulation et restauration. |
+| T07 | Intégrité de fichier et comparaison PCM | Partiel | P5 | Cas identiques, différents, lecture incomplète et pistes à fréquences incompatibles. |
+| C01 | Convertisseur et presets, par piste/joint/chapitres | Hérité | P5 | Sortie valide, tags, chapitres, CUE et réapplication du même profil. |
+| C02 | Encodage externe, arguments, reprise et diagnostics | Partiel | P5 | Matrice codecs et CLI, espaces/Unicode, annulation et isolation des fichiers temporaires. |
+| C03 | DSP/ReplayGain en conversion, traitements après export | Partiel | P5 | Vérifier le pipeline exporté, les échecs par lot et leur visibilité. |
+| C04 | Import/export des réglages de conversion 2.26 | À observer | P4/P5 | Presets INI témoins avec champs hérités, inconnus, paramètres et actions portables. |
+| C05 | CD audio, extraction sécurisée, offsets et AccurateRip | Partiel | P5 | Fixtures CD et validation physique Linux, Windows et Mac selon lecteur. |
+| C06 | Métadonnées CD, CUE/log d'extraction et outils CD tiers | Partiel | P5/P6 | Disc ID, pistes, préaccentuation, index/silences si exposés, rapports et erreurs. |
+| U01 | Panneaux, conteneurs, splitters, onglets et mode édition | Hérité | P3 | Reconstruire trois layouts de complexité croissante et restaurer l'arborescence. |
+| U02 | Presets, import/export de layouts et composants absents | Partiel | P3/P4 | Round-trip, version de profil, valeurs inconnues et placeholders récupérables. |
+| U03 | Colonnes, groupes, tris, menus, actions et barres d'outils | Partiel | P3 | Workflows Default UI et Columns UI reproduits avec identité visuelle propre. |
+| U04 | Title Formatting, variables, fonctions et échappements | Partiel | P3 | Catalogue des champs et fonctions, jeux entrée/sortie par contexte. |
+| U05 | Recherche avancée et syntaxe des autoplaylists | Partiel | P3 | Précédence, opérateurs, casse, dates et champs manquants sur même collection. |
+| U06 | Thèmes, couleurs, photos, polices, espacement, densité et DPI | Hérité | P3 | Préréglages et thème custom, rendu et mise à l'échelle sur trois OS. |
+| U07 | Panneaux JavaScript, events et API UI | Partiel | P3/P6 | Événements et peinture, exemples portés, permissions et erreurs traçables. |
+| U08 | Spectre, spectrogramme, oscilloscope, VU, waveform et presets | Hérité | P3/P6 | Comportement pause, changement de taux et disponibilité par build. |
+| U09 | Paroles, LRC, synchronisation, édition et recherche | Hérité | P3/P6 | Import/export horodaté, recherche explicite et stockage local. |
+| U10 | Raccourcis locaux/globaux et accessibilité | Partiel | P3/P7 | Clavier seul, lecteurs d'écran, commandes natives, Wayland et localisations. |
+| N01 | HTTP(S), radios, HLS, annuaire, métadonnées ICY | Partiel | P6 | Flux long/local et live, changement de format, redirection et reconnexion. |
+| N02 | SMB/WebDAV et sources réseau dans la bibliothèque | À observer | P6 | Lecture/seek, montage, identifiants, reconnexion, URL et scan distant. |
+| N03 | UPnP serveur, contrôleur, renderer, Play on et discovery | À observer | P6 | Matrice des rôles et appareils tiers, playlists, lecture et métadonnées. |
+| N04 | CLI, médias système, notifications, inhibition et scrobbling | Partiel | P1/P6 | Commandes depuis une autre instance, intégration par OS et opt-in réseau. |
+| E01 | Écosystème de plugins et SDK de services, widgets et formats | Hérité | P6 | Exemples compilés par OS, gestion d'erreur, installation et versions SDK. |
+| E02 | Portage de composants Windows/Mac tiers | À observer | P6 | Répertoire par composant, couverture d'API et alternative testée. |
+| E03 | Installation/suppression, mode sûr, rollback et diagnostics | Partiel | P1/P6 | Plugin incompatible, échec de démarrage, restauration et rapport utilisable. |
+| R01 | Identité, paquet, associations, chemins de profil et cohabitation | À développer | P1/P7 | Installer à côté de Fooyin et foobar2000, vérifier dossiers et associations. |
+| R02 | Mode portable, export de profil et sauvegarde/restauration | Partiel | P1/P4/P7 | Migration entre OS, profils isolés, reprise après import interrompu. |
+| R03 | Localisation, ergonomie et documentation | Partiel | P7 | FR/EN, navigation clavier, documentation de migration et de dépannage. |
+| R04 | Démarrage, consommation, robustesse et livraison | Partiel | P0/P7 | Build propre, CTest, corpus, perf enregistrée, installer/lancer/migrer/désinstaller. |
+
+## Consignation d'une validation
+
+Pour chaque sous-cas, consigner version foobar2000, options et extensions, version loobar2000, OS et backend, fixture et provenance, étapes, résultat attendu et observé, statut et lien vers la preuve. Statuts de résultat : **à inventorier**, **spécifié**, **implémenté**, **vérifié**, **équivalent documenté**, **bloqué**. Conserver un cas ouvert lorsque seul un sous-ensemble des architectures, formats ou dialectes a été validé.

@@ -4,7 +4,7 @@
 #include <winver.h>
 #include <ntdef.h>
 
-IDI_ICON1 ICON "@PROJECT_SOURCE_DIR@/data/icons/fooyin.ico"
+IDI_ICON1 ICON "@PROJECT_SOURCE_DIR@/data/icons/loobar2000.ico"
 
 VS_VERSION_INFO VERSIONINFO
     FILEVERSION             @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
@@ -17,7 +17,7 @@ VS_VERSION_INFO VERSIONINFO
             VALUE "Comments",         "https://github.com/fooyin/fooyin"
             VALUE "FileDescription",  "@PROJECT_DESCRIPTION@"
             VALUE "FileVersion",      "@PROJECT_VERSION@"
-            VALUE "InternalName",     "@PROJECT_VERSION@"
+            VALUE "InternalName",     "@PROJECT_NAME@"
             VALUE "LegalCopyright",   "GPL-3.0-or-later license"
             VALUE "OriginalFilename", "@PROJECT_NAME@.exe"
             VALUE "ProductName",      "@PROJECT_NAME@ - @PROJECT_DESCRIPTION@"

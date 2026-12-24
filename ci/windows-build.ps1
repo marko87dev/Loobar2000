@@ -40,7 +40,7 @@ if ($BUILD_CCACHE -eq "ON" -and (Get-Command ccache -ErrorAction SilentlyContinu
 
 if ($BUILD_TESTS -eq "ON") {
     Write-Host "Running tests in $BUILD_DIR..."
-    & ctest --test-dir "$BUILD_DIR/tests" --build-config Release --output-on-failure
+    & ctest --test-dir "$BUILD_DIR" --build-config Release --output-on-failure
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Tests failed with exit code $LASTEXITCODE."
         exit $LASTEXITCODE

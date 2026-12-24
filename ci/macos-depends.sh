@@ -12,6 +12,7 @@ brew install \
     ccache \
     ninja \
     glm \
+    googletest \
     qt \
     taglib \
     ffmpeg \

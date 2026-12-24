@@ -49,12 +49,12 @@ elseif(UNIX)
     )
 
     install(
-        FILES "${CMAKE_BINARY_DIR}/dist/linux/org.fooyin.fooyin.desktop"
+        FILES "${CMAKE_BINARY_DIR}/dist/linux/io.github.loobar2000.desktop"
         DESTINATION ${XDG_APPS_INSTALL_DIR}
         COMPONENT fooyin
     )
     install(
-        FILES "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/org.fooyin.fooyin.metainfo.xml"
+        FILES "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/io.github.loobar2000.metainfo.xml"
         DESTINATION ${APPDATA_INSTALL_DIR}
         COMPONENT fooyin
     )
@@ -72,19 +72,12 @@ elseif(UNIX)
     )
     foreach(SIZE ${ICON_SIZE})
         install(
-            FILES ${ICON_SRC_PATH}/${SIZE}-fooyin.png
+            FILES ${ICON_SRC_PATH}/${SIZE}-loobar2000.png
             DESTINATION ${ICON_INSTALL_DIR}/hicolor/${SIZE}x${SIZE}/apps
-            RENAME org.fooyin.fooyin.png
+            RENAME io.github.loobar2000.png
             COMPONENT fooyin
         )
     endforeach(SIZE)
-
-    install(
-        FILES ${ICON_SRC_PATH}/sc-fooyin.svg
-        DESTINATION ${ICON_INSTALL_DIR}/hicolor/scalable/apps
-        RENAME org.fooyin.fooyin.svg
-        COMPONENT fooyin
-    )
 
     install(FILES ${TRANSLATIONS} DESTINATION ${TRANSLATION_INSTALL_DIR})
 endif()

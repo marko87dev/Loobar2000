@@ -21,6 +21,7 @@
 
 #include <QDBusConnection>
 #include <QDBusPendingReply>
+#include <QGuiApplication>
 #include <QVariant>
 
 using namespace Qt::StringLiterals;
@@ -29,7 +30,6 @@ constexpr auto PortalDbusService    = "org.freedesktop.portal.Desktop";
 constexpr auto PortalDbusPath       = "/org/freedesktop/portal/desktop";
 constexpr auto PortalDbusInterface  = "org.freedesktop.portal.Notification";
 constexpr auto PortalNotificationId = "track-change";
-constexpr auto NotificationIconName = "org.fooyin.fooyin";
 constexpr int DefaultTimeoutMs      = 5000;
 
 namespace {
@@ -38,7 +38,7 @@ QVariantMap makePortalNotification(const Fooyin::Notify::NotificationRequest& re
     QVariantMap notification{
         {u"title"_s, request.title},
         {u"body"_s, request.body},
-        {u"icon"_s, QString::fromLatin1(NotificationIconName)},
+        {u"icon"_s, QGuiApplication::desktopFileName()},
     };
 
     return notification;

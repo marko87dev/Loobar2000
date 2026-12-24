@@ -1,3 +1,11 @@
+# loobar2000
+
+loobar2000 is a Fooyin fork developing a customisable Hi-Fi player for Linux x86-64, Windows x86-64 and Apple Silicon macOS. Foobar2000 is the behavioural reference for migration and feature parity.
+
+[Build instructions](BUILD.md) · [Project memory](MEMORY.MD) · [Parity matrix](docs/loobar2000/PARITE.md) · [Development plan](docs/loobar2000/PLAN.md)
+
+The original Fooyin project and its documentation are credited below.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="data/icons/logo-dark.svg">

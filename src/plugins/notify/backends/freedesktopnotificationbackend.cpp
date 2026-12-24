@@ -26,7 +26,6 @@ using namespace Qt::StringLiterals;
 
 constexpr auto FreedesktopDbusService = "org.freedesktop.Notifications";
 constexpr auto FreedesktopDbusPath    = "/org/freedesktop/Notifications";
-constexpr auto NotificationIconName   = "org.fooyin.fooyin";
 constexpr auto DefaultTimeoutMs       = 5000;
 
 namespace Fooyin::Notify {
@@ -102,7 +101,7 @@ void FreedesktopNotificationBackend::sendNotification(const NotificationRequest&
 
     auto* watcher
         = new QDBusPendingCallWatcher(m_notifications->Notify(QApplication::applicationDisplayName(), replacesId,
-                                                              QString::fromLatin1(NotificationIconName), request.title,
+                                                              QApplication::desktopFileName(), request.title,
                                                               request.body, actions, hints, request.timeoutMs),
                                       this);
     QObject::connect(watcher, &QDBusPendingCallWatcher::finished, this,

@@ -49,7 +49,7 @@ Q_LOGGING_CATEGORY(MPRIS, "fy.mpris")
 using namespace Qt::StringLiterals;
 
 constexpr auto MprisObjectPath = "/org/mpris/MediaPlayer2"_L1;
-constexpr auto ServiceName     = "org.mpris.MediaPlayer2.fooyin"_L1;
+constexpr auto ServiceName     = "org.mpris.MediaPlayer2.loobar2000"_L1;
 constexpr auto PlayerEntity    = "org.mpris.MediaPlayer2.Player"_L1;
 constexpr auto DbusPath        = "org.freedesktop.DBus.Properties"_L1;
 constexpr auto NoTrackPath     = "/org/mpris/MediaPlayer2/TrackList/NoTrack"_L1;
@@ -63,18 +63,18 @@ QDBusObjectPath formatTrackId(const PlaylistTrack& playlistTrack)
     }
 
     if(playlistTrack.playlistId.isValid() && playlistTrack.entryId.isValid()) {
-        return QDBusObjectPath{u"/org/fooyin/fooyin/track/p%1/e%2"_s.arg(
+        return QDBusObjectPath{u"/io/github/loobar2000/track/p%1/e%2"_s.arg(
             playlistTrack.playlistId.toString(QUuid::Id128), playlistTrack.entryId.toString(QUuid::Id128))};
     }
 
     if(playlistTrack.track.id() > 0) {
-        return QDBusObjectPath{u"/org/fooyin/fooyin/track/t%1"_s.arg(playlistTrack.track.id())};
+        return QDBusObjectPath{u"/io/github/loobar2000/track/t%1"_s.arg(playlistTrack.track.id())};
     }
 
     const QString hash = !playlistTrack.track.hash().isEmpty()
                            ? playlistTrack.track.hash()
                            : Utils::generateHash(playlistTrack.track.uniqueFilepath());
-    return QDBusObjectPath{u"/org/fooyin/fooyin/track/h%1"_s.arg(hash)};
+    return QDBusObjectPath{u"/io/github/loobar2000/track/h%1"_s.arg(hash)};
 }
 
 QString formatDateTime(uint64_t time)

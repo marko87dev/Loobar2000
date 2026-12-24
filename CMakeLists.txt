@@ -12,7 +12,7 @@ if(BUILD_TESTING)
 endif()
 
 project(
-    fooyin
+    loobar2000
     VERSION 0.16.2
     DESCRIPTION "A customisable music player"
     HOMEPAGE_URL "https://www.fooyin.org"
@@ -210,8 +210,8 @@ if(APPLE)
     set(TRANSLATION_INSTALL_DIR "${FOOYIN_BUNDLE_NAME}/Contents/Resources/translations")
 elseif(INSTALL_FHS)
     set(BIN_INSTALL_DIR "${CMAKE_INSTALL_BINDIR}")
-    set(LIB_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/fooyin")
-    set(TRANSLATION_INSTALL_DIR "${DATAROOTDIR}/fooyin/translations")
+    set(LIB_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/${PROJECT_NAME}")
+    set(TRANSLATION_INSTALL_DIR "${DATAROOTDIR}/${PROJECT_NAME}/translations")
 else()
     set(BIN_INSTALL_DIR .)
     set(LIB_INSTALL_DIR .)
@@ -229,7 +229,7 @@ set(XDG_APPS_INSTALL_DIR "${DATAROOTDIR}/applications")
 set(APPDATA_INSTALL_DIR "${DATAROOTDIR}/metainfo")
 set(ICON_INSTALL_DIR "${DATAROOTDIR}/icons")
 
-set(DOC_INSTALL_DIR "${DATAROOTDIR}/doc/fooyin/")
+set(DOC_INSTALL_DIR "${DATAROOTDIR}/doc/${PROJECT_NAME}/")
 file(RELATIVE_PATH FOOYIN_RELATIVE_TRANSLATION_PATH "/${BIN_INSTALL_DIR}" "/${TRANSLATION_INSTALL_DIR}")
 
 if(APPLE)
@@ -342,8 +342,8 @@ get_property(FOOYIN_MIMETYPES GLOBAL PROPERTY MIMETYPES)
 list(REMOVE_DUPLICATES FOOYIN_MIMETYPES)
 
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/org.fooyin.fooyin.desktop.in"
-    "${CMAKE_BINARY_DIR}/dist/linux/org.fooyin.fooyin.desktop"
+    "${CMAKE_CURRENT_SOURCE_DIR}/dist/linux/io.github.loobar2000.desktop.in"
+    "${CMAKE_BINARY_DIR}/dist/linux/io.github.loobar2000.desktop"
     @ONLY
 )
 
@@ -412,6 +412,11 @@ qt_add_resources(SOURCES data/icons.qrc)
 qt_add_resources(SOURCES data/layouts.qrc)
 
 qt_add_executable(fooyin WIN32 MACOSX_BUNDLE ${SOURCES} ${TRANSLATIONS})
+set_target_properties(fooyin PROPERTIES OUTPUT_NAME "${PROJECT_NAME}")
+if(BUILD_TESTING)
+    add_test(NAME loobar2000_cli_version COMMAND fooyin --version)
+    set_tests_properties(loobar2000_cli_version PROPERTIES PASS_REGULAR_EXPRESSION "^loobar2000 " TIMEOUT 15)
+endif()
 if(APPLE)
     set_target_properties(fooyin PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${FOOYIN_OUTPUT_PREFIX}")
     target_include_directories(fooyin BEFORE PRIVATE "${FOOYIN_ICU_INCLUDE_DIR}")
@@ -444,7 +449,7 @@ if(WIN32)
 endif()
 
 if(APPLE)
-    configure_file(dist/macos/org.fooyin.fooyin.plist.in Info.plist @ONLY)
+    configure_file(dist/macos/io.github.loobar2000.plist.in Info.plist @ONLY)
     include(FooyinMacDmg)
     fooyin_prepare_macos_dmg_assets()
     include(FooyinMacIcon)

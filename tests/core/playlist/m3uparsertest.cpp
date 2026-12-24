@@ -113,6 +113,53 @@ TEST_F(M3uParserTest, NormalisesNativeSeparators)
     EXPECT_EQ(QDir::fromNativeSeparators(trackPath), tracks.front().filepath());
 }
 
+TEST_F(M3uParserTest, ReadsFoobarSubsongSelectionsInOrder)
+{
+    const QByteArray playlistData{"#EXTM3U\n"
+                                  "#foo-subsongs:0,3-4,3\n"
+                                  "#EXTINF:60,Chapter collection\n"
+                                  "chapters.mka\n"
+                                  "next.flac#2\n"};
+    QBuffer buffer;
+    buffer.setData(playlistData);
+    ASSERT_TRUE(buffer.open(QIODevice::ReadOnly));
+
+    const QString filepath = u"/playlists/test.m3u8"_s;
+    const QDir dir{u"/playlists"_s};
+    EXPECT_EQ(5, m_parser->countEntries(&buffer, filepath, dir));
+    ASSERT_TRUE(buffer.seek(0));
+
+    PlaylistParser::ReadPlaylistEntry readEntry;
+    readEntry.readTrack = [](const Track& track) { return track; };
+    const auto tracks = m_parser->readPlaylist(&buffer, filepath, dir, readEntry, false);
+
+    ASSERT_EQ(5, tracks.size());
+    EXPECT_EQ(0, tracks.at(0).subsong());
+    EXPECT_EQ(3, tracks.at(1).subsong());
+    EXPECT_EQ(4, tracks.at(2).subsong());
+    EXPECT_EQ(3, tracks.at(3).subsong());
+    EXPECT_EQ(u"Chapter collection"_s, tracks.at(0).title());
+    EXPECT_EQ(u"/playlists/next.flac"_s, tracks.at(4).filepath());
+    EXPECT_EQ(2, tracks.at(4).subsong());
+}
+
+TEST_F(M3uParserTest, IgnoresMalformedOrOversizedFoobarSubsongSelections)
+{
+    QByteArray playlistData{"#foo-subsongs:1,invalid\nfirst.flac\n"
+                            "#foo-subsongs:0-2147483647\nsecond.flac\n"};
+    QBuffer buffer{&playlistData};
+    ASSERT_TRUE(buffer.open(QIODevice::ReadOnly));
+
+    PlaylistParser::ReadPlaylistEntry readEntry;
+    readEntry.readTrack = [](const Track& track) { return track; };
+    const auto tracks = m_parser->readPlaylist(&buffer, u"/playlists/test.m3u"_s, QDir{u"/playlists"_s},
+                                               readEntry, false);
+
+    ASSERT_EQ(2, tracks.size());
+    EXPECT_EQ(0, tracks.at(0).subsong());
+    EXPECT_EQ(0, tracks.at(1).subsong());
+}
+
 TEST_F(M3uParserTest, RemoteEntriesStayRemote)
 {
     QByteArray playlistData{"#EXTM3U\n"
@@ -270,6 +317,27 @@ TEST_F(M3uParserTest, ReadsExternalCueEntriesAsCueTracks)
     EXPECT_EQ(u"02"_s, tracks.at(1).trackNumber());
 }
 
+TEST_F(M3uParserTest, AppliesFoobarSubsongSelectionsToCueTracks)
+{
+    QByteArray playlistData{"#foo-subsongs:2,1,2\n:/playlists/singlefiletest.cue\n"};
+    QBuffer buffer{&playlistData};
+    ASSERT_TRUE(buffer.open(QIODevice::ReadOnly));
+
+    PlaylistParser::ReadPlaylistEntry readEntry;
+    readEntry.readTrack = [](const Track& track) {
+        Track loaded{track};
+        loaded.setDuration(600000);
+        return loaded;
+    };
+
+    const auto tracks = m_parser->readPlaylist(&buffer, u"/tmp/test.m3u8"_s, QDir{u"/tmp"_s}, readEntry, false);
+
+    ASSERT_EQ(3, tracks.size());
+    EXPECT_EQ(u"02"_s, tracks.at(0).trackNumber());
+    EXPECT_EQ(u"01"_s, tracks.at(1).trackNumber());
+    EXPECT_EQ(u"02"_s, tracks.at(2).trackNumber());
+}
+
 TEST_F(M3uParserTest, RoundTripsExternalCueTracks)
 {
     const QString cuePath   = testFilePath(u"data/playlists/unreadableimage.cue"_s);
@@ -308,14 +376,31 @@ TEST_F(M3uParserTest, RoundTripsExternalCueTracks)
 
     const auto tracks = m_parser->readPlaylist(&readBuffer, u"/tmp/test.m3u"_s, QDir{u"/tmp"_s}, readEntry, false);
 
-    ASSERT_EQ(1, output.count('\n'));
+    ASSERT_EQ(2, output.count('\n'));
     ASSERT_EQ(2, tracks.size());
-    EXPECT_EQ(cuePath, QString::fromUtf8(output).trimmed());
+    EXPECT_EQ(u"#foo-subsongs:1,2\n"_s + cuePath, QString::fromUtf8(output).trimmed());
     EXPECT_EQ(imagePath, tracks.at(0).filepath());
     EXPECT_EQ(0U, tracks.at(0).offset());
     EXPECT_EQ(192000U, tracks.at(0).duration());
     EXPECT_EQ(192000U, tracks.at(1).offset());
     EXPECT_EQ(408000U, tracks.at(1).duration());
+}
+
+TEST_F(M3uParserTest, ExportsCueSelectionDuplicatesAndOrder)
+{
+    const QString cuePath = testFilePath(u"data/playlists/singlefiletest.cue"_s);
+    Track firstTrack{u"/music/album.flac"_s};
+    firstTrack.setCuePath(cuePath);
+    firstTrack.setTrackNumber(u"01"_s);
+    Track secondTrack{firstTrack};
+    secondTrack.setTrackNumber(u"02"_s);
+
+    QByteArray output;
+    QBuffer writer{&output};
+    ASSERT_TRUE(writer.open(QIODevice::WriteOnly | QIODevice::Text));
+    m_parser->savePlaylist(&writer, u"m3u8"_s, {secondTrack, secondTrack, firstTrack}, {},
+                           PlaylistParser::PathType::Absolute, false);
+    EXPECT_TRUE(output.startsWith("#foo-subsongs:2,2,1\n"));
 }
 
 TEST_F(M3uParserTest, ReadsEmbeddedCueEntriesAsCueTracks)
