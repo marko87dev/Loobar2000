@@ -170,7 +170,7 @@ GuiGeneralPageWidget::GuiGeneralPageWidget(LayoutProvider* layoutProvider, Edita
     iconThemeBoxLayout->addWidget(m_systemTheme, row++, 0, 1, 2);
     iconThemeBoxLayout->setColumnStretch(2, 1);
 
-    m_applicationIcon->addItem(QIcon{u":/icons/32-fooyin.png"_s}, tr("Dragon"),
+    m_applicationIcon->addItem(QIcon{u":/icons/32-loobar2000.png"_s}, tr("Default"),
                                static_cast<int>(Gui::ApplicationIconOption::Dragon));
     m_applicationIcon->addItem(QIcon{u":/icons/32-fooyin-typographic.png"_s}, tr("Typographic"),
                                static_cast<int>(Gui::ApplicationIconOption::Typographic));

@@ -113,7 +113,7 @@ PlaybackQueuePageWidget::PlaybackQueuePageWidget(SettingsManager* settings)
     playNowGroup->addButton(m_playAllTracks);
     playNowGroup->addButton(m_queueNextAndPlay);
 
-    m_clearQueueOnStartup->setToolTip(tr("Start fooyin without restoring the saved queue or current track"));
+    m_clearQueueOnStartup->setToolTip(tr("Start loobar2000 without restoring the saved queue or current track"));
 
     auto* generalGroup       = new QGroupBox(tr("Queue mode"), this);
     auto* generalGroupLayout = new QGridLayout(generalGroup);

@@ -332,9 +332,9 @@ void PluginPageWidget::configurePlugin()
 void PluginPageWidget::installPlugin()
 {
 #ifdef Q_OS_WIN
-    const QString pluginFilter = tr("fooyin Plugins (*.fyplugin *.zip *.dll)");
+    const QString pluginFilter = tr("loobar2000 Plugins (*.fyplugin *.zip *.dll)");
 #else
-    const QString pluginFilter = tr("fooyin Plugins (*.fyplugin *.zip *.so)");
+    const QString pluginFilter = tr("loobar2000 Plugins (*.fyplugin *.zip *.so)");
 #endif
     const QString filepath = QFileDialog::getOpenFileName(this, tr("Install Plugin"), {}, pluginFilter, nullptr,
                                                           QFileDialog::DontResolveSymlinks);

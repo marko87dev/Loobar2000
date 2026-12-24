@@ -2050,7 +2050,7 @@
     </message>
     <message>
         <location filename="../../src/gui/settings/artwork/artworkgeneralpage.cpp" line="87"/>
-        <source>Some styles may not fully support artwork colours. Select Fooyin or Fusion in Interface → Theme for more consistent results.</source>
+        <source>Some styles may not fully support artwork colours. Select loobar2000 or Fusion in Interface → Theme for more consistent results.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2155,7 +2155,7 @@
     </message>
     <message>
         <location filename="../../src/gui/settings/artwork/artworkgeneralpage.cpp" line="259"/>
-        <source>Artwork colours are unavailable with this style. Select Fooyin or Fusion in Interface → Theme.</source>
+        <source>Artwork colours are unavailable with this style. Select loobar2000 or Fusion in Interface → Theme.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6231,8 +6231,8 @@ Volba „Automaticky“ použije počet vláken procesoru.</translation>
     <message>
         <location filename="../../src/gui/conversion/convertersetupdialog.cpp" line="947"/>
         <location filename="../../src/gui/conversion/convertersetupdialog.cpp" line="1015"/>
-        <source>fooyin Converter Presets (*.fycp)</source>
-        <translation>fooyin předvolby převodu (*.fycp)</translation>
+        <source>loobar2000 Converter Presets (*.fycp)</source>
+        <translation>loobar2000 předvolby převodu (*.fycp)</translation>
     </message>
     <message>
         <location filename="../../src/gui/conversion/convertersetupdialog.cpp" line="955"/>
@@ -7501,7 +7501,7 @@ Set to 0 for instant speed changes.</source>
     </message>
     <message>
         <location filename="../../src/gui/theme/editor/dockwidgetappearanceeditor.cpp" line="166"/>
-        <source>The frame applies to floating dock widgets when fooyin draws their window decorations.</source>
+        <source>The frame applies to floating dock widgets when loobar2000 draws their window decorations.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8709,8 +8709,8 @@ Efekty zpracovávají finální kombinovaný výstup.</translation>
     </message>
     <message>
         <location filename="../../src/gui/dialog/exportlayoutdialog.cpp" line="163"/>
-        <source>fooyin Layout (*.fyl)</source>
-        <translation>Vzhled aplikace fooyin ( *.fyl )</translation>
+        <source>loobar2000 Layout (*.fyl)</source>
+        <translation>Vzhled aplikace loobar2000 ( *.fyl )</translation>
     </message>
 </context>
 <context>
@@ -11352,7 +11352,7 @@ Stretch fills the artwork area by changing the image’s aspect ratio.</source>
     </message>
     <message>
         <location filename="../../src/gui/settings/generalpage.cpp" line="97"/>
-        <source>Delay opening fooyin until all tracks have been loaded</source>
+        <source>Delay opening loobar2000 until all tracks have been loaded</source>
         <translation>Při spuštění fooyinu počkat než budou načteny všechny skladby</translation>
     </message>
     <message>
@@ -12510,17 +12510,17 @@ Pokud zakázáno, přebal alba splývá s vlastním pozadím každého widgetu.<
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="515"/>
-        <source>Theme colours are disabled when using this style. Select Fooyin or Fusion above to customise colours.</source>
+        <source>Theme colours are disabled when using this style. Select loobar2000 or Fusion above to customise colours.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="518"/>
-        <source>Appearance settings require the Fooyin style. Select Fooyin above to apply all parts of a theme.</source>
+        <source>Appearance settings require the loobar2000 style. Select loobar2000 above to apply all parts of a theme.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="522"/>
-        <source>Some styles may not fully support custom colours. Select Fooyin or Fusion above for consistent colour support.</source>
+        <source>Some styles may not fully support custom colours. Select loobar2000 or Fusion above for consistent colour support.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12695,7 +12695,7 @@ Pokud zakázáno, přebal alba splývá s vlastním pozadím každého widgetu.<
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="670"/>
-        <source>Appearance controls shapes, spacing, borders and animation when using the Fooyin style. Palette roles follow the colour preset, and component typography inherits the font preset unless explicitly overridden.</source>
+        <source>Appearance controls shapes, spacing, borders and animation when using the loobar2000 style. Palette roles follow the colour preset, and component typography inherits the font preset unless explicitly overridden.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12725,7 +12725,7 @@ Pokud zakázáno, přebal alba splývá s vlastním pozadím každého widgetu.<
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="870"/>
-        <source>Select Fooyin above to use appearance presets</source>
+        <source>Select loobar2000 above to use appearance presets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12751,8 +12751,8 @@ Pokud zakázáno, přebal alba splývá s vlastním pozadím každého widgetu.<
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="1059"/>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="1089"/>
-        <source>fooyin Theme (*.fyt)</source>
-        <translation>fooyin motiv (*.fyt)</translation>
+        <source>loobar2000 Theme (*.fyt)</source>
+        <translation>loobar2000 motiv (*.fyt)</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="1067"/>
@@ -13993,8 +13993,8 @@ Také použito v editorech hodnocení, pokud je povoleno ‚Použít vlastní sy
     </message>
     <message>
         <location filename="../../src/gui/dialog/importlayoutdialog.cpp" line="200"/>
-        <source>fooyin Layout (*.fyl)</source>
-        <translation>Vzhled aplikace fooyin ( *.fyl )</translation>
+        <source>loobar2000 Layout (*.fyl)</source>
+        <translation>Vzhled aplikace loobar2000 ( *.fyl )</translation>
     </message>
 </context>
 <context>
@@ -15255,8 +15255,8 @@ Také použito v editorech hodnocení, pokud je povoleno ‚Použít vlastní sy
     </message>
     <message>
         <location filename="../../src/gui/layout/layoutprovider.cpp" line="625"/>
-        <source>fooyin Layout (*.fyl)</source>
-        <translation>Vzhled aplikace fooyin ( *.fyl )</translation>
+        <source>loobar2000 Layout (*.fyl)</source>
+        <translation>Vzhled aplikace loobar2000 ( *.fyl )</translation>
     </message>
     <message>
         <location filename="../../src/gui/layout/layoutprovider.cpp" line="633"/>
@@ -15614,8 +15614,8 @@ Také použito v editorech hodnocení, pokud je povoleno ‚Použít vlastní sy
     </message>
     <message>
         <location filename="../../src/gui/settings/library/librarygeneralpage.cpp" line="227"/>
-        <source>&lt;p&gt;The Flatpak already permits access to common music locations. If a music directory is not shown in the directory picker, cannot be read, or becomes unavailable after restarting fooyin, grant access to that directory under &lt;code&gt;Filesystem&lt;/code&gt; in Flatseal, or run the following command after replacing the example path:&lt;/p&gt;&lt;pre&gt;flatpak override --user --filesystem=&amp;quot;/path/to/music&amp;quot; org.fooyin.fooyin&lt;/pre&gt;&lt;p&gt;Restart fooyin after changing its permissions.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Flatpak má již povolen přístup do umístění běžně obsahujících hudební soubory. Pokud se nějaká hudební složka neobjevuje v dialogu pro výběr složky, není čitelná, nebo se po restartování fooyinu stane nedostupná, povolte přístup do této složky pomocí nástroje Flatseal v sekci &lt;code&gt;Systém souborů&lt;/code&gt;, nebo spusťte tento příkaz (cestu nahraďte skutečnou cestou k vaší složce):&lt;/p&gt;&lt;pre&gt;flatpak override --user --filesystem=&amp;quot;/cesta/k/hudbě&amp;quot; org.fooyin.fooyin&lt;/pre&gt;&lt;p&gt;Po změně oprávnění restartujte fooyin.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The Flatpak already permits access to common music locations. If a music directory is not shown in the directory picker, cannot be read, or becomes unavailable after restarting loobar2000, grant access to that directory under &lt;code&gt;Filesystem&lt;/code&gt; in Flatseal, or run the following command after replacing the example path:&lt;/p&gt;&lt;pre&gt;flatpak override --user --filesystem=&amp;quot;/path/to/music&amp;quot; io.github.loobar2000&lt;/pre&gt;&lt;p&gt;Restart loobar2000 after changing its permissions.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Flatpak má již povolen přístup do umístění běžně obsahujících hudební soubory. Pokud se nějaká hudební složka neobjevuje v dialogu pro výběr složky, není čitelná, nebo se po restartování fooyinu stane nedostupná, povolte přístup do této složky pomocí nástroje Flatseal v sekci &lt;code&gt;Systém souborů&lt;/code&gt;, nebo spusťte tento příkaz (cestu nahraďte skutečnou cestou k vaší složce):&lt;/p&gt;&lt;pre&gt;flatpak override --user --filesystem=&amp;quot;/cesta/k/hudbě&amp;quot; io.github.loobar2000&lt;/pre&gt;&lt;p&gt;Po změně oprávnění restartujte loobar2000.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/library/librarygeneralpage.cpp" line="306"/>
@@ -16080,7 +16080,7 @@ a naposledy přehráno použije nejnovější hodnotu.</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/library/libraryratingspage.cpp" line="205"/>
-        <source>Conversion table used between fooyin ratings and POPM byte values.</source>
+        <source>Conversion table used between loobar2000 ratings and POPM byte values.</source>
         <translation>Převodní tabulka použitá při převodu hodnocení fooyinu na bytové hodnoty POPM.</translation>
     </message>
     <message>
@@ -19049,8 +19049,8 @@ Odstranit originál: po uložení smaže soubor, nebo tag obsahující předchoz
     </message>
     <message>
         <location filename="../../src/plugins/notify/settings/notifypage.cpp" line="158"/>
-        <source>&lt;p&gt;The Flatpak notification portal does not support custom timeouts or album art. To use the desktop notification service directly, add &lt;code&gt;org.freedesktop.Notifications&lt;/code&gt; to fooyin’s Session Bus ‘talk’ permissions in Flatseal, or run:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Notifications org.fooyin.fooyin&lt;/pre&gt;&lt;p&gt;Restart fooyin after changing its permissions.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Portál upozornění Flatpaku nepodporuje uživatelky definované časové limity ani přebaly alb. Pro přímé využití služby upozornění přidejte v nástroji Flatseal do seznamu oprávnění pro ‘komunikaci’ v sekci Session Bus položku &lt;code&gt;org.freedesktop.Notifications&lt;/code&gt;, nebo spusťte příkaz:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Notifications org.fooyin.fooyin&lt;/pre&gt;&lt;p&gt;Po změně oprávnění restartujte fooyin.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The Flatpak notification portal does not support custom timeouts or album art. To use the desktop notification service directly, add &lt;code&gt;org.freedesktop.Notifications&lt;/code&gt; to loobar2000’s Session Bus ‘talk’ permissions in Flatseal, or run:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Notifications io.github.loobar2000&lt;/pre&gt;&lt;p&gt;Restart loobar2000 after changing its permissions.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Portál upozornění Flatpaku nepodporuje uživatelky definované časové limity ani přebaly alb. Pro přímé využití služby upozornění přidejte v nástroji Flatseal do seznamu oprávnění pro ‘komunikaci’ v sekci Session Bus položku &lt;code&gt;org.freedesktop.Notifications&lt;/code&gt;, nebo spusťte příkaz:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Notifications io.github.loobar2000&lt;/pre&gt;&lt;p&gt;Po změně oprávnění restartujte loobar2000.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/plugins/notify/settings/notifypage.cpp" line="207"/>
@@ -20426,8 +20426,8 @@ Změny se projeví při příští inicializaci PipeWire výstupu.</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playback/playbackqueuepage.cpp" line="116"/>
-        <source>Start fooyin without restoring the saved queue or current track</source>
-        <translation>Spustit fooyin bez obnovení uložené fronty nebo aktuální skladby</translation>
+        <source>Start loobar2000 without restoring the saved queue or current track</source>
+        <translation>Spustit loobar2000 bez obnovení uložené fronty nebo aktuální skladby</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playback/playbackqueuepage.cpp" line="118"/>
@@ -22744,13 +22744,13 @@ Změny se projeví při příští inicializaci PipeWire výstupu.</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/plugins/pluginspage.cpp" line="335"/>
-        <source>fooyin Plugins (*.fyplugin *.zip *.dll)</source>
-        <translation>fooyin pluginy (*.fyplugin *.zip *.dll)</translation>
+        <source>loobar2000 Plugins (*.fyplugin *.zip *.dll)</source>
+        <translation>loobar2000 pluginy (*.fyplugin *.zip *.dll)</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/plugins/pluginspage.cpp" line="337"/>
-        <source>fooyin Plugins (*.fyplugin *.zip *.so)</source>
-        <translation>fooyin pluginy (*.fyplugin *.zip *.so)</translation>
+        <source>loobar2000 Plugins (*.fyplugin *.zip *.so)</source>
+        <translation>loobar2000 pluginy (*.fyplugin *.zip *.so)</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/plugins/pluginspage.cpp" line="339"/>
@@ -22794,13 +22794,13 @@ Změny se projeví při příští inicializaci PipeWire výstupu.</translation>
     </message>
     <message>
         <location filename="../../src/gui/plugininstallhandler.cpp" line="66"/>
-        <source>No recognised fooyin plugin was found in the installation files.</source>
-        <translation>V instalačních souborech nebyl nalezen žádný fooyin plugin.</translation>
+        <source>No recognised loobar2000 plugin was found in the installation files.</source>
+        <translation>V instalačních souborech nebyl nalezen žádný loobar2000 plugin.</translation>
     </message>
     <message>
         <location filename="../../src/gui/plugininstallhandler.cpp" line="69"/>
-        <source>This plugin uses an incompatible version of the fooyin plugin API.</source>
-        <translation>Tento plugin používá nekompatibilní verzi API pluginů pro fooyin.</translation>
+        <source>This plugin uses an incompatible version of the loobar2000 plugin API.</source>
+        <translation>Tento plugin používá nekompatibilní verzi API pluginů pro loobar2000.</translation>
     </message>
     <message>
         <location filename="../../src/gui/plugininstallhandler.cpp" line="72"/>
@@ -22809,8 +22809,8 @@ Změny se projeví při příští inicializaci PipeWire výstupu.</translation>
     </message>
     <message>
         <location filename="../../src/gui/plugininstallhandler.cpp" line="75"/>
-        <source>The bundle contains more than one fooyin plugin.</source>
-        <translation>Balíček obsahuje více než jeden fooyin plugin.</translation>
+        <source>The bundle contains more than one loobar2000 plugin.</source>
+        <translation>Balíček obsahuje více než jeden loobar2000 plugin.</translation>
     </message>
     <message>
         <location filename="../../src/gui/plugininstallhandler.cpp" line="78"/>
@@ -26938,8 +26938,8 @@ Okraje jsou stále použity.</translation>
     </message>
     <message>
         <location filename="../../src/plugins/runservices/runservicespage.cpp" line="136"/>
-        <source>&lt;p&gt;The Flatpak sandbox cannot directly launch applications installed on the host. To allow fooyin to launch host applications, add &lt;code&gt;org.freedesktop.Flatpak&lt;/code&gt; to fooyin’s Session Bus ‘talk’ permissions in Flatseal, or run:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Flatpak org.fooyin.fooyin&lt;/pre&gt;&lt;p&gt;Then prefix each service command with &lt;code&gt;flatpak-spawn --host&lt;/code&gt;. For example:&lt;/p&gt;&lt;pre&gt;flatpak-spawn --host spek \&quot;%filepath%\&quot;&lt;/pre&gt;&lt;p&gt;This permission allows fooyin to run arbitrary commands outside the sandbox. Only enable it if you trust your configured services.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Sandbox Flatpaku neumožňuje přímé spouštění aplikací nainstalovaných na hostitelském systému. Pro umožnění spouštění aplikací hostitele přidejte v nástroji Flatseal do seznamu oprávnění pro ‘komunikaci’ v sekci Session Bus položku &lt;code&gt;org.freedesktop.Flatpak&lt;/code&gt;, nebo spusťte příkaz:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Flatpak org.fooyin.fooyin&lt;/pre&gt;&lt;p&gt;Poté přidejte na začátek každého příkazu pro spuštění služby &lt;code&gt;flatpak-spawn --host&lt;/code&gt;. Například:&lt;/p&gt;&lt;pre&gt;flatpak-spawn --host spek \&quot;%filepath%\&quot;&lt;/pre&gt;&lt;p&gt;Toto oprávnění umožňuje fooyinu spustit libovolný příkaz mimo sandbox. Povolte tuto volbu pouze pokud zcela důvěřujete vašim službám.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The Flatpak sandbox cannot directly launch applications installed on the host. To allow loobar2000 to launch host applications, add &lt;code&gt;org.freedesktop.Flatpak&lt;/code&gt; to loobar2000’s Session Bus ‘talk’ permissions in Flatseal, or run:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Flatpak io.github.loobar2000&lt;/pre&gt;&lt;p&gt;Then prefix each service command with &lt;code&gt;flatpak-spawn --host&lt;/code&gt;. For example:&lt;/p&gt;&lt;pre&gt;flatpak-spawn --host spek \&quot;%filepath%\&quot;&lt;/pre&gt;&lt;p&gt;This permission allows loobar2000 to run arbitrary commands outside the sandbox. Only enable it if you trust your configured services.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Sandbox Flatpaku neumožňuje přímé spouštění aplikací nainstalovaných na hostitelském systému. Pro umožnění spouštění aplikací hostitele přidejte v nástroji Flatseal do seznamu oprávnění pro ‘komunikaci’ v sekci Session Bus položku &lt;code&gt;org.freedesktop.Flatpak&lt;/code&gt;, nebo spusťte příkaz:&lt;/p&gt;&lt;pre&gt;flatpak override --user --talk-name=org.freedesktop.Flatpak io.github.loobar2000&lt;/pre&gt;&lt;p&gt;Poté přidejte na začátek každého příkazu pro spuštění služby &lt;code&gt;flatpak-spawn --host&lt;/code&gt;. Například:&lt;/p&gt;&lt;pre&gt;flatpak-spawn --host spek \&quot;%filepath%\&quot;&lt;/pre&gt;&lt;p&gt;Toto oprávnění umožňuje fooyinu spustit libovolný příkaz mimo sandbox. Povolte tuto volbu pouze pokud zcela důvěřujete vašim službám.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/plugins/runservices/runservicespage.cpp" line="152"/>
@@ -28759,16 +28759,16 @@ Okraje jsou stále použity.</translation>
         <location filename="../../src/plugins/sleepinhibitor/platforms/inhibitordbus.cpp" line="201"/>
         <location filename="../../src/plugins/sleepinhibitor/platforms/inhibitordbus.cpp" line="205"/>
         <location filename="../../src/plugins/sleepinhibitor/platforms/inhibitordbus.cpp" line="209"/>
-        <source>fooyin is running</source>
-        <translation>fooyin je spuštěn</translation>
+        <source>loobar2000 is running</source>
+        <translation>loobar2000 je spuštěn</translation>
     </message>
 </context>
 <context>
     <name>Fooyin::SleepInhibitor::InhibitorMacOs</name>
     <message>
         <location filename="../../src/plugins/sleepinhibitor/platforms/inhibitormacos.cpp" line="138"/>
-        <source>fooyin is running</source>
-        <translation>fooyin je spuštěn</translation>
+        <source>loobar2000 is running</source>
+        <translation>loobar2000 je spuštěn</translation>
     </message>
 </context>
 <context>
@@ -32127,8 +32127,8 @@ Inherited uses the default style metric.</source>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="371"/>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="409"/>
-        <source>fooyin Theme (*.fyt)</source>
-        <translation type="unfinished">fooyin motiv (*.fyt)</translation>
+        <source>loobar2000 Theme (*.fyt)</source>
+        <translation type="unfinished">loobar2000 motiv (*.fyt)</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="379"/>
@@ -36393,7 +36393,7 @@ Property: %2</source>
     </message>
     <message>
         <location filename="../../src/gui/settings/library/libraryratingspage.cpp" line="91"/>
-        <source>Use fooyin’s default POPM byte conversion when reading and writing MP3 ratings.
+        <source>Use loobar2000’s default POPM byte conversion when reading and writing MP3 ratings.
 This supports intermediate rating steps, but does not treat the POPM byte as a fully linear 0–255 scale.</source>
         <translation>Při čtení a ukládání hodnocení MP3 souborů použít výchozí převod hodnocení na POPM byty.
 Podporuje neceločíselné hodnocení, ale nenakládá s POPM bytem jako s lineární stupnicí 0-255.</translation>
@@ -36407,7 +36407,7 @@ hodnocení je zaokrouhleno na jednu, dvě, tři, čtyři, nebo pět hvězd.</tra
     </message>
     <message>
         <location filename="../../src/gui/settings/library/libraryratingspage.cpp" line="101"/>
-        <source>Map fooyin ratings directly onto the full POPM byte range.</source>
+        <source>Map loobar2000 ratings directly onto the full POPM byte range.</source>
         <translation>Namapovat hodnocení fooyinu přímo na plný rozsah POPM bytu.</translation>
     </message>
     <message>
@@ -36879,7 +36879,7 @@ hodnocení je zaokrouhleno na jednu, dvě, tři, čtyři, nebo pět hvězd.</tra
     </message>
     <message>
         <location filename="../../src/gui/theme/fythemefile.cpp" line="405"/>
-        <source>This is not a fooyin theme file.</source>
+        <source>This is not a loobar2000 theme file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

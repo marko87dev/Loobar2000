@@ -94,7 +94,7 @@ GeneralPageWidget::GeneralPageWidget(SettingsManager* settings)
     , m_minimiseToTray{new QCheckBox(tr("Minimise to tray on close"), this)}
     , m_language{new QComboBox(this)}
 {
-    m_waitForTracks->setToolTip(tr("Delay opening fooyin until all tracks have been loaded"));
+    m_waitForTracks->setToolTip(tr("Delay opening loobar2000 until all tracks have been loaded"));
 
     auto* startupGroup       = new QGroupBox(tr("Startup"), this);
     auto* startupGroupLayout = new QGridLayout(startupGroup);

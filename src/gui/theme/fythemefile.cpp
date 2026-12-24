@@ -402,7 +402,7 @@ FyThemeFile::ReadResult FyThemeFile::fromJson(const QByteArray& data)
 
     const QJsonObject root = document.object();
     if(root.value(u"format"_s).toString() != FormatName) {
-        return std::unexpected{QCoreApplication::translate("ThemeFile", "This is not a fooyin theme file.")};
+        return std::unexpected{QCoreApplication::translate("ThemeFile", "This is not a loobar2000 theme file.")};
     }
 
     if(!root.value(u"version"_s).isDouble()) {

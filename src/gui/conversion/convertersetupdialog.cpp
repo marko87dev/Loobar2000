@@ -944,7 +944,7 @@ void ConverterSetupDialog::removePreset()
 void ConverterSetupDialog::importPresets()
 {
     const QString path = QFileDialog::getOpenFileName(this, tr("Import Converter Presets"), {},
-                                                      tr("fooyin Converter Presets (*.fycp)"), nullptr,
+                                                      tr("loobar2000 Converter Presets (*.fycp)"), nullptr,
                                                       QFileDialog::DontResolveSymlinks);
     if(path.isEmpty()) {
         return;
@@ -1012,7 +1012,7 @@ void ConverterSetupDialog::exportPreset()
     const StoredConversionPreset& preset = m_presets.at(static_cast<size_t>(row - 1));
     const QString suggested              = QDir::home().filePath(preset.name + u".fycp"_s);
     const QString path = QFileDialog::getSaveFileName(this, tr("Export Converter Preset"), suggested,
-                                                      tr("fooyin Converter Presets (*.fycp)"), nullptr,
+                                                      tr("loobar2000 Converter Presets (*.fycp)"), nullptr,
                                                       QFileDialog::DontResolveSymlinks);
     if(path.isEmpty()) {
         return;

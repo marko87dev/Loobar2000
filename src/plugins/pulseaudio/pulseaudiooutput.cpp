@@ -559,7 +559,7 @@ bool PulseAudioOutput::initPulse()
         }
     }
 
-    m_stream = pa_stream_new(m_context.get(), "fooyin stream", &spec, &requestedMap);
+    m_stream = pa_stream_new(m_context.get(), "loobar2000 stream", &spec, &requestedMap);
     if(!m_stream) {
         setPulseError(u"Failed to create PulseAudio stream"_s);
         pa_threaded_mainloop_unlock(m_mainLoop.get());

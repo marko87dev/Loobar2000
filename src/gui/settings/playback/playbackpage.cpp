@@ -125,7 +125,7 @@ PlaybackPageWidget::PlaybackPageWidget(SettingsManager* settings)
     auto* layout = new QGridLayout(this);
 
     m_restoreActivePlaylistState->setToolTip(tr("Remember which track was playing in the active playlist."));
-    m_restorePlaybackState->setToolTip(tr("If playback was in progress when fooyin was closed, it resumes "
+    m_restorePlaybackState->setToolTip(tr("If playback was in progress when loobar2000 was closed, it resumes "
                                           "automatically at the saved position."));
     m_rememberPlaylistPosition->setToolTip(
         tr("If disabled, playback resumes from the beginning of the last played track."));

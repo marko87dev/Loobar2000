@@ -197,7 +197,7 @@ bool ImportLayoutDialog::loadLayout(const QString& path, bool updateName)
 void ImportLayoutDialog::browse()
 {
     const QString path
-        = QFileDialog::getOpenFileName(this, tr("Open Layout"), m_pathEdit->text(), tr("fooyin Layout (*.fyl)"),
+        = QFileDialog::getOpenFileName(this, tr("Open Layout"), m_pathEdit->text(), tr("loobar2000 Layout (*.fyl)"),
                                        nullptr, QFileDialog::DontResolveSymlinks);
     if(path.isEmpty()) {
         return;

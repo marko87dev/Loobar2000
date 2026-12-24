@@ -104,7 +104,7 @@ void InhibitorDbus::inhibitScreenSaver()
         }
     }
 
-    const auto pendingCall = m_screenSaverInterface->asyncCall("Inhibit"_L1, "fooyin"_L1, tr("fooyin is running"));
+    const auto pendingCall = m_screenSaverInterface->asyncCall("Inhibit"_L1, "loobar2000"_L1, tr("loobar2000 is running"));
     auto* watcher          = new QDBusPendingCallWatcher(pendingCall, this);
     QObject::connect(watcher, &QDBusPendingCallWatcher::finished, this,
                      &InhibitorDbus::onScreenSaverInhibitCallFinished);
@@ -198,15 +198,15 @@ void InhibitorDbus::startInhibitSleep(InhibitionType type)
             break;
         case Interface::GnomeSessionManager: {
             static constexpr auto XWindowId = 0U;
-            args                            = {"org.fooyin.fooyin"_L1, XWindowId, tr("fooyin is running"), flags};
+            args                            = {"io.github.loobar2000"_L1, XWindowId, tr("loobar2000 is running"), flags};
             break;
         }
         case Interface::FreedesktopPower:
-            args = {"fooyin"_L1, tr("fooyin is running")};
+            args = {"loobar2000"_L1, tr("loobar2000 is running")};
             break;
         case Interface::FreedesktopPortal: {
             QMap<QString, QVariant> options;
-            options["reason"_L1] = tr("fooyin is running");
+            options["reason"_L1] = tr("loobar2000 is running");
             // Pass empty string for parent_window
             // https://flatpak.github.io/xdg-desktop-portal/docs/window-identifiers.html
             args = {QString{}, flags, options};

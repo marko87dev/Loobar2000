@@ -225,11 +225,11 @@ LibraryGeneralPageWidget::LibraryGeneralPageWidget(LibraryManager* libraryManage
             messageBox.setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
             messageBox.setText(
                 tr("<p>The Flatpak already permits access to common music locations. If a music directory is not "
-                   "shown in the directory picker, cannot be read, or becomes unavailable after restarting fooyin, "
+                   "shown in the directory picker, cannot be read, or becomes unavailable after restarting loobar2000, "
                    "grant access to that directory under <code>Filesystem</code> in Flatseal, or run the following "
                    "command after replacing the example path:</p>"
-                   "<pre>flatpak override --user --filesystem=&quot;/path/to/music&quot; org.fooyin.fooyin</pre>"
-                   "<p>Restart fooyin after changing its permissions.</p>"));
+                   "<pre>flatpak override --user --filesystem=&quot;/path/to/music&quot; io.github.loobar2000</pre>"
+                   "<p>Restart loobar2000 after changing its permissions.</p>"));
             messageBox.exec();
         });
         m_libraryView->addCustomTool(flatpakHelp);

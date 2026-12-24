@@ -64,16 +64,16 @@ QString installErrorText(PluginInstaller::InstallError error)
                 "The plugin bundle does not contain files for this operating system and processor architecture.");
         case InstallError::InvalidPlugin:
             return QCoreApplication::translate("Fooyin::PluginPageWidget",
-                                               "No recognised fooyin plugin was found in the installation files.");
+                                               "No recognised loobar2000 plugin was found in the installation files.");
         case InstallError::IncompatibleApi:
             return QCoreApplication::translate("Fooyin::PluginPageWidget",
-                                               "This plugin uses an incompatible version of the fooyin plugin API.");
+                                               "This plugin uses an incompatible version of the loobar2000 plugin API.");
         case InstallError::InvalidMetadata:
             return QCoreApplication::translate("Fooyin::PluginPageWidget",
                                                "The plugin has an invalid identifier or is missing its version.");
         case InstallError::MultiplePlugins:
             return QCoreApplication::translate("Fooyin::PluginPageWidget",
-                                               "The bundle contains more than one fooyin plugin.");
+                                               "The bundle contains more than one loobar2000 plugin.");
         case InstallError::WriteFailed:
             return QCoreApplication::translate("Fooyin::PluginPageWidget",
                                                "The plugin files could not be written to the installation directory. "

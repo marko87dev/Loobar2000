@@ -201,8 +201,12 @@ GuiSettings::GuiSettings(SettingsManager* settingsManager)
     m_settings->createTempSetting<Internal::SystemPalette>(QApplication::palette());
     m_settings->createTempSetting<Settings::Gui::ResolvedAppStyle>(QVariant::fromValue(appStyle()));
 
-    m_settings->createSetting<Internal::WindowTitleTrackScript>(u"[%albumartist% - ]%title% \"[fooyin]\""_s,
-                                                                u"Interface/WindowTitleTrackScript"_s);
+    const QString titleScriptKey = u"Interface/WindowTitleTrackScript"_s;
+    const QString titleScript    = u"[%albumartist% - ]%title% \"[loobar2000]\""_s;
+    if(m_settings->fileValue(titleScriptKey).toString() == u"[%albumartist% - ]%title% \"[fooyin]\""_s) {
+        m_settings->fileSet(titleScriptKey, titleScript);
+    }
+    m_settings->createSetting<Internal::WindowTitleTrackScript>(titleScript, titleScriptKey);
     m_settings->createSetting<Internal::TrackCoverPaths>(QVariant::fromValue(defaultCoverPaths()), u"Artwork/Paths"_s);
     m_settings->createSetting<Internal::TrackCoverSourcePreference>(
         static_cast<int>(ArtworkSourcePreference::PreferDirectory), u"Artwork/LocalSourcePreference"_s);

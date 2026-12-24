@@ -49,7 +49,7 @@ QString compilerVersion()
 
 QString copyright()
 {
-    return u"loobar2000 was created by Marko.<br/>"
+    return u"loobar2000 was created by marko8787dev.<br/>"
            "Fooyin copyright © 2022–2026, Luke Taylor and contributors.<br/>"
            "<br/>"
            "%1 is free software released under GPL and is based on %2<br/>"

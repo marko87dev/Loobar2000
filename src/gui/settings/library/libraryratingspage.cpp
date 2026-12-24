@@ -98,7 +98,7 @@ void addPopmMappingItems(QComboBox* combo)
                                       "Intermediate ratings are rounded to one, two, three, four, or five stars.");
                 break;
             case PopmMapping::LinearByte:
-                tooltip = QObject::tr("Map fooyin ratings directly onto the full POPM byte range.");
+                tooltip = QObject::tr("Map loobar2000 ratings directly onto the full POPM byte range.");
                 break;
         }
 
@@ -202,7 +202,7 @@ LibraryRatingsPageWidget::LibraryRatingsPageWidget(SettingsManager* settings)
     m_ratingPopmOwner->setToolTip(
         tr("Owner identifier for POPM frames. Leave empty to use the first POPM frame and preserve its owner. "
            "New frames use an empty owner."));
-    m_ratingPopmMapping->setToolTip(tr("Conversion table used between fooyin ratings and POPM byte values."));
+    m_ratingPopmMapping->setToolTip(tr("Conversion table used between loobar2000 ratings and POPM byte values."));
     m_ratingReadAsfSharedRating->setToolTip(
         tr("Read ratings from WM/SharedUserRating attributes in ASF/WMA files after text rating tags."));
     m_ratingWriteAsfSharedRating->setToolTip(

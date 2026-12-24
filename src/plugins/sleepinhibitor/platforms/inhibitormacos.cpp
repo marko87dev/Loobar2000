@@ -135,7 +135,7 @@ void InhibitorMacOs::reconcile(const std::shared_ptr<AssertionState>& assertionS
         if(status == kIOReturnSuccess && desiredType && assertionState->currentType != desiredType) {
             qCDebug(SLEEPINHIBITOR) << "Inhibiting sleep";
 
-            const auto assertionName = tr("fooyin is running").toCFString();
+            const auto assertionName = tr("loobar2000 is running").toCFString();
             const auto assertionType = desiredType == InhibitionType::DisplayAndSystem
                                          ? kIOPMAssertionTypePreventUserIdleDisplaySleep
                                          : kIOPMAssertionTypePreventUserIdleSystemSleep;

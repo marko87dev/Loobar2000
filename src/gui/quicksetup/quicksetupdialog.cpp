@@ -179,7 +179,7 @@ void QuickSetupDialog::populateStyles() const
     const auto current = m_settings->value<Settings::Gui::Style>();
     QListWidgetItem* currentStyleItem{systemDefault};
     for(const auto& style : styles) {
-        auto* item = new QListWidgetItem(style, m_styleList);
+        auto* item = new QListWidgetItem(style == "fooyin"_L1 ? u"loobar2000"_s : style, m_styleList);
         item->setData(Id, style);
         if(style.compare(current, Qt::CaseInsensitive) == 0) {
             currentStyleItem = item;

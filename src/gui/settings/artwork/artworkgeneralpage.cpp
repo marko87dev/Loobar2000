@@ -84,7 +84,7 @@ ArtworkPageWidget::ArtworkPageWidget(SettingsManager* settings, CoverRepository*
     , m_artworkColourModes{new QButtonGroup(this)}
     , m_artworkColourHint{new HintLabel(this)}
     , m_artworkStyleHint{new HintLabel(
-          tr("Some styles may not fully support artwork colours. Select fooyin or Fusion in Interface → Theme "
+          tr("Some styles may not fully support artwork colours. Select loobar2000 or Fusion in Interface → Theme "
              "for more consistent results."),
           this)}
     , m_thumbnailGroupScript{new ScriptLineEdit(this)}
@@ -256,7 +256,7 @@ void ArtworkPageWidget::updateArtworkColourOptions()
     m_artworkColourHint->setText(
         supported ? tr("The selected theme supplies the base appearance and is restored when playback stops or "
                        "artwork is missing.")
-                  : tr("Artwork colours are unavailable with this style. Select fooyin or Fusion in "
+                  : tr("Artwork colours are unavailable with this style. Select loobar2000 or Fusion in "
                        "Interface → Theme."));
     const bool fullColourSupport = styleName.compare("fooyin"_L1, Qt::CaseInsensitive) == 0
                                 || styleName.compare("Fusion"_L1, Qt::CaseInsensitive) == 0;

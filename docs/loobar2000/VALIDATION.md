@@ -1,6 +1,6 @@
 # Validation locale de loobar2000
 
-Campagne du 24 décembre 2026 pour loobar2000 0.2, créé par Marko. Les binaires et fichiers JUnit sont générés sous `build/artifacts`. Les sources et le plan sont versionnés sur la branche `loobar2000`.
+Campagne du 24 décembre 2026 pour loobar2000 0.2, créé par marko8787dev. Les binaires et fichiers JUnit sont générés sous `build/artifacts`. Les sources et le plan sont versionnés sur la branche `loobar2000`.
 
 | Cible | Référence Fooyin 0.16.2 | loobar2000 |
 |---|---|---|
@@ -13,7 +13,7 @@ Campagne du 24 décembre 2026 pour loobar2000 0.2, créé par Marko. Les binaire
 - **D06**. Les tests M3U vérifient les séquences ordonnées, plages et doublons de `#foo-subsongs`, le retour aux entrées ordinaires lorsque la directive est invalide, les numéros de pistes CUE et la réexportation d'une sélection. Voir [le journal des changements macOS](https://www.foobar2000.org/changelog-mac).
 - **U04**. Vérification des opérations `caps2`, `char`, `fix_eol`, `muldiv` et `peak_to_db` via l'évaluateur réel. Le comportement complet des expressions d'origine reste à comparer en boîte noire.
 - **R01/R02**. Le paquet Debian a été installé et démarré dans la VM. Le contrôle a exercé la coexistence des profils utilisateur Fooyin et loobar2000. Le premier essai a détecté un chemin privé de plugins Fooyin partagé. Le calcul du répertoire a été corrigé pour utiliser les emplacements de données de loobar2000.
-- **R01/R02 sous Windows**. La préversion précédente a démarré avec le backend Qt Windows dans un environnement sans les chemins Qt de développement. Elle a créé sa configuration à côté de l'exécutable et s'est arrêtée via la commande normale de l'application. L'archive portable 0.2 a exécuté la commande de version pendant que la préversion était ouverte. La charge utile de l'installeur NSIS 0.2 contient la version 0.2 et le crédit Marko. L'installeur local est non signé.
+- **R01/R02 sous Windows**. La préversion précédente a démarré avec le backend Qt Windows dans un environnement sans les chemins Qt de développement. Elle a créé sa configuration à côté de l'exécutable et s'est arrêtée via la commande normale de l'application. L'archive portable 0.2 a exécuté la commande de version pendant que la préversion était ouverte. La charge utile de l'installeur NSIS 0.2 contient la version 0.2 et le crédit marko8787dev. L'installeur local est non signé.
 - **R04**. Vérification statique des identifiants des paquets, des fichiers d'icône et des liens de documentation. Le test CLI intégré au build vérifie l'identité de l'exécutable.
 
 ## Écarts et conditions de validation

@@ -158,14 +158,14 @@ QString verificationReportPath(const Track& track, const QString& fallbackName, 
 QString integrityReportPath(const std::vector<AudioVerificationResult>& results)
 {
     return results.empty()
-             ? QDir::home().filePath(u"fooyin-integrity-verification.txt"_s)
-             : verificationReportPath(results.front().track, u"fooyin-integrity-verification"_s, u".txt"_s);
+             ? QDir::home().filePath(u"loobar2000-integrity-verification.txt"_s)
+             : verificationReportPath(results.front().track, u"loobar2000-integrity-verification"_s, u".txt"_s);
 }
 
 QString integrityReport(const std::vector<AudioVerificationResult>& results)
 {
     QStringList lines{
-        u"fooyin File Integrity Verification"_s,
+        u"loobar2000 File Integrity Verification"_s,
         VerificationController::tr("Generated: %1").arg(QDateTime::currentDateTime().toString(Qt::ISODate)),
         {}};
     int succeeded{0};
@@ -205,9 +205,9 @@ QString integrityReport(const std::vector<AudioVerificationResult>& results)
 QString albumReportPath(const std::vector<AccurateRip::TrackResult>& results)
 {
     if(results.empty()) {
-        return QDir::home().filePath(u"fooyin-accuraterip-verification.log"_s);
+        return QDir::home().filePath(u"loobar2000-accuraterip-verification.log"_s);
     }
-    return verificationReportPath(results.front().track, u"fooyin-accuraterip-verification"_s, u".log"_s);
+    return verificationReportPath(results.front().track, u"loobar2000-accuraterip-verification"_s, u".log"_s);
 }
 
 struct AccurateRipOutcomeCounts
@@ -288,7 +288,7 @@ QString accurateRipSummary(const AccurateRipOutcomeCounts& counts)
 QString accurateRipReport(const AccurateRip::DiscId& discId, const std::vector<AccurateRip::TrackResult>& results)
 {
     QStringList lines{
-        u"fooyin AccurateRip verification log"_s,
+        u"loobar2000 AccurateRip verification log"_s,
         VerificationController::tr("Generated: %1").arg(QDateTime::currentDateTime().toString(Qt::ISODate)),
         {}};
 

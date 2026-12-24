@@ -160,7 +160,7 @@ void ExportLayoutDialog::accept()
 void ExportLayoutDialog::exportLayout()
 {
     const QString path = !m_pathEdit->text().isEmpty() ? m_pathEdit->text() : Gui::layoutsPath() + m_nameEdit->text();
-    const QString saveFile = QFileDialog::getSaveFileName(this, tr("Save Layout"), path, tr("fooyin Layout (*.fyl)"),
+    const QString saveFile = QFileDialog::getSaveFileName(this, tr("Save Layout"), path, tr("loobar2000 Layout (*.fyl)"),
                                                           nullptr, QFileDialog::DontResolveSymlinks);
     if(saveFile.isEmpty()) {
         return;

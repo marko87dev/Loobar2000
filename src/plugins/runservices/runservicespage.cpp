@@ -134,12 +134,12 @@ RunServicesPageWidget::RunServicesPageWidget(SettingsManager* settings)
             messageBox.setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
             messageBox.setText(
                 tr("<p>The Flatpak sandbox cannot directly launch applications installed on the host. "
-                   "To allow fooyin to launch host applications, add <code>org.freedesktop.Flatpak</code> to fooyin’s "
+                   "To allow loobar2000 to launch host applications, add <code>org.freedesktop.Flatpak</code> to loobar2000’s "
                    "Session Bus ‘talk’ permissions in Flatseal, or run:</p>"
-                   "<pre>flatpak override --user --talk-name=org.freedesktop.Flatpak org.fooyin.fooyin</pre>"
+                   "<pre>flatpak override --user --talk-name=org.freedesktop.Flatpak io.github.loobar2000</pre>"
                    "<p>Then prefix each service command with <code>flatpak-spawn --host</code>. For example:</p>"
                    "<pre>flatpak-spawn --host spek \\\"%filepath%\\\"</pre>"
-                   "<p>This permission allows fooyin to run arbitrary commands outside the sandbox. Only enable "
+                   "<p>This permission allows loobar2000 to run arbitrary commands outside the sandbox. Only enable "
                    "it if you trust your configured services.</p>"));
             messageBox.exec();
         });
