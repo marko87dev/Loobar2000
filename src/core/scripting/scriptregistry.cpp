@@ -667,6 +667,12 @@ void ScriptRegistryPrivate::addDefaultFunctions()
                 QT_TRANSLATE_NOOP("Fooyin", "Multiplies numeric arguments"), {}, FunctionKind::Mul);
     addFunction(u"div"_s, u"$div(x,y)"_s, QT_TRANSLATE_NOOP("Fooyin", "Numeric"),
                 QT_TRANSLATE_NOOP("Fooyin", "Divides the first value by the second"), {}, FunctionKind::Div);
+    addFunction(u"muldiv"_s, u"$muldiv(x,y,z)"_s, QT_TRANSLATE_NOOP("Fooyin", "Numeric"),
+                QT_TRANSLATE_NOOP("Fooyin", "Multiplies two integers and divides the result by a third"),
+                makeScriptFunctionInvoker<Scripting::muldiv>());
+    addFunction(u"peak_to_db"_s, u"$peak_to_db(peak)"_s, QT_TRANSLATE_NOOP("Fooyin", "Numeric"),
+                QT_TRANSLATE_NOOP("Fooyin", "Formats a linear audio peak in decibels"),
+                makeScriptFunctionInvoker<Scripting::peakToDb>());
     addFunction(u"min"_s, u"$min(x,y,…)"_s, QT_TRANSLATE_NOOP("Fooyin", "Numeric"),
                 QT_TRANSLATE_NOOP("Fooyin", "Returns the smallest numeric value"),
                 makeScriptFunctionInvoker<Scripting::min>());
@@ -770,6 +776,12 @@ void ScriptRegistryPrivate::addDefaultFunctions()
                 makeScriptFunctionInvoker<Scripting::sep>());
     addFunction(u"crlf"_s, u"$crlf()"_s, QT_TRANSLATE_NOOP("Fooyin", "String"),
                 QT_TRANSLATE_NOOP("Fooyin", "Returns a newline"), makeScriptFunctionInvoker<Scripting::crlf>());
+    addFunction(u"char"_s, u"$char(codepoint)"_s, QT_TRANSLATE_NOOP("Fooyin", "String"),
+                QT_TRANSLATE_NOOP("Fooyin", "Returns the character for a Unicode code point"),
+                makeScriptFunctionInvoker<Scripting::unicodeCharacter>());
+    addFunction(u"fix_eol"_s, u"$fix_eol(text[,suffix])"_s, QT_TRANSLATE_NOOP("Fooyin", "String"),
+                QT_TRANSLATE_NOOP("Fooyin", "Keeps the first line and appends a suffix when truncated"),
+                makeScriptFunctionInvoker<Scripting::fixEol>());
     addFunction(u"tab"_s, u"$tab()"_s, QT_TRANSLATE_NOOP("Fooyin", "String"),
                 QT_TRANSLATE_NOOP("Fooyin", "Returns a tab character"), makeScriptFunctionInvoker<Scripting::tab>());
     addFunction(u"swapprefix"_s, u"$swapprefix(text)"_s, QT_TRANSLATE_NOOP("Fooyin", "String"),
@@ -797,6 +809,9 @@ void ScriptRegistryPrivate::addDefaultFunctions()
                 QT_TRANSLATE_NOOP("Fooyin", "Builds an abbreviation"), makeScriptFunctionInvoker<Scripting::abbr>());
     addFunction(u"caps"_s, u"$caps(text)"_s, QT_TRANSLATE_NOOP("Fooyin", "String"),
                 QT_TRANSLATE_NOOP("Fooyin", "Capitalises words"), makeScriptFunctionInvoker<Scripting::caps>());
+    addFunction(u"caps2"_s, u"$caps2(text)"_s, QT_TRANSLATE_NOOP("Fooyin", "String"),
+                QT_TRANSLATE_NOOP("Fooyin", "Capitalises words while preserving their existing uppercase letters"),
+                makeScriptFunctionInvoker<Scripting::capsPreservingCase>());
     addFunction(u"directory"_s, u"$directory(path[,level])"_s, QT_TRANSLATE_NOOP("Fooyin", "Path"),
                 QT_TRANSLATE_NOOP(
                     "Fooyin", "Returns a parent directory name. Level defaults to 1; negative levels count from the "

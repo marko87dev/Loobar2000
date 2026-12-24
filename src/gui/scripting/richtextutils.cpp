@@ -233,7 +233,7 @@ QString richTextToHtmlImpl(const RichText& richText, const QColor& linkColour, i
         else {
             html
                 += u"<tr><td align=\"left\" valign=\"top\">%1</td>"
-                   "<td align=\"right\" valign=\"top\">%2</td></tr>"_s.arg(
+                   u"<td align=\"right\" valign=\"top\">%2</td></tr>"_s.arg(
                        richTextSpansToHtml(left, linkColour, palette), richTextSpansToHtml(right, linkColour, palette));
         }
     };

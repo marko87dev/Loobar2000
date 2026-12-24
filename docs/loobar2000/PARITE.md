@@ -43,7 +43,7 @@ Les phases sont décrites dans le [plan](PLAN.md). Les lignes se déclinent par 
 | U01 | Panneaux, conteneurs, splitters, onglets et mode édition | Hérité | P3 | Reconstruire trois layouts de complexité croissante et restaurer l'arborescence. |
 | U02 | Presets, import/export de layouts et composants absents | Partiel | P3/P4 | Round-trip, version de profil, valeurs inconnues et placeholders récupérables. |
 | U03 | Colonnes, groupes, tris, menus, actions et barres d'outils | Partiel | P3 | Workflows Default UI et Columns UI reproduits avec identité visuelle propre. |
-| U04 | Title Formatting, variables, fonctions et échappements | Partiel | P3 | Catalogue des champs et fonctions, jeux entrée/sortie par contexte. |
+| U04 | Title Formatting, variables, fonctions et échappements | Partiel | P3 | Catalogue des champs et fonctions, jeux entrée/sortie par contexte. Sur 79 noms du manuel livré avec foobar2000 2.26.5, 67 ont une correspondance nominale dans Fooyin 0.16.2. loobar2000 ajoute `caps2`, `char`, `fix_eol`, `muldiv` et `peak_to_db`. Restent à qualifier `ansi`, `channels`, `pad_right`, `padcut`, `padcut_right`, `roman` et `rot13`, ainsi que les différences de sémantique des fonctions communes. |
 | U05 | Recherche avancée et syntaxe des autoplaylists | Partiel | P3 | Précédence, opérateurs, casse, dates et champs manquants sur même collection. |
 | U06 | Thèmes, couleurs, photos, polices, espacement, densité et DPI | Hérité | P3 | Préréglages et thème custom, rendu et mise à l'échelle sur trois OS. |
 | U07 | Panneaux JavaScript, events et API UI | Partiel | P3/P6 | Événements et peinture, exemples portés, permissions et erreurs traçables. |

@@ -315,6 +315,22 @@ TEST_F(ScriptParserTest, CapsTest)
     EXPECT_TRUE(m_parser.evaluate(uR"($caps(""))"_s).isEmpty());
 }
 
+TEST_F(ScriptParserTest, FoobarFormattingFunctions)
+{
+    EXPECT_EQ(u"Blah BLAH", m_parser.evaluate(u"$caps2(blah BLAH)"_s));
+    EXPECT_EQ(u"Mother-In-LAW", m_parser.evaluate(u"$caps2(mother-in-LAW)"_s));
+    EXPECT_EQ(u"◊", m_parser.evaluate(u"$char(9674)"_s));
+    EXPECT_EQ(u"\U0001F3B5", m_parser.evaluate(u"$char(127925)"_s));
+    EXPECT_TRUE(m_parser.evaluate(u"$char(55296)"_s).isEmpty());
+    EXPECT_EQ(u"Headline (…)", m_parser.evaluate(u"$fix_eol(Headline$crlf()detail)"_s));
+    EXPECT_EQ(u"Headline...", m_parser.evaluate(u"$fix_eol(Headline$char(13)detail,...)"_s));
+    EXPECT_EQ(u"Headline", m_parser.evaluate(u"$fix_eol(Headline,...) "_s).trimmed());
+    EXPECT_EQ(u"10", m_parser.evaluate(u"$muldiv(7,3,2)"_s));
+    EXPECT_EQ(u"2000000000", m_parser.evaluate(u"$muldiv(2000000000,2000000000,2000000000)"_s));
+    EXPECT_EQ(u"-1", m_parser.evaluate(u"$muldiv(7,3,0)"_s));
+    EXPECT_EQ(u"-6.02 dB", m_parser.evaluate(u"$peak_to_db(0.5)"_s));
+}
+
 TEST_F(ScriptParserTest, DirectoryLevels)
 {
     const QDir root    = QDir::root();

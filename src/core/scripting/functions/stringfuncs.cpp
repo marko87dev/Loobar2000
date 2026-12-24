@@ -806,6 +806,35 @@ QString caps(const QStringList& vec)
     return Utils::capitalise(vec.front());
 }
 
+QString capsPreservingCase(const QStringList& vec)
+{
+    return vec.size() == 1 ? Utils::capitalise(vec.front(), true) : QString{};
+}
+
+QString unicodeCharacter(const QStringList& vec)
+{
+    if(vec.size() != 1) {
+        return {};
+    }
+    bool ok{false};
+    const auto codepoint = static_cast<char32_t>(vec.front().toUInt(&ok));
+    if(!ok || codepoint > 0x10FFFF || QChar::isSurrogate(codepoint)) {
+        return {};
+    }
+    return QString::fromUcs4(&codepoint, 1);
+}
+
+QString fixEol(const QStringList& vec)
+{
+    if(vec.empty() || vec.size() > 2) {
+        return {};
+    }
+    static const QRegularExpression lineEnd{u"[\r\n]"_s};
+    const QString& text = vec.front();
+    const auto end      = text.indexOf(lineEnd);
+    return end < 0 ? text : text.left(end) + (vec.size() == 2 ? vec.back() : u" (…)"_s);
+}
+
 QString directory(const QStringList& vec)
 {
     const QString path = directoryPath(vec);

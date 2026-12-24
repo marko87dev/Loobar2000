@@ -32,6 +32,7 @@
 
 #include <unicode/brkiter.h>
 #include <unicode/locid.h>
+#include <unicode/stringoptions.h>
 #include <unicode/ucnv.h>
 #include <unicode/ucsdet.h>
 #include <unicode/unistr.h>
@@ -107,6 +108,11 @@ QString elideTextWithBreaks(const QString& text, const QFontMetrics& fontMetrics
 
 QString capitalise(const QString& str)
 {
+    return capitalise(str, false);
+}
+
+QString capitalise(const QString& str, bool preserveCase)
+{
     if(str.isEmpty() || str.size() > std::numeric_limits<int32_t>::max()) {
         return str;
     }
@@ -126,7 +132,7 @@ QString capitalise(const QString& str)
     }
 
     icu::UnicodeString capitalised{reinterpret_cast<const char16_t*>(str.utf16()), static_cast<int32_t>(str.size())};
-    capitalised.toTitle(wordIterator.get(), icu::Locale::getRoot());
+    capitalised.toTitle(wordIterator.get(), icu::Locale::getRoot(), preserveCase ? U_TITLECASE_NO_LOWERCASE : 0);
 
     return capitalised.isBogus() ? str : QString::fromUtf16(capitalised.getBuffer(), capitalised.length());
 }

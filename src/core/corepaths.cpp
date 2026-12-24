@@ -63,7 +63,7 @@ QStringList pluginPaths()
     appendPath(appPath.absolutePath() + u"/plugins"_s);
 
     const QStringList environmentPaths
-        = qEnvironmentVariable("FOOYIN_PLUGIN_PATH").split(QDir::listSeparator(), Qt::SkipEmptyParts);
+        = qEnvironmentVariable("LOOBAR2000_PLUGIN_PATH").split(QDir::listSeparator(), Qt::SkipEmptyParts);
     for(const QString& path : environmentPaths) {
         appendPath(path);
     }
@@ -75,20 +75,11 @@ QStringList pluginPaths()
 
 QString userPluginsPath()
 {
-#ifdef Q_OS_WIN
     if(Utils::isPortable()) {
         const QDir appPath{QCoreApplication::applicationDirPath()};
         return Utils::createPath(Utils::File::cleanPath(appPath.absolutePath() + u"/plugins"_s));
     }
-    return Utils::createPath(
-        Utils::File::cleanPath(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)) + u"/plugins"_s);
-#else
-    if(Utils::isFlatpak()) {
-        return Utils::createPath(Utils::File::cleanPath(
-            u"%1/.var/app/org.fooyin.fooyin/.local/lib/fooyin/plugins/"_s.arg(QDir::homePath())));
-    }
-    return Utils::createPath(Utils::File::cleanPath(u"%1/.local/lib/fooyin/plugins/"_s.arg(QDir::homePath())));
-#endif
+    return Utils::createPath(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation), u"plugins"_s);
 }
 
 QString translationsPath()

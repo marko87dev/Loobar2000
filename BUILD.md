@@ -161,14 +161,14 @@ configuration has completed, select **Build All** from the **Build** menu.
 
 ### Additional plugin directories
 
-Set the `FOOYIN_PLUGIN_PATH` environment variable before starting fooyin to search additional directories for plugins.
+Set the `LOOBAR2000_PLUGIN_PATH` environment variable before starting loobar2000 to search additional directories for plugins.
 Separate multiple directories with `:` on Linux and macOS, or `;` on Windows. These directories are searched in
 addition to the default plugin directories.
 
 For example, on Linux:
 
 ```sh
-FOOYIN_PLUGIN_PATH="/path/to/plugins:/path/to/more/plugins" fooyin
+LOOBAR2000_PLUGIN_PATH="/path/to/plugins:/path/to/more/plugins" loobar2000
 ```
 
 ## Installing

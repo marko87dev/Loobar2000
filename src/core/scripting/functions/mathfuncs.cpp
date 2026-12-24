@@ -19,9 +19,14 @@
 
 #include "mathfuncs.h"
 
+#include <utils/audioutils.h>
+
 #include <QLocale>
 
+#include <cmath>
 #include <random>
+
+using namespace Qt::StringLiterals;
 
 namespace {
 uint32_t getRandomU32(uint32_t min, uint32_t max)
@@ -74,6 +79,29 @@ QString mul(const QStringList& vec)
 QString div(const QStringList& vec)
 {
     return baseOperation(vec, std::divides<>());
+}
+
+QString muldiv(const QStringList& vec)
+{
+    if(vec.size() != 3) {
+        return {};
+    }
+    const auto product = static_cast<qint64>(vec.at(0).toInt()) * vec.at(1).toInt();
+    const int divisor  = vec.at(2).toInt();
+    return QString::number(divisor == 0 ? -1 : product / divisor);
+}
+
+QString peakToDb(const QStringList& vec)
+{
+    if(vec.size() != 1) {
+        return {};
+    }
+    bool ok{false};
+    const double amplitude = vec.front().toDouble(&ok);
+    if(!ok || !std::isfinite(amplitude) || amplitude < 0.0) {
+        return {};
+    }
+    return QString::number(Audio::volumeToDb(amplitude), 'f', 2) + u" dB"_s;
 }
 
 QString min(const QStringList& vec)

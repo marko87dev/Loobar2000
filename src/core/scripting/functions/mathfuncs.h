@@ -28,6 +28,8 @@ QString add(const QStringList& vec);
 QString sub(const QStringList& vec);
 QString mul(const QStringList& vec);
 QString div(const QStringList& vec);
+QString muldiv(const QStringList& vec);
+QString peakToDb(const QStringList& vec);
 QString mod(const QStringList& vec);
 QString min(const QStringList& vec);
 QString max(const QStringList& vec);
