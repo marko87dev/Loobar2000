@@ -15,7 +15,7 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 - Pile retenue : C++23, Qt 6 Widgets, CMake, FFmpeg, TagLib, SQLite et les sorties audio natives. On conserve le moteur, le SDK et les widgets de Fooyin comme point de départ.
 - La branche livre l'identité loobar2000, des profils et dossiers de plugins isolés, l'import de sélections M3U `#foo-subsongs`, l'export des sélections CUE numérotées et cinq fonctions de compatibilité Title Formatting.
 - Le banc Linux utilise Ubuntu 24.04 x86-64 sous QEMU/WHPX. La compilation Windows utilise MSVC 19.44, Qt 6.10.2 et les dépendances vcpkg épinglées. Les paquets locaux et les rapports détaillés vont dans `build/artifacts`.
-- Les paquets locaux ont passé 982 tests sous Linux et 919 sous Windows. Le paquet Debian a été installé et l'archive Windows portable a été démarrée dans un profil de vérification. La branche ne possède pas encore de build macOS ARM64 validé, ni de mesure sur DAC.
+- La version 0.2 a passé 982 tests sous Linux et 919 sous Windows. Le paquet Debian a été installé et la version exacte du binaire portable Windows a été vérifiée. Le build macOS ARM64 et les mesures sur DAC restent à valider.
 - Référence Windows téléchargée auprès de l'éditeur et vérifiée Authenticode. Les manuels livrés avec l'installeur ont servi à inventorier les fonctions, sans intégrer leurs fichiers au fork.
 
 ## Documents de travail
