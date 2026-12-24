@@ -1464,7 +1464,8 @@ TEST_F(ScriptParserTest, QueryInExpressionsAndQuotedValues)
     EXPECT_EQ(tracks, m_filter.filter(uR"(missing NOT IN ("", "Jazz"))"_s, tracks));
     EXPECT_EQ(tracks, m_filter.filter(uR"(title IN ("other", " Rock, Jazz (Live) "))"_s, tracks));
     EXPECT_TRUE(m_filter.filter(uR"QUERY(title IN ("Rock, Jazz (Live)"))QUERY"_s, tracks).empty());
-    EXPECT_EQ(tracks, m_filter.filter(uR"(comment IN ("say \"hello\""))"_s, tracks));
+    const QString escapedComment = uR"(comment IN ("say \"hello\""))"_s;
+    EXPECT_EQ(tracks, m_filter.filter(escapedComment, tracks));
 
     track.setTitle(u""_s);
     EXPECT_TRUE(m_parser.parseQuery(uR"(title IN (""))"_s).isValid());
@@ -1558,7 +1559,8 @@ TEST_F(ScriptParserTest, QueryHasAnyExpressionsAndQuotedValues)
     EXPECT_EQ(tracks, m_filter.filter(uR"(title HAS ANY ($replace("demo", "demo", "live")))"_s, tracks));
     EXPECT_EQ(tracks, m_filter.filter(uR"(title HAS ANY (%missing%, "live"))"_s, tracks));
     EXPECT_EQ(tracks, m_filter.filter(uR"(title HAS ANY ("Rock, Jazz", "demo"))"_s, tracks));
-    EXPECT_EQ(tracks, m_filter.filter(uR"(comment HAS ANY ("say \"hello\"", "demo"))"_s, tracks));
+    const QString escapedComment = uR"(comment HAS ANY ("say \"hello\"", "demo"))"_s;
+    EXPECT_EQ(tracks, m_filter.filter(escapedComment, tracks));
     EXPECT_EQ(tracks, m_filter.filter(uR"(title HAS ANY (""))"_s, tracks));
     EXPECT_TRUE(m_filter.filter(uR"(missing HAS ANY ("", "live"))"_s, tracks).empty());
     EXPECT_EQ(tracks, m_filter.filter(uR"(missing NOT HAS ANY ("", "live"))"_s, tracks));
