@@ -418,8 +418,13 @@ qt_add_resources(SOURCES data/layouts.qrc)
 qt_add_executable(fooyin WIN32 MACOSX_BUNDLE ${SOURCES} ${TRANSLATIONS})
 set_target_properties(fooyin PROPERTIES OUTPUT_NAME "${PROJECT_NAME}")
 if(BUILD_TESTING)
-    add_test(NAME loobar2000_cli_version COMMAND fooyin --version)
-    set_tests_properties(loobar2000_cli_version PROPERTIES PASS_REGULAR_EXPRESSION "^loobar2000 " TIMEOUT 15)
+    add_test(
+        NAME loobar2000_cli_version
+        COMMAND
+            "${CMAKE_COMMAND}" "-DEXECUTABLE=$<TARGET_FILE:fooyin>" "-DEXPECTED=${PROJECT_NAME} ${FOOYIN_VERSION}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/CheckCliVersion.cmake"
+    )
+    set_tests_properties(loobar2000_cli_version PROPERTIES TIMEOUT 15)
 endif()
 if(APPLE)
     set_target_properties(fooyin PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${FOOYIN_OUTPUT_PREFIX}")
