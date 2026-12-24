@@ -49,7 +49,8 @@ QString compilerVersion()
 
 QString copyright()
 {
-    return u"Copyright © 2022–2026, Luke Taylor. All rights reserved.<br/>"
+    return u"loobar2000 was created by Marko.<br/>"
+           "Fooyin copyright © 2022–2026, Luke Taylor and contributors.<br/>"
            "<br/>"
            "%1 is free software released under GPL and is based on %2<br/>"
            "<br/>"

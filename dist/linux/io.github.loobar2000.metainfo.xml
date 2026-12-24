@@ -5,6 +5,9 @@
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>GPL-3.0-or-later</project_license>
     <name>loobar2000</name>
+    <developer id="io.github.loobar2000">
+        <name>Marko</name>
+    </developer>
     <summary>Music player with a configurable layout</summary>
     <description>
         <p>Play and manage local music collections with editable playlists,
