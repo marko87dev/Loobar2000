@@ -2232,7 +2232,7 @@ TEST(PlaybackHistoryServiceTest, FailedClearKeepsActiveEventAndAllowsRetry)
                     .submit([](const DbConnectionProvider& provider) {
                         DbQuery trigger{provider.db(),
                                         u"CREATE TRIGGER PreventHistoryClear BEFORE DELETE ON PlaybackSources "
-                                        "BEGIN SELECT RAISE(ABORT, 'History clear rejected'); END;"_s};
+                                        u"BEGIN SELECT RAISE(ABORT, 'History clear rejected'); END;"_s};
                         return trigger.exec();
                     })
                     .result());
