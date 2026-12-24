@@ -17,6 +17,7 @@ Conserver la possibilité de reprendre des mises à jour upstream. Le projet peu
 - [x] Cloner Fooyin sur le tag `v0.16.2`, conserver le distant `upstream` et créer la branche `loobar2000`.
 - [x] Fixer les références desktop et établir audit, registre de parité et architecture.
 - [ ] Reprendre les workflows amont, exécuter un build non modifié par OS, avec un journal et un manifeste des plugins effectivement compilés.
+- [x] Compiler et tester le socle sous Ubuntu 24.04 x86-64. Qualifier le build du fork sous Linux et Windows x86-64. Voir les [preuves de validation](VALIDATION.md) et l'écart de compilation MSVC de la base non modifiée.
 - [ ] Activer et exécuter CTest sur Mac dans le banc de référence. Le workflow Mac épinglé construit un DMG mais ne lance pas une étape CTest.
 - [ ] Relever les binaires de comparaison officiels, leur version, leur empreinte et les composants sélectionnés. Créer des profils de test vierges, puis des profils personnalisés. Garder les exécutables et les profils personnels hors de Git.
 - [ ] Capturer les menus, préférences, exports et comportements avec un jeu de pistes reproductible. Échantillonner une installation par défaut et une étendue sur les deux OS de référence. Noter les écarts entre notes officielles et comportements.
@@ -40,6 +41,8 @@ Le dossier de build doit rester hors des livrables suivis. Pour Windows et Mac, 
 - Adapter CI et empaquetage sur les trois cibles. Créer des builds internes installables et isolés. Tester fichier ouvert par argument, instance unique, profil neuf, package installé à côté de l'amont et erreurs de chargement.
 - Ajouter un inventaire de build consultable dans l'application ou la sortie diagnostic. Relever formats, plugins, sorties, migrations et versions.
 - **Sortie**. Première préversion qui se lance, importe une bibliothèque locale, lit un fichier compatible et cohabite avec Fooyin sur les trois cibles.
+
+La préversion a été empaquetée en Debian amd64 et en archive portable/installeur Windows x64. La ligne macOS reste ouverte sur la révision du fork.
 
 ## P2 — Moteur et sortie Hi-Fi
 

@@ -12,7 +12,10 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 - Référence initiale de parité : foobar2000 2.26.5 sur Windows et macOS, options et composants versionnés séparément.
 - Cibles de livraison confirmées : Linux x86-64, Windows x86-64, macOS Apple Silicon ARM64. Les configurations Linux ARM64 et Windows ARM64 sont des acquis amont à préserver lorsqu'elles ne ralentissent pas le périmètre. Mobile, Apple TV et Mac Intel sont hors du premier cycle desktop.
 - Pile retenue : C++23, Qt 6 Widgets, CMake, FFmpeg, TagLib, SQLite et les sorties audio natives. On conserve le moteur, le SDK et les widgets de Fooyin comme point de départ.
-- Au démarrage, le checkout est encore sous l'identité Fooyin. Les livrables présents sont le dépôt local et la documentation. Aucun build, test d'écoute, passage comparatif de l'original ni publication n'a été exécuté. WSL et CMake ne sont pas disponibles dans le terminal hôte utilisé au démarrage.
+- La branche livre l'identité loobar2000, des profils et dossiers de plugins isolés, l'import de sélections M3U `#foo-subsongs`, l'export des sélections CUE numérotées et cinq fonctions de compatibilité Title Formatting.
+- Le banc Linux utilise Ubuntu 24.04 x86-64 sous QEMU/WHPX. La compilation Windows utilise MSVC 19.44, Qt 6.10.2 et les dépendances vcpkg épinglées. Les paquets locaux et les rapports détaillés vont dans `build/artifacts`.
+- Les paquets locaux ont passé 982 tests sous Linux et 919 sous Windows. Le paquet Debian a été installé et l'archive Windows portable a été démarrée dans un profil de vérification. La branche ne possède pas encore de build macOS ARM64 validé, ni de mesure sur DAC.
+- Référence Windows téléchargée auprès de l'éditeur et vérifiée Authenticode. Les manuels livrés avec l'installeur ont servi à inventorier les fonctions, sans intégrer leurs fichiers au fork.
 
 ## Documents de travail
 
@@ -20,12 +23,13 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 - [Matrice de parité](docs/loobar2000/PARITE.md)
 - [Architecture et validation Hi-Fi](docs/loobar2000/ARCHITECTURE.md)
 - [Plan de développement et de livraison](docs/loobar2000/PLAN.md)
+- [Résultats de validation](docs/loobar2000/VALIDATION.md)
 
 ## Reprise
 
-1. Partir de la phase P0 du plan. Capturer l'amont propre sur les trois cibles 64 bits et établir le banc de référence.
-2. Consigner les versions, options, rapports et erreurs reproductibles. Remplacer les hypothèses uniquement après observation.
-3. Tenir la matrice à jour avec l'identifiant, la plateforme, la fixture, le résultat et la version. Les fonctionnalités héritées sont des candidats à la validation.
-4. Livrer par tranches utilisables, conserver le comportement des utilisateurs existants et maintenir les migrateurs sur des copies de profils de test.
+1. Reprendre les écarts et preuves de [validation](docs/loobar2000/VALIDATION.md). Compiler et tester le fork sur Mac ARM64 dès qu'un runner Apple Silicon est accessible.
+2. Qualifier les sorties audio et le gapless sur les périphériques du banc Hi-Fi, avec mesure au point de capture.
+3. Étendre la compatibilité des scripts et imports à partir de la matrice. Marquer chaque cas avec l'identifiant, la plateforme, la fixture, le résultat et la version.
+4. Conserver des changements testables, le comportement des utilisateurs existants et des copies de profils fictifs pour les migrateurs.
 
 Mettre ce fichier à jour lorsque la base amont, les contrats techniques, le prochain jalon ou les blocages changent. Les résultats détaillés de validation ont leur place dans les rapports ou à côté des tests concernés.
