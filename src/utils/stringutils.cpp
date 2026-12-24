@@ -106,12 +106,8 @@ QString elideTextWithBreaks(const QString& text, const QFontMetrics& fontMetrics
     return lines.join(QChar::LineSeparator);
 }
 
-QString capitalise(const QString& str)
-{
-    return capitalise(str, false);
-}
-
-QString capitalise(const QString& str, bool preserveCase)
+namespace {
+QString capitaliseWithCaseOption(const QString& str, bool preserveCase)
 {
     if(str.isEmpty() || str.size() > std::numeric_limits<int32_t>::max()) {
         return str;
@@ -135,6 +131,17 @@ QString capitalise(const QString& str, bool preserveCase)
     capitalised.toTitle(wordIterator.get(), icu::Locale::getRoot(), preserveCase ? U_TITLECASE_NO_LOWERCASE : 0);
 
     return capitalised.isBogus() ? str : QString::fromUtf16(capitalised.getBuffer(), capitalised.length());
+}
+} // namespace
+
+QString capitalise(const QString& str)
+{
+    return capitaliseWithCaseOption(str, false);
+}
+
+QString capitalisePreservingCase(const QString& str)
+{
+    return capitaliseWithCaseOption(str, true);
 }
 
 QByteArray detectEncoding(const QByteArray& content, const DetectEncodingOptions& options)

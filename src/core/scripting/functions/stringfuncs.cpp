@@ -808,7 +808,7 @@ QString caps(const QStringList& vec)
 
 QString capsPreservingCase(const QStringList& vec)
 {
-    return vec.size() == 1 ? Utils::capitalise(vec.front(), true) : QString{};
+    return vec.size() == 1 ? Utils::capitalisePreservingCase(vec.front()) : QString{};
 }
 
 QString unicodeCharacter(const QStringList& vec)
@@ -832,7 +832,7 @@ QString fixEol(const QStringList& vec)
     static const QRegularExpression lineEnd{u"[\r\n]"_s};
     const QString& text = vec.front();
     const auto end      = text.indexOf(lineEnd);
-    return end < 0 ? text : text.left(end) + (vec.size() == 2 ? vec.back() : u" (…)"_s);
+    return end < 0 ? text : text.left(end) + (vec.size() == 2 ? vec.back() : u" (\u2026)"_s);
 }
 
 QString directory(const QStringList& vec)

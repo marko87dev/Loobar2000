@@ -319,12 +319,12 @@ TEST_F(ScriptParserTest, FoobarFormattingFunctions)
 {
     EXPECT_EQ(u"Blah BLAH", m_parser.evaluate(u"$caps2(blah BLAH)"_s));
     EXPECT_EQ(u"Mother-In-LAW", m_parser.evaluate(u"$caps2(mother-in-LAW)"_s));
-    EXPECT_EQ(u"◊", m_parser.evaluate(u"$char(9674)"_s));
+    EXPECT_EQ(u"\u25CA", m_parser.evaluate(u"$char(9674)"_s));
     EXPECT_EQ(u"\U0001F3B5", m_parser.evaluate(u"$char(127925)"_s));
     EXPECT_TRUE(m_parser.evaluate(u"$char(55296)"_s).isEmpty());
-    EXPECT_EQ(u"Headline (…)", m_parser.evaluate(u"$fix_eol(Headline$crlf()detail)"_s));
+    EXPECT_EQ(u"Headline (\u2026)", m_parser.evaluate(u"$fix_eol(Headline$crlf()detail)"_s));
     EXPECT_EQ(u"Headline...", m_parser.evaluate(u"$fix_eol(Headline$char(13)detail,...)"_s));
-    EXPECT_EQ(u"Headline", m_parser.evaluate(u"$fix_eol(Headline,...) "_s).trimmed());
+    EXPECT_EQ(u"Headline", m_parser.evaluate(u"$fix_eol(Headline,...)"_s));
     EXPECT_EQ(u"10", m_parser.evaluate(u"$muldiv(7,3,2)"_s));
     EXPECT_EQ(u"2000000000", m_parser.evaluate(u"$muldiv(2000000000,2000000000,2000000000)"_s));
     EXPECT_EQ(u"-1", m_parser.evaluate(u"$muldiv(7,3,0)"_s));
