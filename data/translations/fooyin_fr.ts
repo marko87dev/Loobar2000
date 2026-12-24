@@ -2003,7 +2003,7 @@
     <message>
         <location filename="../../src/gui/settings/artwork/artworkdownloadpage.cpp" line="251"/>
         <source>Artwork</source>
-        <translation>Illustration</translation>
+        <translation>Pochettes</translation>
     </message>
 </context>
 <context>
@@ -2099,7 +2099,7 @@
     <message>
         <location filename="../../src/gui/settings/artwork/artworkgeneralpage.cpp" line="279"/>
         <source>Artwork</source>
-        <translation>Illustration</translation>
+        <translation>Pochettes</translation>
     </message>
 </context>
 <context>
@@ -2396,7 +2396,7 @@
     <message>
         <location filename="../../src/gui/settings/artwork/artworksearchingpage.cpp" line="140"/>
         <source>Searching</source>
-        <translation>Recherche en cours</translation>
+        <translation>Recherche</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/artwork/artworksearchingpage.cpp" line="141"/>
@@ -2406,7 +2406,7 @@
     <message>
         <location filename="../../src/gui/settings/artwork/artworksearchingpage.cpp" line="141"/>
         <source>Artwork</source>
-        <translation>Illustration</translation>
+        <translation>Pochettes</translation>
     </message>
 </context>
 <context>
@@ -2467,7 +2467,7 @@
     <message>
         <location filename="../../src/gui/settings/artwork/artworksourcespage.cpp" line="265"/>
         <source>Artwork</source>
-        <translation>Illustration</translation>
+        <translation>Pochettes</translation>
     </message>
 </context>
 <context>
@@ -6868,7 +6868,7 @@ Set to 0 for instant speed changes.</translation>
     <message>
         <location filename="../../src/gui/settings/playback/decoderpage.cpp" line="273"/>
         <source>Playback</source>
-        <translation>Lecture en cours</translation>
+        <translation>Lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playback/decoderpage.cpp" line="273"/>
@@ -6900,7 +6900,7 @@ Set to 0 for instant speed changes.</translation>
         <location filename="../../src/gui/settings/playback/devicepage.cpp" line="306"/>
         <location filename="../../src/gui/settings/playback/devicepage.cpp" line="307"/>
         <source>Devices</source>
-        <translation>Dispositifs</translation>
+        <translation>Périphériques</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playback/devicepage.cpp" line="307"/>
@@ -8830,7 +8830,7 @@ Effets ici traiter la sortie combinée finale.</translation>
     <message>
         <location filename="../../src/gui/settings/playback/fadingpage.cpp" line="453"/>
         <source>Fading</source>
-        <translation>Façade</translation>
+        <translation>Fondus</translation>
     </message>
 </context>
 <context>
@@ -8838,7 +8838,7 @@ Effets ici traiter la sortie combinée finale.</translation>
     <message>
         <location filename="../../src/gui/settings/playback/fadingpage.cpp" line="90"/>
         <source>Fading</source>
-        <translation>Façade</translation>
+        <translation>Fondus</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playback/fadingpage.cpp" line="91"/>
@@ -14390,7 +14390,7 @@ Utilisé également dans les éditeurs de notation lorsque ‘Utilisez des symbo
     <message>
         <location filename="../../src/gui/selectioninfo/infowidget.cpp" line="302"/>
         <source>Selection Info</source>
-        <translation>Infos sur la Sélection</translation>
+        <translation>Informations sur la sélection</translation>
     </message>
 </context>
 <context>
@@ -16297,7 +16297,7 @@ Cela améliore la compatibilité avec d&apos;autres lecteurs, mais ne stocke que
         <location filename="../../src/gui/settings/library/librarysortingpage.cpp" line="160"/>
         <location filename="../../src/gui/settings/library/librarysortingpage.cpp" line="161"/>
         <source>Sorting</source>
-        <translation>Triage</translation>
+        <translation>Tri</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/library/librarysortingpage.cpp" line="161"/>
@@ -17593,7 +17593,7 @@ Les paroles locales seront toujours chargées.</translation>
         <location filename="../../src/plugins/lyrics/settings/lyricssavingpage.cpp" line="309"/>
         <location filename="../../src/plugins/lyrics/settings/lyricssavingpage.cpp" line="310"/>
         <source>Saving</source>
-        <translation>Enregistrer</translation>
+        <translation>Enregistrement</translation>
     </message>
     <message>
         <location filename="../../src/plugins/lyrics/settings/lyricssavingpage.cpp" line="310"/>
@@ -18962,7 +18962,7 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
     <message>
         <location filename="../../src/gui/settings/networkpage.cpp" line="218"/>
         <source>Networking</source>
-        <translation>Réseaux</translation>
+        <translation>Réseau</translation>
     </message>
 </context>
 <context>
@@ -19645,7 +19645,7 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
     <message>
         <location filename="../../src/gui/settings/playback/outputpage.cpp" line="389"/>
         <source>Playback</source>
-        <translation>Lecture en cours</translation>
+        <translation>Lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playback/outputpage.cpp" line="389"/>
@@ -19906,7 +19906,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
         <location filename="../../src/gui/menubar/playbackmenu.cpp" line="74"/>
         <location filename="../../src/gui/menubar/playbackmenu.cpp" line="182"/>
         <source>Playback</source>
-        <translation>Lecture en cours</translation>
+        <translation>Lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/menubar/playbackmenu.cpp" line="81"/>
@@ -20136,7 +20136,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/gui/settings/playback/playbackpage.cpp" line="413"/>
         <source>Playback</source>
-        <translation>Lecture en cours</translation>
+        <translation>Lecture</translation>
     </message>
 </context>
 <context>
@@ -20891,7 +20891,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/gui/settings/playlist/playlistcolumnpage.cpp" line="140"/>
         <source>Playlist</source>
-        <translation>Liste de Lecture</translation>
+        <translation>Liste de lecture</translation>
     </message>
 </context>
 <context>
@@ -21292,7 +21292,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/gui/settings/playlist/playlistgeneralpage.cpp" line="231"/>
         <source>Playlist</source>
-        <translation>Liste de Lecture</translation>
+        <translation>Liste de lecture</translation>
     </message>
 </context>
 <context>
@@ -21811,7 +21811,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/gui/settings/playlist/playlistpresetspage.cpp" line="716"/>
         <source>Playlist</source>
-        <translation>Liste de Lecture</translation>
+        <translation>Liste de lecture</translation>
     </message>
 </context>
 <context>
@@ -22001,7 +22001,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/gui/settings/playlist/playlistsavingpage.cpp" line="183"/>
         <source>Saving</source>
-        <translation>Enregistrer</translation>
+        <translation>Enregistrement</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playlist/playlistsavingpage.cpp" line="184"/>
@@ -22039,7 +22039,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/gui/settings/playlist/playlistsavingpage.cpp" line="84"/>
         <source>Saving</source>
-        <translation>Enregistrer</translation>
+        <translation>Enregistrement</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playlist/playlistsavingpage.cpp" line="88"/>
@@ -22572,7 +22572,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/gui/playlist/playlistwidget.cpp" line="262"/>
         <source>Playlist</source>
-        <translation>Liste de Lecture</translation>
+        <translation>Liste de lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/playlist/detachedplaylistsession.cpp" line="47"/>
@@ -24518,7 +24518,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
         <location filename="../../src/plugins/quicktagger/quicktaggerplugin.cpp" line="322"/>
         <location filename="../../src/plugins/quicktagger/quicktaggerplugin.cpp" line="363"/>
         <source>Quick Tagger</source>
-        <translation>Tagger rapide</translation>
+        <translation>Édition rapide des tags</translation>
     </message>
     <message>
         <location filename="../../src/plugins/quicktagger/quicktaggerplugin.cpp" line="135"/>
@@ -24611,7 +24611,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
     <message>
         <location filename="../../src/plugins/rgscanner/rgscannerpage.cpp" line="145"/>
         <source>Playback</source>
-        <translation>Lecture en cours</translation>
+        <translation>Lecture</translation>
     </message>
     <message>
         <location filename="../../src/plugins/rgscanner/rgscannerpage.cpp" line="145"/>
@@ -26661,7 +26661,7 @@ Ctrl+Scroll changes the number of columns. Automatic horizontal gaps are treated
     <message>
         <location filename="../../src/gui/settings/playback/replaygainpage.cpp" line="227"/>
         <source>Playback</source>
-        <translation>Lecture en cours</translation>
+        <translation>Lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/playback/replaygainpage.cpp" line="227"/>
@@ -26990,7 +26990,7 @@ Ctrl+Scroll changes the number of columns. Automatic horizontal gaps are treated
     <message>
         <location filename="../../src/plugins/runservices/runservicespage.cpp" line="327"/>
         <source>Run Services</source>
-        <translation>Exécuter les services</translation>
+        <translation>Services externes</translation>
     </message>
 </context>
 <context>
@@ -27118,7 +27118,7 @@ Ctrl+Scroll changes the number of columns. Automatic horizontal gaps are treated
         <location filename="../../src/plugins/runservices/runservicesplugin.cpp" line="92"/>
         <location filename="../../src/plugins/runservices/runservicesplugin.cpp" line="103"/>
         <source>Run Services</source>
-        <translation>Exécuter les services</translation>
+        <translation>Services externes</translation>
     </message>
     <message>
         <location filename="../../src/plugins/runservices/runservicesplugin.cpp" line="102"/>
@@ -28182,7 +28182,7 @@ Ctrl+Scroll changes the number of columns. Automatic horizontal gaps are treated
     <message>
         <location filename="../../src/gui/settings/searchpage.cpp" line="228"/>
         <source>Searching</source>
-        <translation>Recherche en cours</translation>
+        <translation>Recherche</translation>
     </message>
 </context>
 <context>
@@ -28380,7 +28380,7 @@ Ctrl+Scroll changes the number of columns. Automatic horizontal gaps are treated
     <message>
         <location filename="../../src/gui/search/searchwidget.cpp" line="185"/>
         <source>Playlist</source>
-        <translation>Liste de Lecture</translation>
+        <translation>Liste de lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/search/searchwidget.cpp" line="191"/>
@@ -28521,7 +28521,7 @@ Ctrl+Scroll changes the number of columns. Automatic horizontal gaps are treated
         <location filename="../../src/gui/selectioninfo/selectioninfosettingspage.cpp" line="128"/>
         <location filename="../../src/gui/selectioninfo/selectioninfosettingspage.cpp" line="129"/>
         <source>Selection Info</source>
-        <translation>Infos sur la Sélection</translation>
+        <translation>Informations sur la sélection</translation>
     </message>
     <message>
         <location filename="../../src/gui/selectioninfo/selectioninfosettingspage.cpp" line="129"/>
@@ -30929,7 +30929,7 @@ Des valeurs plus élevées augmentent le détail et l&apos;utilisation de la mé
     <message>
         <location filename="../../src/gui/widgets/statuswidget.cpp" line="606"/>
         <source>Status Bar</source>
-        <translation>Barre d&apos;État</translation>
+        <translation>Barre d’état</translation>
     </message>
     <message>
         <location filename="../../src/gui/widgets/statuswidget.cpp" line="685"/>
@@ -30967,7 +30967,7 @@ Des valeurs plus élevées augmentent le détail et l&apos;utilisation de la mé
     <message>
         <location filename="../../src/gui/settings/widgets/statuswidgetpage.cpp" line="181"/>
         <source>Status Bar</source>
-        <translation>Barre d&apos;État</translation>
+        <translation>Barre d’état</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/widgets/statuswidgetpage.cpp" line="181"/>
@@ -31505,7 +31505,7 @@ Des valeurs plus élevées augmentent le détail et l&apos;utilisation de la mé
     <message>
         <location filename="../../src/gui/splitters/tabstackwidget.cpp" line="54"/>
         <source>Playlist</source>
-        <translation>Liste de Lecture</translation>
+        <translation>Liste de lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/splitters/tabstackwidget.cpp" line="74"/>
@@ -31877,7 +31877,7 @@ Les valeurs d&apos;une source de métadonnées prioritaires peuvent surcharger l
     <message>
         <location filename="../../src/plugins/tageditor/settings/tageditorpage.cpp" line="155"/>
         <source>Tag Editor</source>
-        <translation>Éditeur d&apos;étiquettes</translation>
+        <translation>Éditeur de tags</translation>
     </message>
     <message>
         <location filename="../../src/plugins/tageditor/settings/tageditorpage.cpp" line="155"/>
@@ -35204,7 +35204,7 @@ Prenez %2 pour diviser un widget, ou %3 pour le remplacer.</translation>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="405"/>
         <source>Selection Info</source>
-        <translation>Infos sur la Sélection</translation>
+        <translation>Informations sur la sélection</translation>
     </message>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="424"/>
@@ -35222,7 +35222,7 @@ Prenez %2 pour diviser un widget, ou %3 pour le remplacer.</translation>
         <location filename="../../src/gui/widgets.cpp" line="774"/>
         <location filename="../../src/gui/widgets.cpp" line="1150"/>
         <source>Playlist</source>
-        <translation>Liste de Lecture</translation>
+        <translation>Liste de lecture</translation>
     </message>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="324"/>
@@ -35257,7 +35257,7 @@ Prenez %2 pour diviser un widget, ou %3 pour le remplacer.</translation>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="450"/>
         <source>Status Bar</source>
-        <translation>Barre d&apos;État</translation>
+        <translation>Barre d’état</translation>
     </message>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="458"/>
@@ -35924,7 +35924,7 @@ Les modifications s&apos;appliquent aux flux nouvellement ouverts.</translation>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="1130"/>
         <source>Artwork</source>
-        <translation>Illustration</translation>
+        <translation>Pochettes</translation>
     </message>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="1146"/>
@@ -36690,7 +36690,7 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
         <location filename="../../src/plugins/quicktagger/quicktaggerpage.cpp" line="112"/>
         <location filename="../../src/plugins/quicktagger/quicktaggerpage.cpp" line="113"/>
         <source>Quick Tagger</source>
-        <translation>Tagger rapide</translation>
+        <translation>Édition rapide des tags</translation>
     </message>
     <message>
         <location filename="../../src/plugins/quicktagger/quicktaggerpage.cpp" line="113"/>
@@ -36725,7 +36725,7 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <message>
         <location filename="../../src/plugins/runservices/runservicespage.cpp" line="326"/>
         <source>Run Services</source>
-        <translation>Exécuter les services</translation>
+        <translation>Services externes</translation>
     </message>
 </context>
 <context>
@@ -37230,7 +37230,7 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <message>
         <location filename="../../src/gui/trackselectioncontroller.cpp" line="482"/>
         <source>Artwork</source>
-        <translation>Illustration</translation>
+        <translation>Pochettes</translation>
     </message>
     <message>
         <location filename="../../src/gui/trackselectioncontroller.cpp" line="1966"/>
