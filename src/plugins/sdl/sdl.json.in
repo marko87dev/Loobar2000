@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Output",
     "Description" : "Adds SDL2 as an audio output",
+    "DescriptionFr": "Ajoute SDL2 comme sortie audio",
     "Url" : "https://github.com/fooyin/fooyin"
 }

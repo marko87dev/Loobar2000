@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.DSP",
     "Description" : "Adds a SoX-based resampler DSP",
+    "DescriptionFr": "Ajoute un rééchantillonneur basé sur SoX DSP",
     "Url" : "https://github.com/fooyin/fooyin"
 }

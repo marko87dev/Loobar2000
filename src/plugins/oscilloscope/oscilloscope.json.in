@@ -11,5 +11,6 @@
                 ],
     "Category" : "Display.Visualisations",
     "Description" : "Adds a live oscilloscope widget",
+    "DescriptionFr": "Ajoute un widget oscilloscope en direct",
     "Url" : "https://github.com/ludouzi/fooyin"
 }

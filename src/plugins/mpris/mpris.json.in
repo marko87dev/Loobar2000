@@ -11,5 +11,6 @@
                 ],
     "Category" : "System Integration",
     "Description" : "Adds MPRIS support",
+    "DescriptionFr": "Ajoute le support MPRIS",
     "Url" : "https://github.com/fooyin/fooyin"
 }

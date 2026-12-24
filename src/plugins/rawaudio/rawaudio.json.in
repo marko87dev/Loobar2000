@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Decodes raw PCM data",
+    "DescriptionFr": "Décodes données PCM brutes",
     "Url" : "https://github.com/fooyin/fooyin"
 }

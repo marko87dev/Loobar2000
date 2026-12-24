@@ -11,5 +11,6 @@
                 ],
     "Category" : "Online Services",
     "Description" : "Adds functionality to scrobble to online services",
+    "DescriptionFr": "Ajoute des fonctionnalités aux services en ligne",
     "Url" : "https://github.com/fooyin/fooyin"
 }

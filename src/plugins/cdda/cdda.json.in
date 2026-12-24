@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Plays and extracts audio CDs using libcdio",
+    "DescriptionFr": "Lectures et extraits de CD audio à l'aide de libcdio",
     "Url" : "https://github.com/fooyin/fooyin"
 }

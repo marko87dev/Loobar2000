@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Output",
     "Description" : "Adds PipeWire as an audio output",
+    "DescriptionFr": "Ajoute PipeWire comme sortie audio",
     "Url" : "https://github.com/fooyin/fooyin"
 }

@@ -11,5 +11,6 @@
                 ],
     "Category" : "Display.Visualisations",
     "Description" : "Adds a waveform seekbar",
+    "DescriptionFr": "Ajoute une barre de recherche waveform",
     "Url" : "https://github.com/fooyin/fooyin"
 }

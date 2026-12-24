@@ -12,5 +12,6 @@
   ],
   "Category": "System Integration",
   "Description": "Runs configurable external applications for selected tracks",
+  "DescriptionFr": "Exécute des applications externes configurables pour des pistes sélectionnées",
   "Url": "https://github.com/fooyin/fooyin"
 }

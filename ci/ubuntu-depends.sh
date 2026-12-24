@@ -39,6 +39,7 @@ $SUDO apt-get install -y \
         qt6-tools-dev \
         qt6-tools-dev-tools \
         qt6-l10n-tools \
+        qt6-translations-l10n \
         libavcodec-dev \
         libavfilter-dev \
         libavformat-dev \

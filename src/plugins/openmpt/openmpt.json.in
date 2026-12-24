@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Decodes various tracker module formats using OpenMPT",
+    "DescriptionFr": "Décodes différents formats de modules de tracker en utilisant OpenMPT",
     "Url" : "https://github.com/fooyin/fooyin"
 }

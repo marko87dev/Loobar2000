@@ -11,5 +11,6 @@
                 ],
     "Category" : "Display.Visualisations",
     "Description" : "Adds a projectM visualisation widget",
+    "DescriptionFr": "Ajoute un widget de visualisation de projetM",
     "Url" : "https://github.com/fooyin/fooyin"
 }

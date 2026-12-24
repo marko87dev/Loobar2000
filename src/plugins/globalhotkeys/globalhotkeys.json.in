@@ -12,5 +12,6 @@
   ],
   "Category": "System Integration",
   "Description": "Registers configurable system-wide keyboard shortcuts",
+  "DescriptionFr": "Enregistre les raccourcis clavier configurables à l'échelle du système",
   "Url": "https://github.com/fooyin/fooyin"
 }

@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Decodes files contained in archives",
+    "DescriptionFr": "Décodes des fichiers contenus dans les archives",
     "Url" : "https://github.com/fooyin/fooyin"
 }

@@ -12,5 +12,6 @@
   ],
   "Category": "Audio.Output",
   "Description": "Adds WASAPI as an audio output",
+  "DescriptionFr": "Ajoute WASAPI comme sortie audio",
   "Url": "https://github.com/fooyin/fooyin"
 }

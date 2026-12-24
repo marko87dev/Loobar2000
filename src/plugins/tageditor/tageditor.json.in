@@ -11,5 +11,6 @@
                 ],
     "Category" : "Library.Tagging",
     "Description" : "Adds tag editing to track properties",
+    "DescriptionFr": "Ajoute l'édition des balises pour suivre les propriétés",
     "Url" : "https://github.com/fooyin/fooyin"
 }

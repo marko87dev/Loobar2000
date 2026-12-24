@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Analysis",
     "Description" : "Adds functionality to calculate ReplayGain info",
+    "DescriptionFr": "Ajoute des fonctionnalités pour calculer ReplayGain info",
     "Url" : "https://github.com/fooyin/fooyin"
 }

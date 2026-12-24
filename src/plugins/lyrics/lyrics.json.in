@@ -11,5 +11,6 @@
                 ],
     "Category" : "Display",
     "Description" : "Adds a widget for displaying lyrics",
+    "DescriptionFr": "Ajoute un widget pour afficher les paroles",
     "Url" : "https://github.com/fooyin/fooyin"
 }

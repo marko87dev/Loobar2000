@@ -58,6 +58,9 @@ export DEPLOY_PIPEWIRE=1
 export QT_QPA_PLATFORM=offscreen
 
 "$QUICK_SHARUN" /usr/bin/loobar2000 /usr/lib/loobar2000/plugins
+install -d "$APPDIR/share/loobar2000/translations"
+cp /usr/share/loobar2000/translations/*.qm "$APPDIR/share/loobar2000/translations/"
+printf '%s\n' 'LOOBAR2000_TRANSLATIONS_PATH=${SHARUN_DIR}/share/loobar2000/translations' >> "$APPDIR/.env"
 "$QUICK_SHARUN" --make-appimage
 (
     cd "$BUILD_DIR"

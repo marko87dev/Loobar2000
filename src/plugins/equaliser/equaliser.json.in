@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.DSP",
     "Description" : "Adds a SuperEQ-based equaliser DSP",
+    "DescriptionFr": "Ajoute un DSP d'égalisation basé sur SuperEQ",
     "Url" : "https://github.com/fooyin/fooyin"
 }

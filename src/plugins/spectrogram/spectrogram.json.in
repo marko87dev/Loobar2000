@@ -11,5 +11,6 @@
                 ],
     "Category" : "Display.Visualisations",
     "Description" : "Adds live and full-track spectrograms",
+    "DescriptionFr": "Ajoute des spectrogrammes live et full-track",
     "Url" : "https://github.com/fooyin/fooyin"
 }

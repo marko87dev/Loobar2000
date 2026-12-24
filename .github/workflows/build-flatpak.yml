@@ -21,7 +21,7 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       options: --privileged
     steps:
       - name: Checkout
@@ -52,7 +52,7 @@ jobs:
           FOOYIN_VERSION_SUFFIX: ${{ inputs.version_suffix }}
         shell: bash
         run: |
-          sed -i "/- -DBUILD_PCH=ON/a\\      - -DFOOYIN_VERSION_SUFFIX=${FOOYIN_VERSION_SUFFIX}" \
+          sed -i "/- -DBUILD_PCH=OFF/a\\      - -DFOOYIN_VERSION_SUFFIX=${FOOYIN_VERSION_SUFFIX}" \
             dist/linux/flatpak/io.github.loobar2000.yaml
 
       - name: Build Flatpak

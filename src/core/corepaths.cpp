@@ -84,6 +84,11 @@ QString userPluginsPath()
 
 QString translationsPath()
 {
+    const QString configuredPath = qEnvironmentVariable("LOOBAR2000_TRANSLATIONS_PATH");
+    if(!configuredPath.isEmpty() && QDir{configuredPath}.exists()) {
+        return configuredPath;
+    }
+
     const QDir embeddedPath{u"://translations"_s};
     if(embeddedPath.exists()) {
         return embeddedPath.absolutePath();

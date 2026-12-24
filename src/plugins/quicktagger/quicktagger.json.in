@@ -12,5 +12,6 @@
   ],
   "Category": "Library.Tagging",
   "Description": "Adds configurable quick tagging actions",
+  "DescriptionFr": "Ajoute des actions de marquage rapide configurables",
   "Url": "https://github.com/fooyin/fooyin"
 }

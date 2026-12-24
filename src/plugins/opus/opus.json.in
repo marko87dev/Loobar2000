@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Decodes Opus audio using libopusfile",
+    "DescriptionFr": "Décodes Opus audio en utilisant libopusfile",
     "Url" : "https://github.com/fooyin/fooyin"
 }

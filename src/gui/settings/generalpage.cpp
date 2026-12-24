@@ -23,7 +23,6 @@
 #include "mainwindow.h"
 
 #include <core/application.h>
-#include <core/corepaths.h>
 #include <core/coresettings.h>
 #include <core/internalcoresettings.h>
 #include <gui/guiconstants.h>
@@ -35,29 +34,15 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
-#include <QDir>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QLabel>
+#include <QLocale>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSystemTrayIcon>
 
-#include <ranges>
-
 using namespace Qt::StringLiterals;
-
-constexpr auto SystemLanguage = "Use System Default";
-
-namespace {
-struct SortLanguages
-{
-    bool operator()(const QString& lhs, const QString& rhs) const
-    {
-        return lhs.localeAwareCompare(rhs) < 0;
-    }
-};
-} // namespace
 
 namespace Fooyin {
 class GeneralPageWidget : public SettingsPageWidget
@@ -83,7 +68,6 @@ private:
     QCheckBox* m_minimiseToTray;
 
     QComboBox* m_language;
-    std::map<QString, QString, SortLanguages> m_languageMap;
 };
 
 GeneralPageWidget::GeneralPageWidget(SettingsManager* settings)
@@ -174,8 +158,7 @@ void GeneralPageWidget::load()
 
 void GeneralPageWidget::apply()
 {
-    const QString currentLanguage = m_language->currentText();
-    const auto chosenLanguage = m_languageMap.contains(currentLanguage) ? m_languageMap.at(currentLanguage) : QString{};
+    const auto chosenLanguage = m_language->currentData().toString();
 
     if(chosenLanguage != m_settings->value<Settings::Core::Language>()) {
         m_settings->set<Settings::Core::Language>(chosenLanguage);
@@ -204,45 +187,13 @@ void GeneralPageWidget::reset()
 
 void GeneralPageWidget::loadLanguage()
 {
-    m_languageMap.clear();
-
-    const QDir translationDir{Core::translationsPath()};
-    const QStringList translations = translationDir.entryList({u"*.qm"_s});
-    static const QRegularExpression translationExpr{uR"(^fooyin_(?!en\.qm$)(.*)\.qm$)"_s};
-
-    for(const QString& translation : translations) {
-        const QRegularExpressionMatch translationMatch = translationExpr.match(translation);
-        if(!translationMatch.hasMatch()) {
-            continue;
-        }
-
-        const QString code       = translationMatch.captured(1);
-        QString language         = QLocale::languageToString(QLocale(code).language());
-        const QString nativeName = QLocale(code).nativeLanguageName();
-        if(!nativeName.isEmpty()) {
-            language = nativeName;
-        }
-
-        const auto name     = u"%1 (%2)"_s.arg(language, code);
-        m_languageMap[name] = code;
-    }
-
-    m_language->addItem(QString::fromLatin1(SystemLanguage));
-
-    for(const QString& language : m_languageMap | std::views::keys) {
-        m_language->addItem(language);
-    }
-
+    m_language->clear();
+    m_language->addItem(tr("System language"), QString{});
+    m_language->addItem(u"English"_s, u"en"_s);
+    m_language->addItem(u"Fran\u00e7ais"_s, u"fr"_s);
     const QString currentLang = m_settings->value<Settings::Core::Language>();
-
-    auto langIt = std::ranges::find_if(std::as_const(m_languageMap),
-                                       [currentLang](const auto& lang) { return lang.second == currentLang; });
-    if(langIt == m_languageMap.cend()) {
-        m_language->setCurrentIndex(0);
-    }
-    else {
-        m_language->setCurrentIndex(m_language->findText(langIt->first));
-    }
+    const int index = currentLang.isEmpty() ? 0 : (QLocale{currentLang}.language() == QLocale::French ? 2 : 1);
+    m_language->setCurrentIndex(index);
 }
 
 GeneralPage::GeneralPage(SettingsManager* settings, QObject* parent)

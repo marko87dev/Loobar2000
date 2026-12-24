@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.DSP",
     "Description" : "Adds SoundTouch-based tempo, pitch, and rate DSP nodes",
+    "DescriptionFr": "Ajoute des nœuds DSP basés sur SoundTouch, pitch et rate",
     "Url" : "https://github.com/fooyin/fooyin"
 }

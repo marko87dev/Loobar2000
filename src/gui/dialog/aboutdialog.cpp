@@ -49,30 +49,32 @@ QString compilerVersion()
 
 QString copyright()
 {
-    return u"loobar2000 was created by marko8787dev.<br/>"
-           "Fooyin copyright © 2022–2026, Luke Taylor and contributors.<br/>"
-           "<br/>"
-           "%1 is free software released under GPL and is based on %2<br/>"
-           "<br/>"
-           "You should have received a copy of the GNU General Public License along with this program. If "
-           "not, see "
-           "%3"_s.arg(QCoreApplication::applicationName(),
+    return QCoreApplication::translate(
+               "AboutDialog",
+               "loobar2000 was created by marko8787dev.<br/>"
+               "Fooyin copyright © 2022–2026, Luke Taylor and contributors.<br/>"
+               "<br/>"
+               "%1 is free software released under GPL and is based on %2<br/>"
+               "<br/>"
+               "You should have received a copy of the GNU General Public License along with this program. If "
+               "not, see %3")
+        .arg(QCoreApplication::applicationName(),
                       R"(<a href="https://github.com/fooyin/fooyin">Fooyin</a>.)"_L1,
                       R"(<a href="http://www.gnu.org/licenses">http://www.gnu.org/licenses</a>.)"_L1);
 }
 
 QString qtVersion()
 {
-    return u"Based on Qt %1 (%2, %3)"_s.arg(QString::fromLatin1(QT_VERSION_STR), compilerVersion(),
+    return QCoreApplication::translate("AboutDialog", "Based on Qt %1 (%2, %3)")
+        .arg(QString::fromLatin1(QT_VERSION_STR), compilerVersion(),
                                             QSysInfo::buildCpuArchitecture());
 }
 
 QString description()
 {
-    return u"<h3>%1</h3>"
-           "Version: %2<br/>"
-           "%3<br/>"
-           "<br/>"_s.arg(QCoreApplication::applicationName(), QCoreApplication::applicationVersion(), qtVersion());
+    const auto version = QCoreApplication::translate("AboutDialog", "Version: %1");
+    return u"<h3>%1</h3>%2<br/>%3<br/><br/>"_s.arg(
+        QCoreApplication::applicationName(), version.arg(QCoreApplication::applicationVersion()), qtVersion());
 }
 } // namespace
 

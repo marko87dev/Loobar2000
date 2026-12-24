@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Encodes and decodes FLAC audio using libFLAC",
+    "DescriptionFr": "Encodes et décodages audio FLAC en utilisant libFLAC",
     "Url" : "https://github.com/fooyin/fooyin"
 }

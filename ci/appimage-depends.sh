@@ -42,6 +42,7 @@ pacman -Syu --needed --noconfirm \
     qt6-imageformats \
     qt6-svg \
     qt6-tools \
+    qt6-translations \
     qt6-wayland \
     qt6ct \
     sdl2-compat \

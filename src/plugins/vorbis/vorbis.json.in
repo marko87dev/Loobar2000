@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Decodes Vorbis audio using libvorbisfile",
+    "DescriptionFr": "Décodes Vorbis audio en utilisant libvorbisfile",
     "Url" : "https://github.com/fooyin/fooyin"
 }

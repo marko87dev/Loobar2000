@@ -12,5 +12,6 @@
   ],
   "Category": "System Integration",
   "Description": "Shows desktop notifications when the playing track changes",
+  "DescriptionFr": "Affiche les notifications de bureau lorsque la piste de lecture change",
   "Url": "https://github.com/fooyin/fooyin"
 }

@@ -37,32 +37,20 @@ TranslationLoader::TranslationLoader(QObject* parent)
 
 void TranslationLoader::initialiseTranslations(const QString& customLanguage)
 {
-    QLocale locale;
-
+    const auto requestedLocale = customLanguage.isEmpty() ? QLocale::system() : QLocale{customLanguage};
+    const bool french = requestedLocale.language() == QLocale::French;
     if(!customLanguage.isEmpty()) {
-        locale = QLocale{customLanguage};
-        if(customLanguage.compare("C"_L1, Qt::CaseInsensitive) != 0 && locale.language() == QLocale::C) {
-            qCWarning(TRANSLATIONS) << "Custom locale (" << customLanguage << ") not found, using 'C' locale";
-        }
-        QLocale::setDefault(locale);
+        QLocale::setDefault(french ? requestedLocale : QLocale{QLocale::English});
     }
-    else {
-        locale = QLocale{QLocale::system().name()};
-    }
-
-    if(locale.language() == QLocale::C) {
-        qCDebug(TRANSLATIONS) << "Skipping loading of translations for C locale" << locale.name();
+    if(!french) {
         return;
     }
-
-    installTranslations(locale, u"qt"_s, QLibraryInfo::path(QLibraryInfo::TranslationsPath), false);
 
     const QString translationsPath = Core::translationsPath();
-    if(translationsPath.isEmpty()) {
-        return;
+    if(translationsPath.isEmpty() || !installTranslations(requestedLocale, u"qtbase"_s, translationsPath, false)) {
+        installTranslations(requestedLocale, u"qtbase"_s, QLibraryInfo::path(QLibraryInfo::TranslationsPath), true);
     }
-
-    installTranslations(locale, u"fooyin"_s, translationsPath, true);
+    installTranslations(requestedLocale, u"fooyin"_s, translationsPath, true);
 }
 
 bool TranslationLoader::installTranslations(const QLocale& locale, const QString& translation, const QString& path,

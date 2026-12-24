@@ -12,5 +12,6 @@
   ],
   "Category": "Online Services",
   "Description": "Adds discord rich presence support",
+  "DescriptionFr": "Ajoute un support de présence riche en discorde",
   "Url": "https://github.com/fooyin/fooyin"
 }

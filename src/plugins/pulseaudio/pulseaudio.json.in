@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Output",
     "Description" : "Adds PulseAudio as an audio output",
+    "DescriptionFr": "Ajoute PulseAudio comme sortie audio",
     "Url" : "https://github.com/fooyin/fooyin"
 }

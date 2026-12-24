@@ -12,5 +12,6 @@
   ],
   "Category": "System Integration",
   "Description": "Inhibits system sleep",
+  "DescriptionFr": "Inhibe le sommeil du système",
   "Url": "https://github.com/fooyin/fooyin"
 }

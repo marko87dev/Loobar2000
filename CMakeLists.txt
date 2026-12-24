@@ -375,16 +375,31 @@ if(BUILD_TRANSLATIONS)
     if(Qt6LinguistTools_FOUND)
         set(translation_dir "${PROJECT_SOURCE_DIR}/data/translations" CACHE PATH "Path to the *.ts translation files")
 
-        # Detect new .ts files
-        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${translation_dir})
-
-        file(GLOB_RECURSE ts_files ${translation_dir}/*.ts)
-        # Exclude the translation source
-        list(REMOVE_ITEM ts_files ${translation_dir}/fooyin.ts)
+        set(ts_files "${translation_dir}/fooyin_fr.ts")
 
         set_source_files_properties(${ts_files} PROPERTIES OUTPUT_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/data")
 
         qt_add_lrelease(fooyin_lib TS_FILES ${ts_files} NO_GLOBAL_TARGET QM_FILES_OUTPUT_VARIABLE qm_files)
+
+        if(TARGET Qt6::qmake)
+            foreach(config IN ITEMS IMPORTED_LOCATION IMPORTED_LOCATION_RELEASE IMPORTED_LOCATION_RELWITHDEBINFO
+                                    IMPORTED_LOCATION_NONE)
+                get_target_property(qmake_path Qt6::qmake ${config})
+                if(EXISTS "${qmake_path}")
+                    break()
+                endif()
+            endforeach()
+            if(EXISTS "${qmake_path}")
+                execute_process(
+                    COMMAND "${qmake_path}" -query QT_INSTALL_TRANSLATIONS
+                    OUTPUT_VARIABLE qt_translation_dir
+                    OUTPUT_STRIP_TRAILING_WHITESPACE
+                )
+                if(EXISTS "${qt_translation_dir}/qtbase_fr.qm")
+                    list(APPEND qm_files "${qt_translation_dir}/qtbase_fr.qm")
+                endif()
+            endif()
+        endif()
 
         if(NOT CMAKE_SKIP_INSTALL_RULES)
             install(FILES ${qm_files} DESTINATION ${TRANSLATION_INSTALL_DIR} COMPONENT fooyin)

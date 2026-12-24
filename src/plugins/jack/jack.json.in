@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Output",
     "Description" : "Adds JACK as an audio output option",
+    "DescriptionFr": "Ajoute JACK comme sortie audio",
     "Url" : "https://github.com/fooyin/fooyin"
 }

@@ -11,5 +11,6 @@
                 ],
     "Category" : "System Integration",
     "Description" : "Adds native media control support on Windows",
+    "DescriptionFr": "Ajoute le support de contrôle des médias natifs sous Windows",
     "Url" : "https://github.com/fooyin/fooyin"
 }

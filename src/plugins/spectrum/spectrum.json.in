@@ -11,5 +11,6 @@
                 ],
     "Category" : "Display.Visualisations",
     "Description" : "Adds spectrum visualisations",
+    "DescriptionFr": "Ajoute des visualisations de spectre",
     "Url" : "https://github.com/ludouzi/fooyin"
 }

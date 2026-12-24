@@ -11,5 +11,6 @@
                 ],
     "Category" : "Audio.Input",
     "Description" : "Decodes files containing sampled audio data using libsndfile",
+    "DescriptionFr": "Décodes des fichiers contenant des données audio échantillonnées à l'aide de libsndfile",
     "Url" : "https://github.com/fooyin/fooyin"
 }

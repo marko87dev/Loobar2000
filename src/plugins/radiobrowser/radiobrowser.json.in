@@ -11,5 +11,6 @@
                 ],
     "Category" : "Online Services",
     "Description" : "Adds widgets for browsing internet radio stations from radio-browser.info",
+    "DescriptionFr": "Ajoute des widgets pour la navigation sur les stations radio Internet à partir de radio-browser.info",
     "Url" : "https://github.com/fooyin/fooyin"
 }

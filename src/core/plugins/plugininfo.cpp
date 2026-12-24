@@ -22,6 +22,7 @@
 #include <core/plugins/plugin.h>
 #include <utils/stringutils.h>
 
+#include <QLocale>
 #include <QLoggingCategory>
 #include <QPluginLoader>
 
@@ -163,6 +164,9 @@ QString PluginInfo::license() const
 
 QString PluginInfo::description() const
 {
+    if(QLocale().language() == QLocale::French) {
+        return m_metadata.value("DescriptionFr"_L1).toString(m_description);
+    }
     return m_description;
 }
 

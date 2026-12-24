@@ -11,5 +11,6 @@
                 ],
     "Category" : "Display.Visualisations",
     "Description" : "Adds VU and peak meter widgets",
+    "DescriptionFr": "Ajoute les widgets VU et pic-meter",
     "Url" : "https://github.com/ludouzi/fooyin"
 }

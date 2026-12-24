@@ -11,5 +11,6 @@
                 ],
     "Category" : "Library.File Management",
     "Description" : "Adds operations to copy, move and rename files",
+    "DescriptionFr": "Ajoute des opérations pour copier, déplacer et renommer des fichiers",
     "Url" : "https://github.com/fooyin/fooyin"
 }

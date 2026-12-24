@@ -11,5 +11,6 @@
                 ],
     "Category" : "System Integration",
     "Description" : "Adds support for macOS Now Playing Center",
+    "DescriptionFr": "Ajoute une prise en charge pour macOS Now Playing Center",
     "Url" : "https://github.com/fooyin/fooyin"
 }
