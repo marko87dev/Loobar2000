@@ -380,7 +380,7 @@ TEST_F(M3uParserTest, RoundTripsExternalCueTracks)
 
     ASSERT_EQ(2, output.count('\n'));
     ASSERT_EQ(2, tracks.size());
-    EXPECT_EQ(u"#foo-subsongs:1,2\n"_s + cuePath, QString::fromUtf8(output).trimmed());
+    EXPECT_EQ(u"#foo-subsongs:1,2\n"_s + cuePath, QString::fromUtf8(output).replace(u"\r\n"_s, u"\n"_s).trimmed());
     EXPECT_EQ(imagePath, tracks.at(0).filepath());
     EXPECT_EQ(0U, tracks.at(0).offset());
     EXPECT_EQ(192000U, tracks.at(0).duration());
@@ -402,7 +402,7 @@ TEST_F(M3uParserTest, ExportsCueSelectionDuplicatesAndOrder)
     ASSERT_TRUE(writer.open(QIODevice::WriteOnly | QIODevice::Text));
     m_parser->savePlaylist(&writer, u"m3u8"_s, {secondTrack, secondTrack, firstTrack}, {},
                            PlaylistParser::PathType::Absolute, false);
-    EXPECT_TRUE(output.startsWith("#foo-subsongs:2,2,1\n"));
+    EXPECT_TRUE(output.replace("\r\n", "\n").startsWith("#foo-subsongs:2,2,1\n"));
 }
 
 TEST_F(M3uParserTest, ReadsEmbeddedCueEntriesAsCueTracks)

@@ -40,6 +40,11 @@ if ($BUILD_CCACHE -eq "ON" -and (Get-Command ccache -ErrorAction SilentlyContinu
 
 if ($BUILD_TESTS -eq "ON") {
     Write-Host "Running tests in $BUILD_DIR..."
+    if ($env:QT_ROOT_DIR) {
+        $env:QT_QPA_PLATFORM = "offscreen"
+        $env:QT_PLUGIN_PATH = Join-Path $env:QT_ROOT_DIR "plugins"
+        $env:QT_QPA_PLATFORM_PLUGIN_PATH = Join-Path $env:QT_ROOT_DIR "plugins/platforms"
+    }
     & ctest --test-dir "$BUILD_DIR" --build-config Release --output-on-failure
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Tests failed with exit code $LASTEXITCODE."
