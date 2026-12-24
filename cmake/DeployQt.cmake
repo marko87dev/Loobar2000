@@ -60,7 +60,8 @@ function(windeployqt target)
                     --no-translations
                     --include-plugins qsqlite${WINDEPLOYQT_INSTALL_QTPATHS_ARG}
                     --dir \"\${CMAKE_INSTALL_PREFIX}/${BIN_INSTALL_DIR}\"
-                    \"\${CMAKE_INSTALL_PREFIX}/${BIN_INSTALL_DIR}/${target}.exe\"
+                    \"\${CMAKE_INSTALL_PREFIX}/${BIN_INSTALL_DIR}/$<TARGET_FILE_NAME:${target}>\"
+            COMMAND_ERROR_IS_FATAL ANY
         )
     "
         COMPONENT fooyin
