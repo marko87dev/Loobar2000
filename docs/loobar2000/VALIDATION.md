@@ -4,8 +4,8 @@ Campagne du 24 décembre 2026 pour loobar2000 0.2, créé par marko8787dev. Les 
 
 | Cible | Référence Fooyin 0.16.2 | loobar2000 |
 |---|---|---|
-| Linux x86-64 | Ubuntu 24.04 sous QEMU/WHPX. Build et **976 / 976 tests** réussis. | Build 0.2 et **982 / 982 tests** réussis sur la révision applicative `bb530df84`. Paquet Debian installé et lancé dans la VM. |
-| Windows x86-64 | MSVC 19.44, Qt 6.10.2 et dépendances vcpkg épinglées. L'amont a rencontré une erreur de syntaxe des littéraux UTF-16 sous ce compilateur dans le banc local. | Build 0.2 et **919 / 919 tests** réussis sur la révision `281b1c2ab`. Version exacte vérifiée dans l'archive portable et métadonnées vérifiées dans la charge utile NSIS. |
+| Linux x86-64 | Ubuntu 24.04 sous QEMU/WHPX. Build et **976 / 976 tests** réussis. | Build 0.2 et **982 / 982 tests** réussis. Paquet Debian crédité à marko8787dev, installé et lancé dans la VM. |
+| Windows x86-64 | MSVC 19.44, Qt 6.10.2 et dépendances vcpkg épinglées. L'amont a rencontré une erreur de syntaxe des littéraux UTF-16 sous ce compilateur dans le banc local. | Build 0.2 et **919 / 919 tests** réussis. Version portable démarrée et crédit marko8787dev vérifié dans la charge utile NSIS. |
 | macOS ARM64 | Le build de l'amont est passé pour le commit de référence dans sa CI. | Métadonnées du bundle et configuration CI vérifiées statiquement. Le build et les tests d'exécution de la branche n'ont pas tourné sur Apple Silicon. [Exécution amont](https://github.com/fooyin/fooyin/actions/runs/49188174264/job/151316747091) |
 
 ## Scénarios locaux
@@ -15,6 +15,7 @@ Campagne du 24 décembre 2026 pour loobar2000 0.2, créé par marko8787dev. Les 
 - **R01/R02**. Le paquet Debian a été installé et démarré dans la VM. Le contrôle a exercé la coexistence des profils utilisateur Fooyin et loobar2000. Le premier essai a détecté un chemin privé de plugins Fooyin partagé. Le calcul du répertoire a été corrigé pour utiliser les emplacements de données de loobar2000.
 - **R01/R02 sous Windows**. La préversion précédente a démarré avec le backend Qt Windows dans un environnement sans les chemins Qt de développement. Elle a créé sa configuration à côté de l'exécutable et s'est arrêtée via la commande normale de l'application. L'archive portable 0.2 a exécuté la commande de version pendant que la préversion était ouverte. La charge utile de l'installeur NSIS 0.2 contient la version 0.2 et le crédit marko8787dev. L'installeur local est non signé.
 - **R04**. Vérification statique des identifiants des paquets, des fichiers d'icône et des liens de documentation. Le test CLI intégré au build vérifie l'identité de l'exécutable.
+- **Identité dans l'interface**. Le banc Linux a démarré avec le script de titre par défaut d'un ancien profil et a constaté sa migration vers `[loobar2000]`. Un second lancement avec un script personnalisé a confirmé sa conservation.
 
 ## Écarts et conditions de validation
 

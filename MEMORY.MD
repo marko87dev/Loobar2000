@@ -16,6 +16,7 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 - La branche livre l'identité loobar2000, des profils et dossiers de plugins isolés, l'import de sélections M3U `#foo-subsongs`, l'export des sélections CUE numérotées et cinq fonctions de compatibilité Title Formatting.
 - Le banc Linux utilise Ubuntu 24.04 x86-64 sous QEMU/WHPX. La compilation Windows utilise MSVC 19.44, Qt 6.10.2 et les dépendances vcpkg épinglées. Les paquets locaux et les rapports détaillés vont dans `build/artifacts`.
 - La version 0.2 a passé 982 tests sous Linux et 919 sous Windows. Le paquet Debian a été installé et la version exacte du binaire portable Windows a été vérifiée. Le build macOS ARM64 et les mesures sur DAC restent à valider.
+- Le titre de lecture utilise `[loobar2000]`. Le profil migre l'ancien script de titre par défaut et conserve les scripts personnalisés. Les libellés, les rapports et les métadonnées du produit utilisent l'identité loobar2000.
 - Référence Windows téléchargée auprès de l'éditeur et vérifiée Authenticode. Les manuels livrés avec l'installeur ont servi à inventorier les fonctions, sans intégrer leurs fichiers au fork.
 
 ## Documents de travail
