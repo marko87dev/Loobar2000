@@ -66,6 +66,8 @@ loobar2000 0.2 is a customisable Hi-Fi player created by marko8787dev as a fork 
 
 The current local packages and supported platforms are listed in the [validation report](docs/loobar2000/VALIDATION.md). To compile the player, see the [build instructions](BUILD.md).
 
+Choose **English** or **Français** under **Edit → Settings → General → Language**, then restart the player. **System language** uses French on a French system and English on other systems.
+
 ## Credits and licence
 
 Created by marko8787dev. loobar2000 includes work by Luke Taylor and the [Fooyin contributors](https://github.com/fooyin/fooyin) and is distributed under the [GNU General Public License, version 3 or later](COPYING).

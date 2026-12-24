@@ -4,7 +4,7 @@
 
 Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et la liberté de personnalisation de foobar2000. Le dépôt est un fork de Fooyin. foobar2000 Windows et macOS servent de références pour spécifier les comportements observables et la migration. L'identité visuelle de loobar2000 sera originale.
 
-## État au 24 décembre 2026
+## État au 25 décembre 2026
 
 - Dossier local : `F:\foobar2000`.
 - Branche locale : `loobar2000`. Distant amont : `upstream`, pointant vers https://github.com/fooyin/fooyin.git.
@@ -17,6 +17,9 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 - Le banc Linux utilise Ubuntu 24.04 x86-64 sous QEMU/WHPX. La compilation Windows utilise MSVC 19.44, Qt 6.10.2 et les dépendances vcpkg épinglées. Les paquets locaux et les rapports détaillés vont dans `build/artifacts`.
 - La version 0.2 a passé 982 tests sous Linux et 919 sous Windows. Le paquet Debian a été installé et la version exacte du binaire portable Windows a été vérifiée. Le build macOS ARM64 et les mesures sur DAC restent à valider.
 - Le titre de lecture utilise `[loobar2000]`. Le profil migre l'ancien script de titre par défaut et conserve les scripts personnalisés. Les libellés, les rapports et les métadonnées du produit utilisent l'identité loobar2000.
+- Le lecteur propose English, Français et Langue du système dans les paramètres généraux. Le changement de langue prend effet au redémarrage. Le français utilise les catalogues livrés avec le lecteur et Qt. Tenir à jour les 6 888 entrées actives et les descriptions bilingues des plugins intégrés lors des changements d’interface.
+- L’AppImage x86-64 a démarré en français et en anglais sur Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed. Le repli sans FUSE sert aux essais en conteneur. Le module projectM est construit par défaut dans les scripts de paquets natifs Linux et inclus dans cette AppImage.
+- Les paquets natifs x86-64 Ubuntu 24.04, Debian 13 et Fedora 44 ont été installés et lancés sur leurs distributions respectives. Chacun a réussi 982 tests. Les dérivées n’ont pas été testées séparément.
 - Référence Windows téléchargée auprès de l'éditeur et vérifiée Authenticode. Les manuels livrés avec l'installeur ont servi à inventorier les fonctions, sans intégrer leurs fichiers au fork.
 
 ## Documents de travail

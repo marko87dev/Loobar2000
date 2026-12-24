@@ -1,6 +1,6 @@
 # Validation locale de loobar2000
 
-Campagne du 24 décembre 2026 pour loobar2000 0.2, créé par marko8787dev. Les binaires et fichiers JUnit sont générés sous `build/artifacts`. Les sources et le plan sont versionnés sur la branche `loobar2000`.
+Campagne des 24 et 25 décembre 2026 pour loobar2000 0.2, créé par marko8787dev. Les binaires et fichiers JUnit sont générés sous `build/artifacts`. Les sources et le plan sont versionnés sur la branche `loobar2000`.
 
 | Cible | Référence Fooyin 0.16.2 | loobar2000 |
 |---|---|---|
@@ -17,17 +17,53 @@ Campagne du 24 décembre 2026 pour loobar2000 0.2, créé par marko8787dev. Les 
 - **R04**. Vérification statique des identifiants des paquets, des fichiers d'icône et des liens de documentation. Le test CLI intégré au build vérifie l'identité de l'exécutable.
 - **Identité dans l'interface**. Le banc Linux a démarré avec le script de titre par défaut d'un ancien profil et a constaté sa migration vers `[loobar2000]`. Un second lancement avec un script personnalisé a confirmé sa conservation.
 
+## Interface en français et en anglais
+
+Ouvrir **Edit → Settings → General → Language** ou **Édition → Réglages → Général → Langue**. Les options **English** et **Français** imposent la langue au prochain démarrage. **Langue du système** choisit le français sur un système configuré en français et l’anglais sur les autres.
+
+Qt Linguist compile 6 888 entrées actives en français sans entrée inachevée. Un contrôle automatique vérifie la présence des variables de substitution et des formes plurielles. Les 41 modules intégrés qui exposent une description disposent aussi d’une version française.
+
+Le paquettage Windows portable et NSIS a été contrôlé pour les catalogues du lecteur et de Qt. Le binaire portable 0.2 a démarré depuis une archive extraite dans un profil de test. L’aide en ligne de commande et les textes fournis par des plugins tiers peuvent encore être affichés en anglais. La traduction française a été complétée avec une assistance automatique et revue sur les libellés de navigation. Elle n’a pas fait l’objet d’une relecture intégrale.
+
+## Installation sur Linux x86-64
+
+| Distribution | Paquet | Vérification locale |
+|---|---|---|
+| Ubuntu 24.04 LTS | `loobar2000_0.2-noble_amd64.deb` ou AppImage | Installation du paquet natif et démarrage dans la VM. Lancement de l’AppImage dans les deux langues. |
+| Debian 13 | `loobar2000_0.2-trixie_amd64.deb` ou AppImage | Installation et lancement du paquet natif. Lancement de l’AppImage dans les deux langues dans un conteneur Debian Trixie. |
+| Fedora 44 | `loobar2000-0.2.fc44.x86_64.rpm` ou AppImage | Installation et lancement du paquet natif. Lancement de l’AppImage dans les deux langues dans un conteneur Fedora. |
+| Arch Linux | AppImage | Lancement dans les deux langues dans un conteneur Arch. |
+| openSUSE Tumbleweed | AppImage | Lancement dans les deux langues dans un conteneur Tumbleweed. |
+| Linux Mint, Pop!_OS, Manjaro, EndeavourOS et autres dérivées x86-64 | AppImage | Les distributions parentes ont servi aux essais de lancement. Les dérivées n’ont pas été testées individuellement. |
+
+- Ubuntu 24.04 LTS → `sudo apt install ./loobar2000_0.2-noble_amd64.deb`
+- Debian 13 → `sudo apt install ./loobar2000_0.2-trixie_amd64.deb`
+- Fedora 44 → `sudo dnf install ./loobar2000-0.2.fc44.x86_64.rpm`
+
+Pour l’AppImage, autoriser son exécution puis lancer le fichier.
+
+```sh
+chmod +x loobar2000-0.2-x86_64.AppImage
+./loobar2000-0.2-x86_64.AppImage
+```
+
+Sans FUSE, utiliser `./loobar2000-0.2-x86_64.AppImage --appimage-extract-and-run`. Les essais de portabilité utilisent ce mode avec le backend Qt hors écran. Ils contrôlent la version, le démarrage, le chargement des catalogues du lecteur et de Qt en français, et le retour à l’anglais sur un profil distinct.
+
+Chaque compilation native Linux a réussi **982 / 982 tests**. Le paquet Ubuntu a également démarré avec le français et l’anglais dans deux profils isolés. Le module projectM est inclus dans les paquets Linux et l’AppImage.
+
 ## Écarts et conditions de validation
 
 - Un test de migration a échoué lors d'un passage Linux sous forte concurrence. Il est passé isolément et lors du passage complet suivant avec trois tâches CTest en parallèle. Le cas M3U qui avait échoué utilisait un répertoire de base inexistant. Le test utilise désormais un répertoire temporaire réel.
 - Sous Windows, les tests Qt hors écran nécessitaient le répertoire des plugins de la version Qt du build, dont QSQLITE. Les cas M3U acceptent maintenant les fins de ligne natives. Les tests de syntaxe échappée ont conservé les mêmes expressions en déplaçant les littéraux hors des macros qui posaient problème à MSVC.
 - La campagne logicielle exerce des cas de décodage, conversion PCM, ReplayGain, DSP et transitions. Elle ne contient pas de capture numérique de sortie matérielle. La qualification Hi-Fi sur DAC, la validation macOS du fork et les cas encore ouverts de la [matrice de parité](PARITE.md) restent à faire.
-- Le paquet Debian correspond à Ubuntu 24.04 amd64. La version minimale de Windows et la compatibilité avec d'autres distributions Linux demandent une campagne de livraison séparée.
+- Le paquet `noble` cible Ubuntu 24.04 amd64. La version minimale de Windows reste à établir.
 - Pour la VM qui avait installé la préversion étiquetée 0.16.2, APT a traité l'installation de 0.2 comme un retour de version. La campagne a exercé cette installation avec `--allow-downgrades`.
 
 ## Fichiers de la campagne
 
-- `build/artifacts/loobar2000_0.2-noble_amd64.deb`
+- `build/artifacts/loobar2000_0.2-noble_amd64.deb` et `build/artifacts/loobar2000_0.2-trixie_amd64.deb`
+- `build/artifacts/loobar2000-0.2.fc44.x86_64.rpm`
+- `build/artifacts/loobar2000-0.2-x86_64.AppImage` et `build/artifacts/appimage-locales-0.2.log`
 - `build/artifacts/loobar2000-0.2-windows-x64-portable.zip`
 - `build/artifacts/loobar2000-0.2-windows-x64.exe`
-- `build/artifacts/linux-ctest-0.2.xml`, `build/artifacts/windows-ctest-0.2.xml` et `build/artifacts/SHA256SUMS-0.2.txt`
+- `build/artifacts/linux-ctest-0.2.xml`, `build/artifacts/debian13-ctest-0.2.xml`, `build/artifacts/fedora44-ctest-0.2.xml`, `build/artifacts/windows-ctest-0.2.xml` et `build/artifacts/SHA256SUMS-0.2.txt`
