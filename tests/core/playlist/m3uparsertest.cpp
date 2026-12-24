@@ -124,8 +124,10 @@ TEST_F(M3uParserTest, ReadsFoobarSubsongSelectionsInOrder)
     buffer.setData(playlistData);
     ASSERT_TRUE(buffer.open(QIODevice::ReadOnly));
 
-    const QString filepath = u"/playlists/test.m3u8"_s;
-    const QDir dir{u"/playlists"_s};
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString filepath = tempDir.filePath(u"test.m3u8"_s);
+    const QDir dir{tempDir.path()};
     EXPECT_EQ(5, m_parser->countEntries(&buffer, filepath, dir));
     ASSERT_TRUE(buffer.seek(0));
 
@@ -139,7 +141,7 @@ TEST_F(M3uParserTest, ReadsFoobarSubsongSelectionsInOrder)
     EXPECT_EQ(4, tracks.at(2).subsong());
     EXPECT_EQ(3, tracks.at(3).subsong());
     EXPECT_EQ(u"Chapter collection"_s, tracks.at(0).title());
-    EXPECT_EQ(u"/playlists/next.flac"_s, tracks.at(4).filepath());
+    EXPECT_EQ(tempDir.filePath(u"next.flac"_s), tracks.at(4).filepath());
     EXPECT_EQ(2, tracks.at(4).subsong());
 }
 
