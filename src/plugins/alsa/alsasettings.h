@@ -24,6 +24,8 @@
 #include <QDialog>
 #include <QMap>
 
+#include <limits>
+
 class QCheckBox;
 class QComboBox;
 class QPlainTextEdit;
@@ -34,8 +36,8 @@ constexpr auto BufferLengthSetting = "ALSA/BufferLength";
 constexpr auto DefaultBufferLength = 200;
 constexpr auto PeriodLengthSetting = "ALSA/PeriodLength";
 constexpr auto DefaultPeriodLength = 40;
-constexpr auto MaxBufferLength = 10000;
-constexpr auto MaxPeriodLength = 5000;
+// ALSA expresses these durations as unsigned microseconds.
+constexpr auto MaxDurationMs = static_cast<int>(std::numeric_limits<unsigned int>::max() / 1000U);
 
 struct AlsaDeviceSettings
 {

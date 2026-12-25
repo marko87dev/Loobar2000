@@ -49,10 +49,10 @@ AlsaDeviceSettings readAlsaDeviceSettings(const FySettings& settings, const QStr
     return {
         .bufferLength = std::clamp(settings.value(group + u"BufferLength"_s,
                                                  settings.value(BufferLengthSetting, DefaultBufferLength)).toInt(),
-                                   1, MaxBufferLength),
+                                   1, MaxDurationMs),
         .periodLength = std::clamp(settings.value(group + u"PeriodLength"_s,
                                                  settings.value(PeriodLengthSetting, DefaultPeriodLength)).toInt(),
-                                   1, MaxPeriodLength),
+                                   1, MaxDurationMs),
         .sampleRate = std::max(0, settings.value(group + u"SampleRate"_s, 0).toInt()),
         .channels = std::clamp(settings.value(group + u"Channels"_s, 0).toInt(), 0, AudioFormat::MaxChannels),
         .allowResampling = settings.value(group + u"AllowResampling"_s, true).toBool(),
@@ -88,9 +88,9 @@ AlsaSettings::AlsaSettings(QWidget* parent)
         m_devices->addItem(tr("Default device"), u"default"_s);
     }
 
-    m_bufferLength->setRange(1, MaxBufferLength);
+    m_bufferLength->setRange(1, MaxDurationMs);
     m_bufferLength->setSuffix(u" ms"_s);
-    m_periodLength->setRange(1, MaxPeriodLength);
+    m_periodLength->setRange(1, MaxDurationMs);
     m_periodLength->setSuffix(u" ms"_s);
     m_sampleRate->setRange(0, std::numeric_limits<int>::max());
     m_sampleRate->setObjectName(u"alsaSampleRate"_s);

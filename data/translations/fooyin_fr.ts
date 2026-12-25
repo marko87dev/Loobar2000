@@ -37492,5 +37492,15 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
         <source>The ALSA device cannot use the required PCM format: %1.</source>
         <translation>Le périphérique ALSA ne peut pas utiliser le format PCM demandé : %1.</translation>
     </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="614"/>
+        <source>Reported buffer range: %1 to %2 µs</source>
+        <translation>Plage de tampon indiquée : %1 à %2 µs</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="619"/>
+        <source>Reported period range: %1 to %2 µs</source>
+        <translation>Plage de période indiquée : %1 à %2 µs</translation>
+    </message>
 </context>
 </TS>

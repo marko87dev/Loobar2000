@@ -52,11 +52,16 @@ constexpr std::array PcmFormats{
     std::pair{SND_PCM_FORMAT_FLOAT64, 53},
 };
 
-int pcmOpenFlags(bool exact)
+int pcmOpenFlags(bool exact, bool allowResampling)
 {
-    return exact ? SND_PCM_NONBLOCK | SND_PCM_NO_AUTO_RESAMPLE | SND_PCM_NO_AUTO_CHANNELS
-                       | SND_PCM_NO_AUTO_FORMAT | SND_PCM_NO_SOFTVOL
-                 : SND_PCM_NONBLOCK;
+    int flags = SND_PCM_NONBLOCK;
+    if(exact || !allowResampling) {
+        flags |= SND_PCM_NO_AUTO_RESAMPLE;
+    }
+    if(exact) {
+        flags |= SND_PCM_NO_AUTO_CHANNELS | SND_PCM_NO_AUTO_FORMAT | SND_PCM_NO_SOFTVOL;
+    }
+    return flags;
 }
 
 QString deviceText(const char* text)
@@ -537,7 +542,8 @@ QString AlsaOutput::probeDevice(const QString& device, int sampleRate, int chann
                                 bool allowResampling)
 {
     snd_pcm_t* rawHandle{nullptr};
-    int result = snd_pcm_open(&rawHandle, device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK, pcmOpenFlags(exact));
+    int result = snd_pcm_open(&rawHandle, device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK,
+                              pcmOpenFlags(exact, allowResampling));
     if(result < 0) {
         return deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Could not open the ALSA device: %1"))
             .arg(QString::fromLocal8Bit(snd_strerror(result)));
@@ -600,6 +606,19 @@ QString AlsaOutput::probeDevice(const QString& device, int sampleRate, int chann
     if(lines.size() == 2) {
         lines.push_back(deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "None of the tested combinations is available.")));
     }
+
+    unsigned int minimum{0};
+    unsigned int maximum{0};
+    if(snd_pcm_hw_params_get_buffer_time_min(base, &minimum, nullptr) == 0
+       && snd_pcm_hw_params_get_buffer_time_max(base, &maximum, nullptr) == 0) {
+        lines.push_back(deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Reported buffer range: %1 to %2 µs"))
+                            .arg(minimum).arg(maximum));
+    }
+    if(snd_pcm_hw_params_get_period_time_min(base, &minimum, nullptr) == 0
+       && snd_pcm_hw_params_get_period_time_max(base, &maximum, nullptr) == 0) {
+        lines.push_back(deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Reported period range: %1 to %2 µs"))
+                            .arg(minimum).arg(maximum));
+    }
     return lines.join(u'\n');
 }
 
@@ -620,7 +639,7 @@ bool AlsaOutput::initAlsa()
     {
         snd_pcm_t* rawHandle;
         err = snd_pcm_open(&rawHandle, m_device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK,
-                           pcmOpenFlags(settings.exact));
+                           pcmOpenFlags(settings.exact, settings.allowResampling));
         if(checkError(err, "Failed to open device")) {
             return false;
         }
@@ -737,7 +756,10 @@ bool AlsaOutput::initAlsa()
     }
     if(m_alsaFormat == SND_PCM_FORMAT_S24 || m_alsaFormat == PackedS24) {
         const auto bytesPerSample = m_alsaFormat == PackedS24 ? 3 : 4;
-        m_s24Buffer.resize(static_cast<size_t>(m_periodSize) * m_format.channelCount() * bytesPerSample);
+        // The output queue supports partial writes. Bound the scratch space independently of device latency.
+        constexpr snd_pcm_uframes_t MaxFramesPerWrite = 65536;
+        const auto frames = std::min(m_periodSize, MaxFramesPerWrite);
+        m_s24Buffer.resize(static_cast<size_t>(frames) * m_format.channelCount() * bytesPerSample);
     }
 
     if(ALSA().isDebugEnabled()) {
