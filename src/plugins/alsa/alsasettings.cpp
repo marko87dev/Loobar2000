@@ -89,8 +89,10 @@ AlsaSettings::AlsaSettings(QWidget* parent)
     }
 
     m_bufferLength->setRange(1, MaxDurationMs);
+    m_bufferLength->setObjectName(u"alsaBufferLength"_s);
     m_bufferLength->setSuffix(u" ms"_s);
     m_periodLength->setRange(1, MaxDurationMs);
+    m_periodLength->setObjectName(u"alsaPeriodLength"_s);
     m_periodLength->setSuffix(u" ms"_s);
     m_sampleRate->setRange(0, std::numeric_limits<int>::max());
     m_sampleRate->setObjectName(u"alsaSampleRate"_s);
@@ -104,6 +106,7 @@ AlsaSettings::AlsaSettings(QWidget* parent)
     m_capabilities->setReadOnly(true);
     m_capabilities->setObjectName(u"alsaCapabilities"_s);
     m_exact->setObjectName(u"alsaExact"_s);
+    m_allowResampling->setObjectName(u"alsaAllowResampling"_s);
     m_capabilities->setMinimumSize(420, 105);
     auto* probe = new QPushButton(tr("Check device capabilities"), this);
     probe->setObjectName(u"alsaProbe"_s);

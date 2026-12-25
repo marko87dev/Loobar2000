@@ -97,14 +97,20 @@ pcm.default { type null })"};
     }
     auto* sampleRate = dialog->findChild<QSpinBox*>(QStringLiteral("alsaSampleRate"));
     auto* channels = dialog->findChild<QSpinBox*>(QStringLiteral("alsaChannels"));
+    auto* buffer = dialog->findChild<QSpinBox*>(QStringLiteral("alsaBufferLength"));
+    auto* period = dialog->findChild<QSpinBox*>(QStringLiteral("alsaPeriodLength"));
+    auto* allowResampling = dialog->findChild<QCheckBox*>(QStringLiteral("alsaAllowResampling"));
     auto* exact = dialog->findChild<QCheckBox*>(QStringLiteral("alsaExact"));
     auto* probe = dialog->findChild<QPushButton*>(QStringLiteral("alsaProbe"));
     auto* capabilities = dialog->findChild<QPlainTextEdit*>(QStringLiteral("alsaCapabilities"));
-    if(!sampleRate || !channels || !exact || !probe || !capabilities) {
+    if(!sampleRate || !channels || !buffer || !period || !allowResampling || !exact || !probe || !capabilities) {
         return 10;
     }
     sampleRate->setValue(48000);
     channels->setValue(2);
+    buffer->setValue(80);
+    period->setValue(20);
+    allowResampling->setChecked(false);
     probe->click();
     if(!capabilities->toPlainText().contains(QStringLiteral("S24_LE: 48000"))) {
         qCritical().noquote() << capabilities->toPlainText();
@@ -113,8 +119,8 @@ pcm.default { type null })"};
     dialog->accept();
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
 
-    if(!output->init(format) || output->format().sampleRate() != 48000) {
-        qCritical().noquote() << output->error();
+    if(!output->init(format) || output->format().sampleRate() != 48000 || output->bufferSize() != 3840) {
+        qCritical().noquote() << output->error() << "buffer frames:" << output->bufferSize();
         return 12;
     }
     output->uninit();
