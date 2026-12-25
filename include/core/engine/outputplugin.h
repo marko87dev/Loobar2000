@@ -37,6 +37,15 @@ public:
     //! Factory that creates backend instances.
     [[nodiscard]] virtual OutputCreator creator() const = 0;
 };
+
+//! Registers several independent audio outputs from one plugin.
+class MultipleOutputPlugin
+{
+public:
+    virtual ~MultipleOutputPlugin() = default;
+    [[nodiscard]] virtual std::vector<std::pair<QString, OutputCreator>> outputs() const = 0;
+};
 } // namespace Fooyin
 
 Q_DECLARE_INTERFACE(Fooyin::OutputPlugin, "org.fooyin.fooyin.plugin.engine.output")
+Q_DECLARE_INTERFACE(Fooyin::MultipleOutputPlugin, "org.fooyin.fooyin.plugin.engine.multipleoutputs")

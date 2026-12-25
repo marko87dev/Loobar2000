@@ -47,6 +47,7 @@ set(FOOYIN_KNOWN_PLUGINS
     vumeter
     wasapi
     wavebar
+    winproaudio
 )
 
 set(FOOYIN_DEFAULT_PLUGINS
@@ -101,6 +102,10 @@ endif()
 
 if(WIN32)
     list(APPEND FOOYIN_DEFAULT_PLUGINS wasapi mediacontrol thumbnailtoolbar)
+    if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$"
+       AND NOT VCPKG_TARGET_TRIPLET MATCHES "^arm64")
+        list(APPEND FOOYIN_DEFAULT_PLUGINS winproaudio)
+    endif()
     if(LOOBAR2000_FOOBAR_DSP_WORKER)
         list(APPEND FOOYIN_DEFAULT_PLUGINS foobardsp)
     endif()
@@ -179,6 +184,7 @@ fooyin_add_selected_plugin(wavebar)
 
 if(WIN32)
     fooyin_add_selected_plugin(wasapi)
+    fooyin_add_selected_plugin(winproaudio)
     fooyin_add_selected_plugin(mediacontrol)
     fooyin_add_selected_plugin(thumbnailtoolbar)
     fooyin_add_selected_plugin(foobardsp)

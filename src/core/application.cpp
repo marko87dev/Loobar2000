@@ -558,6 +558,11 @@ void Application::loadPlugins()
 
     m_pluginManager->initialisePlugins<OutputPlugin>(
         [this](OutputPlugin* plugin) { m_engine->addOutput(plugin->name(), plugin->creator()); });
+    m_pluginManager->initialisePlugins<MultipleOutputPlugin>([this](MultipleOutputPlugin* plugin) {
+        for(auto& [name, creator] : plugin->outputs()) {
+            m_engine->addOutput(name, std::move(creator));
+        }
+    });
 
     m_pluginManager->initialisePlugins<InputPlugin>([this](InputPlugin* plugin) {
         const auto creator = plugin->inputCreator();

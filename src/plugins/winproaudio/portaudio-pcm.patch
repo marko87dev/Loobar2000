@@ -1,0 +1,199 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 427e9e1..e9202a5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -195,7 +195,7 @@ if(WIN32)
+   target_compile_definitions(portaudio PRIVATE _CRT_SECURE_NO_WARNINGS)
+ 
+   option(PA_USE_ASIO "Enable support for ASIO" OFF)
+-  if(PA_USE_ASIO)
++  if(PA_USE_ASIO AND NOT TARGET ASIO::host)
+     find_package(ASIO)
+     # Automatically download the ASIO SDK ZIP if it is not found. The ASIO SDK license
+     # allows for downloading it from Steinberg and using it without charge, but it is
+diff --git a/src/hostapi/asio/pa_asio.cpp b/src/hostapi/asio/pa_asio.cpp
+index ad5c3db..eb7730e 100644
+--- a/src/hostapi/asio/pa_asio.cpp
++++ b/src/hostapi/asio/pa_asio.cpp
+@@ -365,6 +365,29 @@ static PaSampleFormat AsioSampleTypeToPaNativeSampleFormat(ASIOSampleType type)
+     }
+ }
+ 
++/* Direct playback must preserve the precision of PCM passed by the application. */
++static bool LoobarAsioPreservesPcm(ASIOSampleType type, PaSampleFormat format)
++{
++    switch (type)
++    {
++        case ASIOSTInt16MSB:   case ASIOSTInt16LSB:
++        case ASIOSTInt32MSB16: case ASIOSTInt32LSB16:
++        case ASIOSTInt32MSB18: case ASIOSTInt32LSB18:
++        case ASIOSTInt32MSB20: case ASIOSTInt32LSB20:
++            return format == paInt16;
++        case ASIOSTInt24MSB:   case ASIOSTInt24LSB:
++        case ASIOSTInt32MSB24: case ASIOSTInt32LSB24:
++            return format == paInt16 || format == paInt24;
++        case ASIOSTInt32MSB:   case ASIOSTInt32LSB:
++            return format == paInt16 || format == paInt24 || format == paInt32;
++        case ASIOSTFloat32MSB: case ASIOSTFloat32LSB:
++        case ASIOSTFloat64MSB: case ASIOSTFloat64LSB:
++            return format == paFloat32;
++        default:
++            return false;
++    }
++}
++
+ void AsioSampleTypeLOG(ASIOSampleType type)
+ {
+     switch (type) {
+@@ -1979,6 +2002,9 @@ static PaError ValidateAndSetSampleRate( double sampleRate )
+         PA_DEBUG(("No Need to change SR\n"));
+     }
+ 
++    if (ASIOGetSampleRate(&oldRate) != ASE_OK || oldRate != sampleRate)
++        result = paInvalidSampleRate;
++
+ error:
+     return result;
+ }
+@@ -2418,6 +2444,20 @@ static PaError OpenStream( struct PaUtilHostApiRepresentation *hostApi,
+             http://www.portaudio.com/trac/ticket/106
+         */
+         ASIOSampleType outputType = stream->asioChannelInfos[inputChannelCount].type;
++        if (!LoobarAsioPreservesPcm(outputType, outputSampleFormat & ~paNonInterleaved))
++        {
++            result = paSampleFormatNotSupported;
++            goto error;
++        }
++        for (int channel = 1; channel < outputChannelCount; ++channel)
++        {
++            if (stream->asioChannelInfos[inputChannelCount + channel].type != outputType)
++            {
++                result = paSampleFormatNotSupported;
++                goto error;
++            }
++        }
++
+ 
+         PA_DEBUG(("ASIO Output type:%d",outputType));
+         AsioSampleTypeLOG(outputType);
+diff --git a/src/hostapi/wdmks/pa_win_wdmks.c b/src/hostapi/wdmks/pa_win_wdmks.c
+index b10ccc7..751ec21 100644
+--- a/src/hostapi/wdmks/pa_win_wdmks.c
++++ b/src/hostapi/wdmks/pa_win_wdmks.c
+@@ -4673,72 +4673,36 @@ static PaError OpenStream( struct PaUtilHostApiRepresentation *hostApi,
+             validBitsPerSample = 24;
+         }
+ 
+-        while (hostOutputSampleFormat <= paUInt8)
+-        {
+-            unsigned channelsToProbe = stream->userOutputChannels;
+-            /* Some or all KS devices can only handle the exact number of channels
+-            * they specify. But PortAudio clients expect to be able to
+-            * at least specify mono I/O on a multi-channel device
+-            * If this is the case, then we will do the channel mapping internally
+-            * The following loop tests this case
+-            **/
+-            while (1)
+-            {
+-                PaWin_InitializeWaveFormatExtensible((PaWinWaveFormat*)&wfx,
+-                    channelsToProbe,
+-                    hostOutputSampleFormat,
+-                    PaWin_SampleFormatToLinearWaveFormatTag(hostOutputSampleFormat),
+-                    sampleRate,
+-                    channelMask );
+-                stream->render.bytesPerFrame = wfx.Format.nBlockAlign;
+-                if (validBitsPerSample != 0)
+-                {
+-                    wfx.Samples.wValidBitsPerSample = validBitsPerSample;
+-                }
+-                stream->render.pPin = FilterCreatePin(pFilter, pPin->pinId, (WAVEFORMATEX*)&wfx, &result);
+-                stream->deviceOutputChannels = channelsToProbe;
+-
+-                if( result != paNoError && result != paDeviceUnavailable )
+-                {
+-                    PaWin_InitializeWaveFormatEx((PaWinWaveFormat*)&wfx,
+-                        channelsToProbe,
+-                        hostOutputSampleFormat,
+-                        PaWin_SampleFormatToLinearWaveFormatTag(hostOutputSampleFormat),
+-                        sampleRate);
+-                    if (validBitsPerSample != 0)
+-                    {
+-                        wfx.Samples.wValidBitsPerSample = validBitsPerSample;
+-                    }
+-                    stream->render.pPin = FilterCreatePin(pFilter, pPin->pinId, (const WAVEFORMATEX*)&wfx, &result);
+-                }
+-
+-                if (result == paDeviceUnavailable) goto occupied;
+-
+-                if (result == paNoError)
+-                {
+-                    /* We're done */
+-                    break;
+-                }
+-
+-                if (channelsToProbe < (unsigned)pPin->maxChannels)
+-                {
+-                    /* Go to next multiple of 2 */
+-                    channelsToProbe = min((((channelsToProbe>>1)+1)<<1), (unsigned)pPin->maxChannels);
+-                    continue;
+-                }
+-
+-                break;
+-            };
++        /* Do not retry with fewer bits or additional channels. The 24-bit
++         * WaveRT representation above retains all 24 bits in a 32-bit word. */
++        const PaSampleFormat userFormat = outputSampleFormat & ~paNonInterleaved;
++        if ((userFormat == paFloat32 && hostOutputSampleFormat != paFloat32)
++            || (userFormat != paFloat32
++                && (hostOutputSampleFormat == paFloat32 || hostOutputSampleFormat > userFormat)))
++        {
++            result = paSampleFormatNotSupported;
++            goto error;
++        }
+ 
+-            if (result == paNoError)
+-            {
+-                /* We're done */
+-                break;
+-            }
++        PaWin_InitializeWaveFormatExtensible((PaWinWaveFormat*)&wfx, userOutputChannels,
++            hostOutputSampleFormat, PaWin_SampleFormatToLinearWaveFormatTag(hostOutputSampleFormat),
++            sampleRate, channelMask);
++        if (validBitsPerSample != 0)
++            wfx.Samples.wValidBitsPerSample = validBitsPerSample;
++        stream->render.bytesPerFrame = wfx.Format.nBlockAlign;
++        stream->deviceOutputChannels = userOutputChannels;
++        stream->render.pPin = FilterCreatePin(pFilter, pPin->pinId, (WAVEFORMATEX*)&wfx, &result);
+ 
+-            /* Go to next format in line with lower resolution */
+-            hostOutputSampleFormat <<= 1;
++        /* The legacy PCM header can only describe the default channel layout. */
++        if (result != paNoError && result != paDeviceUnavailable && validBitsPerSample == 0
++            && userOutputChannels <= 2 && channelMask == PaWin_DefaultChannelMask(userOutputChannels))
++        {
++            PaWin_InitializeWaveFormatEx((PaWinWaveFormat*)&wfx, userOutputChannels,
++                hostOutputSampleFormat, PaWin_SampleFormatToLinearWaveFormatTag(hostOutputSampleFormat), sampleRate);
++            stream->render.pPin = FilterCreatePin(pFilter, pPin->pinId, (WAVEFORMATEX*)&wfx, &result);
+         }
++        if (result == paDeviceUnavailable)
++            goto occupied;
+ 
+         if(stream->render.pPin == NULL)
+         {
+@@ -6860,3 +6824,16 @@ static PaError PaPinRenderSubmitHandler_WaveRTPolled(PaProcessThreadInfo* pInfo,
+     }
+     return paNoError;
+ }
++
++/* Stable identity for an output pin, independent of the enumeration order. */
++const wchar_t* PaLoobarWdmks_GetDevicePath(PaDeviceIndex device, unsigned long* pin, int* endpoint)
++{
++    const PaDeviceInfo* info = Pa_GetDeviceInfo(device);
++    const PaHostApiInfo* api = info ? Pa_GetHostApiInfo(info->hostApi) : NULL;
++    if (!api || api->type != paWDMKS)
++        return NULL;
++    const PaWinWdmDeviceInfo* ksDevice = (const PaWinWdmDeviceInfo*)info;
++    *pin = ksDevice->pin;
++    *endpoint = ksDevice->endpointPinId;
++    return ksDevice->filter->devInfo.filterPath;
++}

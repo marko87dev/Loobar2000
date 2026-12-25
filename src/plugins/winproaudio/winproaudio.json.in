@@ -1,0 +1,9 @@
+{
+  "Name": "ASIO / Kernel Streaming",
+  "Version": "${FOOYIN_VERSION}",
+  "Author": "marko8787dev",
+  "License": ["GPL-3.0-or-later"],
+  "Category": "Audio.Output",
+  "Description": "Adds direct ASIO and WDM Kernel Streaming PCM outputs on Windows",
+  "DescriptionFr": "Ajoute les sorties PCM directes ASIO et WDM Kernel Streaming sous Windows"
+}
