@@ -7,6 +7,7 @@
 #include <utils/lockfreeringbuffer.h>
 
 #include <QCoreApplication>
+#include <QLoggingCategory>
 #include <QThread>
 
 #include <pa_win_wdmks.h>
@@ -15,6 +16,7 @@
 #include <cstring>
 
 extern "C" const wchar_t* PaLoobarWdmks_GetDevicePath(PaDeviceIndex device, unsigned long* pin, int* endpoint);
+extern "C" double PaLoobarAsio_GetSampleRate();
 
 using namespace Qt::StringLiterals;
 using namespace std::chrono_literals;
@@ -67,6 +69,8 @@ private:
 };
 
 namespace {
+Q_LOGGING_CATEGORY(DIRECT_OUTPUT, "loobar2000.windowsdirectoutput")
+
 QString outputText(const char* message)
 {
     return QCoreApplication::translate("WindowsDirectOutput", message);
@@ -86,7 +90,8 @@ QString describeError(PaError error)
         default:
             break;
     }
-    return QString::fromLatin1(Pa_GetErrorText(error));
+    qCWarning(DIRECT_OUTPUT) << Pa_GetErrorText(error);
+    return outputText(QT_TRANSLATE_NOOP("WindowsDirectOutput", "Audio driver error (%1).")).arg(error);
 }
 
 QString deviceId(PaHostApiTypeId host, PaDeviceIndex device, const PaDeviceInfo& info)
@@ -427,11 +432,19 @@ OutputState DirectOutput::currentState()
     if(m_started && !m_failed && now >= m_nextCheck) {
         m_nextCheck = now + 250ms;
         PaError active{};
-        m_runtime->run([this, &active] { active = Pa_IsStreamActive(m_stream); });
+        bool rateChanged{false};
+        m_runtime->run([this, &active, &rateChanged] {
+            active      = Pa_IsStreamActive(m_stream);
+            rateChanged = active == 1 && m_host == paASIO && PaLoobarAsio_GetSampleRate() != m_format.sampleRate();
+        });
         if(active != 1) {
             fatalError(active < 0 ? describeError(active)
                                   : outputText(QT_TRANSLATE_NOOP("WindowsDirectOutput",
                                                                  "The audio driver stopped playback.")));
+        }
+        else if(rateChanged) {
+            fatalError(outputText(
+                QT_TRANSLATE_NOOP("WindowsDirectOutput", "The ASIO clock changed the sample rate during playback.")));
         }
     }
     if(m_failed) {

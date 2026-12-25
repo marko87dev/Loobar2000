@@ -63,3 +63,13 @@ install(FILES "${loobar_portaudio_SOURCE_DIR}/LICENSE.txt" DESTINATION licenses
         RENAME PortAudio.txt COMPONENT fooyin)
 install(FILES "${loobar_asio_sdk_SOURCE_DIR}/LICENSE.txt" DESTINATION licenses
         RENAME Steinberg-ASIO.txt COMPONENT fooyin)
+
+if(BUILD_TESTING AND TARGET wasapi)
+    add_executable(test_windows_direct_output "${PROJECT_SOURCE_DIR}/tests/core/engine/windowsdirectoutputintegration.cpp")
+    target_compile_features(test_windows_direct_output PRIVATE ${FOOYIN_REQUIRED_CXX_FEATURES})
+    target_link_libraries(test_windows_direct_output PRIVATE Fooyin::Core)
+    add_dependencies(test_windows_direct_output winproaudio wasapi)
+    add_test(NAME WindowsDirectOutputSelection
+             COMMAND test_windows_direct_output "$<TARGET_FILE:winproaudio>" "$<TARGET_FILE:wasapi>")
+    set_tests_properties(WindowsDirectOutputSelection PROPERTIES TIMEOUT 20)
+endif()

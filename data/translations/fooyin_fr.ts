@@ -37562,4 +37562,14 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <message><source>Could not stop the Core Audio stream.</source><translation>Impossible d’arrêter le flux Core Audio.</translation></message>
     <message><source>The exclusive Core Audio device or format changed during playback.</source><translation>Le périphérique ou le format Core Audio a changé pendant la lecture exclusive.</translation></message>
 </context>
+<context>
+    <name>WindowsDirectOutput</name>
+    <message><source>Audio driver error (%1).</source><translation>Erreur du pilote audio (%1).</translation></message>
+    <message><source>The driver does not support the requested PCM format.</source><translation>Le pilote ne prend pas en charge le format PCM demandé.</translation></message>
+    <message><source>The audio device is busy or unavailable.</source><translation>Le périphérique audio est occupé ou indisponible.</translation></message>
+    <message><source>Select an audio device for this output.</source><translation>Choisissez un périphérique audio pour cette sortie.</translation></message>
+    <message><source>The audio driver interface is unavailable.</source><translation>L’interface du pilote audio est indisponible.</translation></message>
+    <message><source>The audio driver stopped playback.</source><translation>Le pilote audio a arrêté la lecture.</translation></message>
+    <message><source>The ASIO clock changed the sample rate during playback.</source><translation>L’horloge ASIO a changé la fréquence d’échantillonnage pendant la lecture.</translation></message>
+</context>
 </TS>
