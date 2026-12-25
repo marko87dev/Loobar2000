@@ -19,7 +19,6 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QSpinBox>
-#include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -54,51 +53,6 @@ QDir componentDirectory()
 {
     return QDir{QDir{Utils::configPath()}.filePath(u"foobar-dsp-components"_s)};
 }
-
-QDir workerDirectory()
-{
-    const QDir application{QCoreApplication::applicationDirPath()};
-    const QDir adjacent{application.filePath(u"foobar-dsp-worker"_s)};
-#ifdef Q_OS_LINUX
-    if(!adjacent.exists()) {
-        return QDir{application.filePath(QString::fromLatin1(LOOBAR2000_RELATIVE_DSP_WORKER_DIR))};
-    }
-#endif
-    return adjacent;
-}
-
-#ifdef Q_OS_LINUX
-QString winePrefix()
-{
-    return QDir{Utils::configPath()}.filePath(u"foobar-dsp-wine"_s);
-}
-
-bool wineReady()
-{
-    const QDir prefix{winePrefix()};
-    return QFileInfo{prefix.filePath(u"system.reg"_s)}.isFile()
-        && QFileInfo{prefix.filePath(u"dosdevices/z:"_s)}.canonicalFilePath() == u"/"_s;
-}
-
-QString wineProgram()
-{
-    return QStandardPaths::findExecutable(u"wine"_s);
-}
-
-QProcessEnvironment wineEnvironment()
-{
-    auto environment = QProcessEnvironment::systemEnvironment();
-    environment.insert(u"WINEPREFIX"_s, winePrefix());
-    environment.insert(u"WINEARCH"_s, u"win64"_s);
-    environment.insert(u"WINEDEBUG"_s, u"-all"_s);
-    environment.insert(u"WINEDLLOVERRIDES"_s, u"mscoree,mshtml="_s);
-    if(environment.contains(u"APPIMAGE"_s) || environment.contains(u"SHARUN_DIR"_s)) {
-        environment.remove(u"LD_LIBRARY_PATH"_s);
-        environment.remove(u"LD_PRELOAD"_s);
-    }
-    return environment;
-}
-#endif
 
 struct Settings
 {
@@ -165,20 +119,11 @@ public:
 
     bool start(const QString& path, int rate, int channels, const Settings& settings)
     {
-        const QDir workerDir = workerDirectory();
-        const QString executable = workerDir.filePath(u"foo_dsp_host.exe"_s);
-        m_process.setWorkingDirectory(workerDir.absolutePath());
+        const QDir application{QCoreApplication::applicationDirPath()};
+        const QString workerDir = application.filePath(u"foobar-dsp-worker"_s);
+        m_process.setWorkingDirectory(workerDir);
         m_process.setStandardErrorFile(QProcess::nullDevice());
-#ifdef Q_OS_LINUX
-        const QString wine = wineProgram();
-        if(wine.isEmpty() || !wineReady()) {
-            return false;
-        }
-        m_process.setProcessEnvironment(wineEnvironment());
-        m_process.start(wine, {executable, u"--worker"_s});
-#else
-        m_process.start(executable, {u"--worker"_s});
-#endif
+        m_process.start(QDir{workerDir}.filePath(u"foo_dsp_host.exe"_s), {u"--worker"_s});
         if(!m_process.waitForStarted(StartupTimeoutMs)) {
             return false;
         }
@@ -193,13 +138,7 @@ public:
         }
 
         QByteArray load{"CHAN"};
-#ifdef Q_OS_LINUX
-        QString windowsPath = u"Z:"_s + path;
-        windowsPath.replace(u'/', u'\\');
-        const auto name = windowsPath.toUtf8();
-#else
         const auto name = QDir::toNativeSeparators(path).toUtf8();
-#endif
         appendWord(load, rate);
         appendWord(load, channels);
         appendWord(load, 1);
@@ -451,14 +390,11 @@ public:
         contentLayout()->addWidget(label);
         auto* folder = new QPushButton{translate(QT_TRANSLATE_NOOP("FoobarDsp", "Open component folder")), this};
         contentLayout()->addWidget(folder);
-#ifdef Q_OS_LINUX
-        addWineSetup();
-#endif
         contentLayout()->addWidget(m_configure);
         connect(m_configure, &QPushButton::clicked, this, [this] { configureComponent(); });
         const auto selectionChanged = [this] {
             m_preset.clear();
-            updateConfigureButton();
+            m_configure->setEnabled(!m_component->currentData().toString().isEmpty());
         };
         connect(m_component, &QComboBox::currentIndexChanged, this, selectionChanged);
         connect(m_entry, &QSpinBox::valueChanged, this, selectionChanged);
@@ -499,62 +435,6 @@ public:
     }
 
 private:
-    void updateConfigureButton()
-    {
-        bool available = !m_component->currentData().toString().isEmpty();
-#ifdef Q_OS_LINUX
-        available = available && wineReady();
-#endif
-        m_configure->setEnabled(available);
-    }
-
-#ifdef Q_OS_LINUX
-    void addWineSetup()
-    {
-        auto* setup = new QPushButton{QCoreApplication::translate("FoobarDsp", "Prepare Wine for DSP components"), this};
-        auto* status = new QLabel{this};
-        status->setWordWrap(true);
-        contentLayout()->addWidget(status);
-        contentLayout()->addWidget(setup);
-
-        const QString wine = wineProgram();
-        if(wine.isEmpty()) {
-            status->setText(QCoreApplication::translate("FoobarDsp", "Install Wine x86-64 to load these components."));
-            setup->setEnabled(false);
-            return;
-        }
-        if(wineReady()) {
-            status->setText(QCoreApplication::translate("FoobarDsp", "Wine is ready."));
-            setup->setEnabled(false);
-            return;
-        }
-
-        auto* process = new QProcess{this};
-        process->setProcessEnvironment(wineEnvironment());
-        process->setStandardOutputFile(QProcess::nullDevice());
-        process->setStandardErrorFile(QProcess::nullDevice());
-        const auto finished = [this, status, setup](bool success) {
-            const bool ready = success && wineReady();
-            status->setText(ready ? QCoreApplication::translate("FoobarDsp", "Wine is ready.")
-                                  : QCoreApplication::translate("FoobarDsp", "Wine setup failed."));
-            setup->setEnabled(!ready);
-            updateConfigureButton();
-        };
-        connect(process, &QProcess::finished, this,
-                [finished](int exit, QProcess::ExitStatus state) { finished(exit == 0 && state == QProcess::NormalExit); });
-        connect(process, &QProcess::errorOccurred, this, [finished](QProcess::ProcessError error) {
-            if(error == QProcess::FailedToStart) {
-                finished(false);
-            }
-        });
-        connect(setup, &QPushButton::clicked, this, [setup, status, process, wine] {
-            setup->setEnabled(false);
-            status->setText(QCoreApplication::translate("FoobarDsp", "Preparing Wine…"));
-            process->start(wine, {u"wineboot"_s, u"--init"_s});
-        });
-    }
-#endif
-
     void configureComponent()
     {
         const Settings settings{m_component->currentData().toString(), m_entry->value(), m_preset};

@@ -32,7 +32,6 @@ cmake -S "$SOURCE_DIR" -B "$BUILD_DIR" -G Ninja \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DBUILD_TESTING=OFF \
     -DFETCH_PROJECTM=ON \
-    -DLOOBAR2000_FOOBAR_DSP_WORKER="${LOOBAR2000_FOOBAR_DSP_WORKER:-}" \
     -DENABLE_SYSTEM_GLM=ON \
     -DBUILD_CCACHE="${BUILD_CCACHE:-ON}" \
     -DBUILD_PCH="${BUILD_PCH:-ON}"
@@ -62,10 +61,6 @@ export QT_QPA_PLATFORM=offscreen
 install -d "$APPDIR/share/loobar2000/translations"
 cp /usr/share/loobar2000/translations/*.qm "$APPDIR/share/loobar2000/translations/"
 printf '%s\n' 'LOOBAR2000_TRANSLATIONS_PATH=${SHARUN_DIR}/share/loobar2000/translations' >> "$APPDIR/.env"
-if [[ -n ${LOOBAR2000_FOOBAR_DSP_WORKER:-} ]]; then
-    install -d "$APPDIR/libexec/loobar2000"
-    cp -a /usr/libexec/loobar2000/foobar-dsp-worker "$APPDIR/libexec/loobar2000/"
-fi
 "$QUICK_SHARUN" --make-appimage
 (
     cd "$BUILD_DIR"

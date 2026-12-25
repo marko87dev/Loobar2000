@@ -37276,69 +37276,44 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
 <context>
     <name>FoobarDsp</name>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="50"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="49"/>
         <source>foobar2000 DSP (Windows x64)</source>
         <translation>DSP foobar2000 (Windows x64)</translation>
     </message>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="437"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="376"/>
         <source>No component</source>
         <translation>Aucun composant</translation>
     </message>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="443"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="382"/>
         <source>Component</source>
         <translation>Composant</translation>
     </message>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="444"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="383"/>
         <source>DSP entry index</source>
         <translation>Numéro de l’entrée DSP</translation>
     </message>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="448"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="387"/>
         <source>Copy trusted Windows x64 DSP DLLs to this folder, then reopen this dialog.</source>
         <translation>Copiez les DLL des DSP Windows x64 de confiance dans ce dossier, puis rouvrez cette boîte de dialogue.</translation>
     </message>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="452"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="391"/>
         <source>Open component folder</source>
         <translation>Ouvrir le dossier des composants</translation>
     </message>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="433"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="372"/>
         <source>Configure DSP</source>
         <translation>Configurer le DSP</translation>
     </message>
     <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="593"/>
+        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="473"/>
         <source>The component could not be configured.</source>
         <translation>Impossible de configurer le composant.</translation>
-    </message>
-    <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="514"/>
-        <source>Prepare Wine for DSP components</source>
-        <translation>Préparer Wine pour les composants DSP</translation>
-    </message>
-    <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="522"/>
-        <source>Install Wine x86-64 to load these components.</source>
-        <translation>Installez Wine x86-64 pour charger ces composants.</translation>
-    </message>
-    <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="527"/>
-        <source>Wine is ready.</source>
-        <translation>Wine est prêt.</translation>
-    </message>
-    <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="539"/>
-        <source>Wine setup failed.</source>
-        <translation>Impossible de préparer Wine.</translation>
-    </message>
-    <message>
-        <location filename="../../src/plugins/foobardsp/foobardspplugin.cpp" line="552"/>
-        <source>Preparing Wine…</source>
-        <translation>Préparation de Wine…</translation>
     </message>
 </context>
 </TS>
