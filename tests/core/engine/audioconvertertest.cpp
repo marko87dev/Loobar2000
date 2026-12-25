@@ -229,6 +229,7 @@ TEST(AudioConverterTest, QuantisesToLeftAligned24BitPcm)
     constexpr std::array<int32_t, samples.size()> expected{
         std::numeric_limits<int32_t>::min(), 2147483392, -1073741824, 1073741824, 256, -256};
     EXPECT_EQ(values, expected);
+    EXPECT_TRUE(equalBytes(output, Audio::convert(output, destination, true)));
 
     const auto dithered = Audio::convert(input, destination, true);
     ASSERT_TRUE(dithered.isValid());
@@ -246,5 +247,13 @@ TEST(AudioConverterTest, QuantisesToLeftAligned24BitPcm)
     std::memcpy(narrowedValues.data(), narrowed.constData().data(), sizeof(narrowedValues));
     constexpr std::array<int32_t, 4> expectedNarrowed{256, -512, 0, -256};
     EXPECT_EQ(narrowedValues, expectedNarrowed);
+
+    const auto ditheredIntegers = Audio::convert(integers, destination, true);
+    ASSERT_TRUE(ditheredIntegers.isValid());
+    std::memcpy(narrowedValues.data(), ditheredIntegers.constData().data(), sizeof(narrowedValues));
+    for(size_t index = 0; index < narrowedValues.size(); ++index) {
+        EXPECT_EQ(static_cast<uint32_t>(narrowedValues[index]) & 0xFF, 0U);
+        EXPECT_LE(std::abs(narrowedValues[index] - nonzeroLowByte[index]), 384);
+    }
 }
 } // namespace Fooyin::Testing

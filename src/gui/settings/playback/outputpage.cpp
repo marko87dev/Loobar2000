@@ -127,6 +127,8 @@ OutputPageWidget::OutputPageWidget(EngineController* engine, SettingsManager* se
     m_bitDepthBox->addItem(tr("16-bit (dithered)"), static_cast<int>(SampleFormat::S16));
     m_bitDepthBox->setItemData(m_bitDepthBox->count() - 1, true, Qt::UserRole + 1);
     m_bitDepthBox->addItem(tr("24-bit"), static_cast<int>(SampleFormat::S24In32));
+    m_bitDepthBox->addItem(tr("24-bit (dithered)"), static_cast<int>(SampleFormat::S24In32));
+    m_bitDepthBox->setItemData(m_bitDepthBox->count() - 1, true, Qt::UserRole + 1);
     m_bitDepthBox->addItem(tr("32-bit"), static_cast<int>(SampleFormat::S32));
     m_bitDepthBox->addItem(tr("32-bit float"), static_cast<int>(SampleFormat::F32));
     m_bitDepthBox->setToolTip(tr("Override the output sample format. Devices may choose a compatible format."));
@@ -284,10 +286,7 @@ void OutputPageWidget::apply()
     m_settings->set<Settings::Core::Internal::DecodeHighWatermarkRatio>(highWatermarkRatio);
 
     const int selectedBitDepth = m_bitDepthBox->currentData().toInt();
-    bool ditherEnabled         = m_bitDepthBox->currentData(Qt::UserRole + 1).toBool();
-    if(selectedBitDepth != static_cast<int>(SampleFormat::S16)) {
-        ditherEnabled = false;
-    }
+    const bool ditherEnabled   = m_bitDepthBox->currentData(Qt::UserRole + 1).toBool();
     m_settings->set<Settings::Core::OutputBitDepth>(selectedBitDepth);
     m_settings->set<Settings::Core::OutputDither>(ditherEnabled);
 }
@@ -365,7 +364,9 @@ void OutputPageWidget::syncCurrentOutput()
 
     const int bitDepthSetting = m_settings->value<Settings::Core::OutputBitDepth>();
     const bool ditherSetting
-        = bitDepthSetting == static_cast<int>(SampleFormat::S16) && m_settings->value<Settings::Core::OutputDither>();
+        = (bitDepthSetting == static_cast<int>(SampleFormat::S16)
+           || bitDepthSetting == static_cast<int>(SampleFormat::S24In32))
+       && m_settings->value<Settings::Core::OutputDither>();
 
     int bitDepthIndex{-1};
     const int bitDepthItemCount = m_bitDepthBox->count();

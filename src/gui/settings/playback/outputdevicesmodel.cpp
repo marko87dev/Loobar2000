@@ -169,7 +169,7 @@ bool OutputDevicesModel::setData(const QModelIndex& index, const QVariant& value
                 }
 
                 row.bitDepth = option.bitDepth;
-                row.dither   = row.bitDepth == SampleFormat::S16 && option.dither;
+                row.dither   = option.dither;
                 Q_EMIT dataChanged(index, index, {Qt::DisplayRole, BitdepthSelectionRole, BitDepthRole, DitherRole});
                 return true;
             }
@@ -186,7 +186,8 @@ bool OutputDevicesModel::setData(const QModelIndex& index, const QVariant& value
                 return changed;
             }
             if(role == DitherRole) {
-                const bool dither = row.bitDepth == SampleFormat::S16 && value.toBool();
+                const bool dither = (row.bitDepth == SampleFormat::S16 || row.bitDepth == SampleFormat::S24In32)
+                    && value.toBool();
                 if(row.dither == dither) {
                     return false;
                 }
@@ -281,7 +282,7 @@ Engine::OutputDeviceProfiles OutputDevicesModel::profiles(const QString& output)
             .device      = row.device,
             .enabled     = row.enabled,
             .bitDepth    = row.bitDepth,
-            .dither      = row.bitDepth == SampleFormat::S16 && row.dither,
+            .dither      = (row.bitDepth == SampleFormat::S16 || row.bitDepth == SampleFormat::S24In32) && row.dither,
             .dspPresetId = row.dspPresetId,
         });
     }
@@ -311,7 +312,7 @@ QString OutputDevicesModel::bitDepthText(SampleFormat bitDepth, bool dither)
         case SampleFormat::S16:
             return dither ? tr("16-bit (dithered)") : tr("16-bit");
         case SampleFormat::S24In32:
-            return tr("24-bit");
+            return dither ? tr("24-bit (dithered)") : tr("24-bit");
         case SampleFormat::S32:
             return tr("32-bit");
         case SampleFormat::F32:
@@ -329,6 +330,7 @@ BitdepthOptions OutputDevicesModel::buildBitdepthOptions()
         {.text = tr("16-bit"), .bitDepth = SampleFormat::S16},
         {.text = tr("16-bit (dithered)"), .bitDepth = SampleFormat::S16, .dither = true},
         {.text = tr("24-bit"), .bitDepth = SampleFormat::S24In32},
+        {.text = tr("24-bit (dithered)"), .bitDepth = SampleFormat::S24In32, .dither = true},
         {.text = tr("32-bit"), .bitDepth = SampleFormat::S32},
         {.text = tr("32-bit float"), .bitDepth = SampleFormat::F32},
     };

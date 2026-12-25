@@ -179,7 +179,7 @@ bool OutputProfileManager::applyProfile(const QString& output, const QString& de
                             ? profile->bitDepth
                             : static_cast<SampleFormat>(m_settings->value<Settings::Core::OutputBitDepth>());
     const bool dither
-        = bitDepth == SampleFormat::S16
+        = (bitDepth == SampleFormat::S16 || bitDepth == SampleFormat::S24In32)
        && ((profile && profile->bitDepth != SampleFormat::Unknown) ? profile->dither
                                                                    : m_settings->value<Settings::Core::OutputDither>());
 

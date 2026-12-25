@@ -300,6 +300,11 @@ int32_t truncateS32ToS24(int32_t sample)
     return (sample >> 8) * 256;
 }
 
+int32_t ditherS32ToS24(int32_t sample)
+{
+    return quantiseS24Dithered(convertS32ToDouble(sample));
+}
+
 float convertDoubleToFloat(double inSample)
 {
     return static_cast<float>(inSample);
@@ -380,11 +385,12 @@ bool convertFormat(const Fooyin::AudioFormat& inFormat, const std::byte* input, 
         static constexpr std::array<DispatchFn, static_cast<size_t>(Lane::Count)> toS24{
             cell<uint8_t, int32_t, convertU8ToS32>(),
             cell<int16_t, int32_t, convertS16ToS32>(),
-            cell<int32_t, int32_t, truncateS32ToS24>(),
+            cellDither<int32_t, int32_t, truncateS32ToS24, ditherS32ToS24>(),
             cellDither<float, int32_t, quantiseS24, quantiseS24Dithered>(),
             cellDither<double, int32_t, quantiseS24, quantiseS24Dithered>(),
         };
-        return toS24[i](inFormat, input, outFormat, output, frames, channels, dither);
+        const bool reduce = inFormat.sampleFormat() != Fooyin::SampleFormat::S24In32;
+        return toS24[i](inFormat, input, outFormat, output, frames, channels, reduce && dither);
     }
 
     static constexpr int N = static_cast<int>(Lane::Count);

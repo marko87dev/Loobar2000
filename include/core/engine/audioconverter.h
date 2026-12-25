@@ -31,7 +31,7 @@ namespace Audio {
  * Convert an AudioBuffer to @p outputFormat.
  *
  * Handles sample-format conversion and channel-layout remap/mix as needed.
- * When @p dither is true, TPDF dither is applied for float->S16 conversion.
+ * When @p dither is true, TPDF dither is applied for float to S16 and float or S32 to S24 conversions.
  * Returns an invalid buffer on conversion failure.
  */
 FYCORE_EXPORT AudioBuffer convert(const AudioBuffer& buffer, const AudioFormat& outputFormat, bool dither = false);
@@ -39,7 +39,7 @@ FYCORE_EXPORT AudioBuffer convert(const AudioBuffer& buffer, const AudioFormat& 
 /*!
  * Convert interleaved raw samples between formats.
  *
- * When @p dither is true, TPDF dither is applied for float->S16 conversion.
+ * When @p dither is true, TPDF dither is applied for float to S16 and float or S32 to S24 conversions.
  * @p output must have enough space for the converted sample count.
  */
 FYCORE_EXPORT bool convert(const AudioFormat& inputFormat, const std::byte* input, const AudioFormat& outputFormat,

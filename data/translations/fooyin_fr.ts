@@ -19634,6 +19634,12 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
         <source>Automatic</source>
         <translation>Automatique</translation>
     </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputdevicesmodel.cpp" line="315"/>
+        <location filename="../../src/gui/settings/playback/outputdevicesmodel.cpp" line="333"/>
+        <source>24-bit (dithered)</source>
+        <translation>24 bits (avec tramage)</translation>
+    </message>
 </context>
 <context>
     <name>Fooyin::OutputPage</name>
@@ -19771,6 +19777,11 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
         <location filename="../../src/gui/settings/playback/outputpage.cpp" line="145"/>
         <source>Bit depth</source>
         <translation>Résolution</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputpage.cpp" line="130"/>
+        <source>24-bit (dithered)</source>
+        <translation>24 bits (avec tramage)</translation>
     </message>
 </context>
 <context>

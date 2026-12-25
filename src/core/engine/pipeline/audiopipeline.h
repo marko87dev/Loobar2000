@@ -223,7 +223,7 @@ public:
     void setOutputDevice(const QString& device);
     //! Set preferred backend sample format and return predicted output format.
     AudioFormat setOutputBitdepth(SampleFormat bitdepth);
-    //! Enable/disable TPDF dithering for float->S16 output conversion.
+    //! Enable TPDF dithering when reducing output to a supported integer precision.
     void setDither(bool enabled);
     //! Configure automatic terminal resampling used for output compatibility.
     void setAutomaticResampling(bool enabled, QStringList preferredDspNames);
