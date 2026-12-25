@@ -37548,4 +37548,18 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <message><source>Failed to open the device in exclusive mode</source><translation>Impossible d’ouvrir le périphérique en mode exclusif</translation></message>
     <message><source>The device does not support the requested format in exclusive mode.</source><translation>Le périphérique ne prend pas en charge le format demandé en mode exclusif.</translation></message>
 </context>
+<context>
+    <name>CoreAudioOutput</name>
+    <message><source>%1 (Exclusive, exact format)</source><translation>%1 (Exclusif, format exact)</translation></message>
+    <message><source>Select a Core Audio device for exclusive playback.</source><translation>Choisissez un périphérique Core Audio pour la lecture exclusive.</translation></message>
+    <message><source>The selected Core Audio device is unavailable.</source><translation>Le périphérique Core Audio sélectionné est indisponible.</translation></message>
+    <message><source>The Core Audio device is already reserved.</source><translation>Le périphérique Core Audio est déjà réservé.</translation></message>
+    <message><source>Core Audio could not reserve exclusive access.</source><translation>Core Audio n’a pas pu réserver l’accès exclusif.</translation></message>
+    <message><source>The device cannot use the exact sample rate, channel layout or PCM precision.</source><translation>Le périphérique ne prend pas en charge la fréquence, la disposition des canaux ou la précision PCM demandée.</translation></message>
+    <message><source>Core Audio returned an unusable buffer size.</source><translation>Core Audio a renvoyé une taille de tampon inutilisable.</translation></message>
+    <message><source>Could not create the Core Audio playback stream.</source><translation>Impossible de créer le flux de lecture Core Audio.</translation></message>
+    <message><source>Could not start exclusive Core Audio playback.</source><translation>Impossible de démarrer la lecture exclusive Core Audio.</translation></message>
+    <message><source>Could not stop the Core Audio stream.</source><translation>Impossible d’arrêter le flux Core Audio.</translation></message>
+    <message><source>The exclusive Core Audio device or format changed during playback.</source><translation>Le périphérique ou le format Core Audio a changé pendant la lecture exclusive.</translation></message>
+</context>
 </TS>

@@ -1,0 +1,9 @@
+{
+  "Name": "Core Audio",
+  "Version": "${FOOYIN_VERSION}",
+  "Author": "marko8787dev",
+  "License": ["GPL-3.0-or-later"],
+  "Category": "Audio.Output",
+  "Description": "Adds exclusive PCM playback through Core Audio",
+  "DescriptionFr": "Ajoute la lecture PCM exclusive via Core Audio"
+}

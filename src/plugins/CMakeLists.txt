@@ -6,6 +6,7 @@ set(FOOYIN_KNOWN_PLUGINS
     alsa
     bs2b
     cdda
+    coreaudio
     discord
     equaliser
     fileops
@@ -106,7 +107,7 @@ if(WIN32)
 endif()
 
 if(APPLE)
-    list(APPEND FOOYIN_DEFAULT_PLUGINS nowplaying)
+    list(APPEND FOOYIN_DEFAULT_PLUGINS coreaudio nowplaying)
 endif()
 
 fooyin_resolve_plugin_selection(
@@ -194,8 +195,12 @@ else()
 endif()
 
 if(APPLE)
+    fooyin_add_selected_plugin(coreaudio)
     fooyin_add_selected_plugin(nowplaying)
 else()
+    if("coreaudio" IN_LIST FOOYIN_RESOLVED_PLUGINS)
+        message(STATUS "coreaudio plugin is only available on macOS; skipping.")
+    endif()
     if("nowplaying" IN_LIST FOOYIN_RESOLVED_PLUGINS)
         message(STATUS "nowplaying plugin is only available on macOS; skipping.")
     endif()

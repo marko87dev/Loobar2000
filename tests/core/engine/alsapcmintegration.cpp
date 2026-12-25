@@ -15,13 +15,47 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 
+#include <algorithm>
 #include <array>
 #include <limits>
+
+namespace {
+int checkExclusiveHardware(Fooyin::OutputPlugin& plugin, const QString& device)
+{
+    const auto selection = device + QStringLiteral("|exclusive");
+    const Fooyin::AudioFormat format{Fooyin::SampleFormat::S16, 48000, 2};
+    auto first = plugin.creator()();
+    const auto devices = first->getAllDevices(false);
+    if(std::ranges::none_of(devices, [&selection](const auto& entry) { return entry.name == selection; })) {
+        qCritical().noquote() << "Exclusive entry missing for" << selection;
+        return 18;
+    }
+    first->setDevice(selection);
+    if(!first->init(format) || first->format() != format) {
+        qCritical().noquote() << first->error();
+        return 19;
+    }
+
+    auto second = plugin.creator()();
+    second->setDevice(selection);
+    if(second->init(format) || !second->error().contains(QStringLiteral("already in use"))) {
+        qCritical().noquote() << second->error();
+        return 20;
+    }
+    first->uninit();
+    if(!second->init(format)) {
+        qCritical().noquote() << second->error();
+        return 21;
+    }
+    second->uninit();
+    return 0;
+}
+} // namespace
 
 int main(int argc, char** argv)
 {
     const QApplication app{argc, argv};
-    if(app.arguments().size() != 2) {
+    if(app.arguments().size() < 2 || app.arguments().size() > 3) {
         return 1;
     }
     QTemporaryDir directory;
@@ -30,6 +64,16 @@ int main(int argc, char** argv)
     }
     QStandardPaths::setTestModeEnabled(true);
     qputenv("XDG_CONFIG_HOME", QFile::encodeName(directory.path()));
+
+    if(app.arguments().size() == 3) {
+        QPluginLoader library{app.arguments().at(1)};
+        auto* plugin = qobject_cast<Fooyin::OutputPlugin*>(library.instance());
+        if(!plugin) {
+            qCritical().noquote() << library.errorString();
+            return 4;
+        }
+        return checkExclusiveHardware(*plugin, app.arguments().at(2));
+    }
 
     const auto capturePath = directory.filePath(QStringLiteral("capture.raw"));
     QFile configuration{directory.filePath(QStringLiteral("asound.conf"))};
