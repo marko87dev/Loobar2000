@@ -27,8 +27,8 @@ int main(int argc, char** argv)
 
     const auto capturePath = directory.filePath(QStringLiteral("capture.raw"));
     QFile configuration{directory.filePath(QStringLiteral("asound.conf"))};
-    const QByteArray contents = "pcm.test_capture { type file slave.pcm { type null } file ""
-        + QFile::encodeName(capturePath) + "" format "raw" }\n";
+    QByteArray contents{R"(pcm.test_capture { type file slave.pcm { type null } file "@CAPTURE@" format "raw" })"};
+    contents.replace("@CAPTURE@", QFile::encodeName(capturePath));
     if(!configuration.open(QIODevice::WriteOnly) || configuration.write(contents) != contents.size()) {
         return 3;
     }
