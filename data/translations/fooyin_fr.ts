@@ -19841,6 +19841,31 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
         <source>Allow automatic resampling in loobar2000</source>
         <translation>Autoriser le rééchantillonnage automatique par loobar2000</translation>
     </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputpage.cpp" line="147"/>
+        <source>Negotiated format</source>
+        <translation>Format négocié</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputpage.cpp" line="158"/>
+        <source>No negotiated format</source>
+        <translation>Aucun format négocié</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputpage.cpp" line="164"/>
+        <source>%L1 Hz · %2-bit float · %3 channels</source>
+        <translation>%L1 Hz · flottant %2 bits · %3 canaux</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputpage.cpp" line="165"/>
+        <source>%L1 Hz · %2-bit PCM · %3 channels</source>
+        <translation>%L1 Hz · PCM %2 bits · %3 canaux</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputpage.cpp" line="171"/>
+        <source>Device buffer: %L1 ms</source>
+        <translation>Tampon du périphérique : %L1 ms</translation>
+    </message>
 </context>
 <context>
     <name>Fooyin::OutputSelector</name>

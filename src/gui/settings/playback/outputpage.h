@@ -24,12 +24,14 @@
 namespace Fooyin {
 class SettingsManager;
 class EngineController;
+class PlayerController;
 
 class OutputPage : public SettingsPage
 {
     Q_OBJECT
 
 public:
-    explicit OutputPage(EngineController* engine, SettingsManager* settings, QObject* parent = nullptr);
+    explicit OutputPage(EngineController* engine, PlayerController* player, SettingsManager* settings,
+                        QObject* parent = nullptr);
 };
 } // namespace Fooyin

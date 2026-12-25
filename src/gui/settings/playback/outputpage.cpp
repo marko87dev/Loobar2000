@@ -24,6 +24,7 @@
 #include <core/coresettings.h>
 #include <core/engine/enginehandler.h>
 #include <core/internalcoresettings.h>
+#include <core/player/playercontroller.h>
 #include <gui/guiconstants.h>
 #include <gui/widgets/expandingcombobox.h>
 #include <utils/settings/settingsmanager.h>
@@ -47,7 +48,7 @@ class OutputPageWidget : public SettingsPageWidget
     Q_OBJECT
 
 public:
-    explicit OutputPageWidget(EngineController* engine, SettingsManager* settings);
+    explicit OutputPageWidget(EngineController* engine, PlayerController* player, SettingsManager* settings);
 
     void load() override;
     void apply() override;
@@ -65,6 +66,7 @@ private:
 
     ExpandingComboBox* m_outputBox;
     ExpandingComboBox* m_deviceBox;
+    QLabel* m_negotiatedFormat;
 
     QCheckBox* m_gaplessPlayback;
     QCheckBox* m_volumeControlEnabled;
@@ -77,11 +79,12 @@ private:
     ExpandingComboBox* m_bitDepthBox;
 };
 
-OutputPageWidget::OutputPageWidget(EngineController* engine, SettingsManager* settings)
+OutputPageWidget::OutputPageWidget(EngineController* engine, PlayerController* player, SettingsManager* settings)
     : m_engine{engine}
     , m_settings{settings}
     , m_outputBox{new ExpandingComboBox(this)}
     , m_deviceBox{new ExpandingComboBox(this)}
+    , m_negotiatedFormat{new QLabel(this)}
     , m_gaplessPlayback{new QCheckBox(tr("Gapless playback"), this)}
     , m_volumeControlEnabled{new QCheckBox(tr("Enable volume control"), this)}
     , m_autoResample{new QCheckBox(tr("Allow automatic resampling in loobar2000"), this)}
@@ -141,7 +144,36 @@ OutputPageWidget::OutputPageWidget(EngineController* engine, SettingsManager* se
     deviceLayout->addWidget(m_outputBox, row++, 1);
     deviceLayout->addWidget(new QLabel(tr("Device") + u":"_s, this), row, 0);
     deviceLayout->addWidget(m_deviceBox, row++, 1);
+    auto* formatLabel = new QLabel(tr("Negotiated format"), this);
+    formatLabel->setBuddy(m_negotiatedFormat);
+    m_negotiatedFormat->setTextFormat(Qt::PlainText);
+    m_negotiatedFormat->setWordWrap(true);
+    m_negotiatedFormat->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    deviceLayout->addWidget(formatLabel, row, 0, Qt::AlignTop);
+    deviceLayout->addWidget(m_negotiatedFormat, row++, 1);
     deviceLayout->setColumnStretch(1, 1);
+
+    const auto showNegotiatedFormat = [this](const Engine::PlaybackOutputInfo& info) {
+        if(!info.format.isValid()) {
+            m_negotiatedFormat->setText(tr("No negotiated format"));
+            return;
+        }
+
+        const auto sampleFormat = info.format.sampleFormat();
+        const bool floating = sampleFormat == SampleFormat::F32 || sampleFormat == SampleFormat::F64;
+        QString summary = (floating ? tr("%L1 Hz · %2-bit float · %3 channels")
+                                    : tr("%L1 Hz · %2-bit PCM · %3 channels"))
+                              .arg(info.format.sampleRate()).arg(info.format.bitdepth()).arg(info.format.channelCount());
+        if(!info.device.isEmpty()) {
+            summary += u"\n"_s + info.device;
+        }
+        if(info.bufferLengthMs > 0) {
+            summary += u"\n"_s + tr("Device buffer: %L1 ms").arg(info.bufferLengthMs);
+        }
+        m_negotiatedFormat->setText(summary);
+    };
+    connect(player, &PlayerController::playbackOutputInfoChanged, this, showNegotiatedFormat);
+    showNegotiatedFormat(player->playbackOutputInfo());
 
     row = 0;
     generalLayout->addWidget(m_gaplessPlayback, row++, 0, 1, 2);
@@ -388,13 +420,13 @@ void OutputPageWidget::syncCurrentOutput()
     m_bitDepthBox->resizeToFitCurrent();
 }
 
-OutputPage::OutputPage(EngineController* engine, SettingsManager* settings, QObject* parent)
+OutputPage::OutputPage(EngineController* engine, PlayerController* player, SettingsManager* settings, QObject* parent)
     : SettingsPage{settings->settingsDialog(), parent}
 {
     setId(Constants::Page::Output);
     setName(tr("General"));
     setCategory({tr("Playback"), tr("Output")});
-    setWidgetCreator([engine, settings] { return new OutputPageWidget(engine, settings); });
+    setWidgetCreator([engine, player, settings] { return new OutputPageWidget(engine, player, settings); });
 }
 } // namespace Fooyin
 

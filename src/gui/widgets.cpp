@@ -625,7 +625,7 @@ void Widgets::registerPages()
                      [this, pluginPage](const QString& filepath) { pluginPage->installPlugin(filepath, m_window); });
     new ShellIntegrationPage(m_settings, this);
     new ShortcutsPage(m_gui->actionManager(), m_settings, this);
-    new OutputPage(m_core->engine(), m_settings, this);
+    new OutputPage(m_core->engine(), m_core->playerController(), m_settings, this);
     new DevicePage(m_outputProfileManager, m_dspPresetRegistry, m_settings, this);
     new DecoderPage(m_core->audioLoader().get(), m_core->pluginManager(), m_pluginSettingsRegistry.get(), m_settings,
                     this);
