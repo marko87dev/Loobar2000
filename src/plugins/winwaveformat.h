@@ -5,9 +5,12 @@
 
 #include <core/engine/audioformat.h>
 
+// clang-format off
+#include <windows.h>
+#include <mmreg.h>
 #include <ks.h>
 #include <ksmedia.h>
-#include <windows.h>
+// clang-format on
 
 namespace Fooyin::WindowsAudio {
 using ChannelPosition = AudioFormat::ChannelPosition;

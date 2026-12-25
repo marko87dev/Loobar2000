@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#define NOMINMAX
+
 #include "winproaudioplugin.h"
 
 #include "../winwaveformat.h"
