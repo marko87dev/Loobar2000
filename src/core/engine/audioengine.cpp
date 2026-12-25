@@ -525,10 +525,10 @@ void AudioEngine::publishPlaybackOutputInfo()
     if(const auto settings = m_replayGainSharedSettings ? m_replayGainSharedSettings->load() : nullptr) {
         info.replayGain = ReplayGainProcessor::outputInfo(m_currentTrack, settings->value);
     }
-    info.pcmPath = classifyPcmPath(runtimeInfo.inputFormat, info, runtimeInfo.exactPcmTransport, runtimeInfo.dither,
-                                   m_fadingEnabled || m_crossfadeEnabled || runtimeInfo.fading);
-
     Q_EMIT playbackOutputInfoChanged(info);
+    Q_EMIT pcmPathStateChanged(classifyPcmPath(runtimeInfo.inputFormat, info, runtimeInfo.exactPcmTransport,
+                                               runtimeInfo.dither,
+                                               m_fadingEnabled || m_crossfadeEnabled || runtimeInfo.fading));
 }
 
 void AudioEngine::setDspChain(const Engine::DspChains& chain, const QString& preset)

@@ -159,7 +159,6 @@ struct PlaybackOutputInfo
     double volume{1.0};
     int bufferLengthMs{0};
     ReplayGainOutputInfo replayGain;
-    PcmPathState pcmPath{PcmPathState::Unavailable};
 
     bool operator==(const PlaybackOutputInfo&) const = default;
 };
@@ -364,6 +363,7 @@ Q_DECLARE_METATYPE(Fooyin::Engine::AboutToFinishContext)
 Q_DECLARE_METATYPE(Fooyin::Engine::PlaybackItem)
 Q_DECLARE_METATYPE(Fooyin::Engine::TrackCommitContext)
 Q_DECLARE_METATYPE(Fooyin::Engine::PlaybackOutputInfo)
+Q_DECLARE_METATYPE(Fooyin::Engine::PcmPathState)
 Q_DECLARE_METATYPE(Fooyin::Engine::AnalysisDataTypes)
 Q_DECLARE_METATYPE(Fooyin::LevelFrame)
 Q_DECLARE_METATYPE(Fooyin::PcmFrame)

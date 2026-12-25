@@ -115,6 +115,8 @@ EngineHandler::EngineHandler(std::shared_ptr<AudioLoader> audioLoader, PlayerCon
     QObject::connect(m_engine, &AudioEngine::bitrateChanged, m_playerController, &PlayerController::setBitrate);
     QObject::connect(m_engine, &AudioEngine::playbackOutputInfoChanged, m_playerController,
                      &PlayerController::setPlaybackOutputInfo);
+    QObject::connect(m_engine, &AudioEngine::pcmPathStateChanged, m_playerController,
+                     &PlayerController::setPcmPathState);
     QObject::connect(m_engine, &AudioEngine::stateChanged, this, &EngineHandler::handleStateChange);
     QObject::connect(m_engine, &AudioEngine::audiblePauseDrainStarted, this,
                      &EngineController::audiblePauseDrainStarted);

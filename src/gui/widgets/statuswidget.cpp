@@ -209,7 +209,7 @@ void StatusWidgetPrivate::setupConnections()
     QObject::connect(m_engine, &EngineController::trackStatusContextChanged, this,
                      &StatusWidgetPrivate::updateRemoteStreamStatus);
     QObject::connect(m_playerController, &PlayerController::playStateChanged, this, &StatusWidgetPrivate::stateChanged);
-    QObject::connect(m_playerController, &PlayerController::playbackOutputInfoChanged, this,
+    QObject::connect(m_playerController, &PlayerController::pcmPathStateChanged, this,
                      &StatusWidgetPrivate::updatePcmStatus);
     QObject::connect(m_selectionController, &TrackSelectionController::displaySelectionChanged, this,
                      &StatusWidgetPrivate::updateSelectionText);
@@ -511,7 +511,7 @@ void StatusWidgetPrivate::updatePlayingText()
 void StatusWidgetPrivate::updatePcmStatus()
 {
     using enum Engine::PcmPathState;
-    const auto state = m_playerController->playbackOutputInfo().pcmPath;
+    const auto state = m_playerController->pcmPathState();
     if(m_playerController->playState() != Player::PlayState::Playing || m_streamBuffering || state == Unavailable) {
         m_pcmStatus->hide();
         return;

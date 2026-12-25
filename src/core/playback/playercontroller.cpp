@@ -284,6 +284,7 @@ public:
     bool m_currentTrackSeekable{false};
     QString m_decoder;
     Engine::PlaybackOutputInfo m_outputInfo;
+    Engine::PcmPathState m_pcmPathState{Engine::PcmPathState::Unavailable};
 
     PlaybackQueue m_queue;
     PlaybackOrderNavigator m_navigator;
@@ -1880,6 +1881,13 @@ void PlayerController::setPlaybackOutputInfo(const Engine::PlaybackOutputInfo& i
     }
 }
 
+void PlayerController::setPcmPathState(Engine::PcmPathState state)
+{
+    if(std::exchange(p->m_pcmPathState, state) != state) {
+        Q_EMIT pcmPathStateChanged(state);
+    }
+}
+
 void PlayerController::changeCurrentTrack(const Track& track)
 {
     changeCurrentTrack(PlaylistTrack{.track = track, .playlistId = {}, .entryId = {}});
@@ -2454,6 +2462,11 @@ QString PlayerController::decoder() const
 Engine::PlaybackOutputInfo PlayerController::playbackOutputInfo() const
 {
     return p->m_outputInfo;
+}
+
+Engine::PcmPathState PlayerController::pcmPathState() const
+{
+    return p->m_pcmPathState;
 }
 
 bool PlayerController::currentTrackSeekable() const
