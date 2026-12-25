@@ -37316,4 +37316,47 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
         <translation>Impossible de configurer le composant.</translation>
     </message>
 </context>
+<context>
+    <name>Bs2b</name>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="49"/>
+        <source>Bauer Crossfeed (BS2B)</source>
+        <translation>Mélange stéréo Bauer (BS2B)</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="42"/>
+        <source>Default (700 Hz, 4.5 dB)</source>
+        <translation>Défaut (700 Hz, 4,5 dB)</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="43"/>
+        <source>Chu Moy (700 Hz, 6.0 dB)</source>
+        <translation>Chu Moy (700 Hz, 6,0 dB)</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="44"/>
+        <source>Jan Meier (650 Hz, 9.5 dB)</source>
+        <translation>Jan Meier (650 Hz, 9,5 dB)</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="173"/>
+        <source>Custom</source>
+        <translation>Personnalisé</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="182"/>
+        <source>Preset</source>
+        <translation>Préréglage</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="183"/>
+        <source>Cutoff frequency</source>
+        <translation>Fréquence de coupure</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="184"/>
+        <source>Crossfeed level</source>
+        <translation>Niveau de mélange</translation>
+    </message>
+</context>
 </TS>

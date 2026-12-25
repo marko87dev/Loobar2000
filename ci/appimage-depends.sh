@@ -26,6 +26,7 @@ pacman -Syu --needed --noconfirm \
     libpulse \
     libsndfile \
     libsoxr \
+    libbs2b \
     libvorbis \
     libx11 \
     libxcb \

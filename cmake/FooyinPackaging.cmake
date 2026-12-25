@@ -97,6 +97,10 @@ set(CPACK_DEBIAN_PACKAGE_DEPENDS
     libsoxr0"
 )
 
+if(TARGET bs2b)
+    string(APPEND CPACK_DEBIAN_PACKAGE_DEPENDS ", libbs2b0")
+endif()
+
 set(CPACK_RPM_PACKAGE_LICENSE "GPL-3.0-or-later")
 set(CPACK_RPM_PACKAGE_GROUP "Applications/Multimedia")
 set(CPACK_RPM_PACKAGE_REQUIRES_POST "qt6-qtimageformats")

@@ -1,0 +1,9 @@
+{
+    "Name": "Bauer Crossfeed (BS2B)",
+    "Version": "${FOOYIN_VERSION}",
+    "Author": "marko8787dev",
+    "Category": "Audio.DSP",
+    "Description": "Bauer stereo crossfeed for headphone listening, using libbs2b by Boris Mikhaylov",
+    "DescriptionFr": "Mélange stéréo Bauer pour l’écoute au casque, avec libbs2b de Boris Mikhaylov",
+    "Url": "https://bs2b.sourceforge.net"
+}

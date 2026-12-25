@@ -28,6 +28,7 @@ $SUDO apt-get install -y \
         dh-make \
         zlib1g-dev \
         libasound2-dev \
+        libbs2b-dev \
         libjack-jackd2-dev \
         libpipewire-0.3-dev \
         libpulse-dev \

@@ -60,6 +60,9 @@ export QT_QPA_PLATFORM=offscreen
 "$QUICK_SHARUN" /usr/bin/loobar2000 /usr/lib/loobar2000/plugins
 install -d "$APPDIR/share/loobar2000/translations"
 cp /usr/share/loobar2000/translations/*.qm "$APPDIR/share/loobar2000/translations/"
+if [[ -f /usr/share/doc/loobar2000/COPYING.libbs2b ]]; then
+    install -Dm644 "$SOURCE_DIR/src/plugins/bs2b/COPYING.libbs2b" "$APPDIR/share/doc/loobar2000/COPYING.libbs2b"
+fi
 printf '%s\n' 'LOOBAR2000_TRANSLATIONS_PATH=${SHARUN_DIR}/share/loobar2000/translations' >> "$APPDIR/.env"
 "$QUICK_SHARUN" --make-appimage
 (

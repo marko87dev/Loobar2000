@@ -4,6 +4,7 @@ set(LOOBAR2000_FOOBAR_DSP_WORKER "" CACHE PATH "Directory containing the Windows
 
 set(FOOYIN_KNOWN_PLUGINS
     alsa
+    bs2b
     cdda
     discord
     equaliser
@@ -48,6 +49,7 @@ set(FOOYIN_KNOWN_PLUGINS
 )
 
 set(FOOYIN_DEFAULT_PLUGINS
+    bs2b
     discord
     equaliser
     fileops
@@ -140,6 +142,7 @@ else()
     endif()
 endif()
 
+fooyin_add_selected_plugin(bs2b)
 fooyin_add_selected_plugin(discord)
 fooyin_add_selected_plugin(equaliser)
 fooyin_add_selected_plugin(fileops)
