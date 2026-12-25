@@ -30,6 +30,7 @@ int main(int argc, char** argv)
     }
     const Fooyin::AudioFormat format{Fooyin::SampleFormat::S24In32, 48000, 2};
     for(const auto& [name, create] : outputs) {
+        qInfo().noquote() << "Checking" << name;
         const auto output = create();
         output->setDevice(QStringLiteral("default"));
         if(output->init(format) || output->initialised() || output->error().isEmpty()) {

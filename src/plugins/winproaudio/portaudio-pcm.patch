@@ -21,7 +21,7 @@ index 427e9e1..dfe03f7 100644
        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
        "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"
 diff --git a/src/hostapi/asio/pa_asio.cpp b/src/hostapi/asio/pa_asio.cpp
-index ad5c3db..d6176a5 100644
+index ad5c3db..645c104 100644
 --- a/src/hostapi/asio/pa_asio.cpp
 +++ b/src/hostapi/asio/pa_asio.cpp
 @@ -365,6 +365,29 @@ static PaSampleFormat AsioSampleTypeToPaNativeSampleFormat(ASIOSampleType type)
@@ -54,7 +54,45 @@ index ad5c3db..d6176a5 100644
  void AsioSampleTypeLOG(ASIOSampleType type)
  {
      switch (type) {
-@@ -1979,6 +2002,9 @@ static PaError ValidateAndSetSampleRate( double sampleRate )
+@@ -1305,27 +1328,16 @@ PaError PaAsio_Initialize( PaUtilHostApiRepresentation **hostApi, PaHostApiIndex
+             }
+ 
+ 
+-            /* Attempt to init device info from the asio driver... */
+-            {
+-                PaAsioDeviceInfo *asioDeviceInfo = &deviceInfoArray[ (*hostApi)->info.deviceCount ];
+-                PaDeviceInfo *deviceInfo = &asioDeviceInfo->commonDeviceInfo;
+-
+-                deviceInfo->structVersion = 2;
+-                deviceInfo->hostApi = hostApiIndex;
+-
+-                deviceInfo->name = names[i];
+-
+-                if( InitPaDeviceInfoFromAsioDriver( asioHostApi, names[i], i, deviceInfo, asioDeviceInfo ) == paNoError )
+-                {
+-                    (*hostApi)->deviceInfos[ (*hostApi)->info.deviceCount ] = deviceInfo;
+-                    ++(*hostApi)->info.deviceCount;
+-                }
+-                else
+-                {
+-                    PA_DEBUG(("Skipping ASIO device:%s\n",names[i]));
+-                    continue;
+-                }
+-            }
++            /* Discover registry entries without starting vendor drivers. OpenStream
++               reads the actual driver capabilities before creating any buffers. */
++            PaAsioDeviceInfo *asioDeviceInfo = &deviceInfoArray[ (*hostApi)->info.deviceCount ];
++            PaDeviceInfo *deviceInfo = &asioDeviceInfo->commonDeviceInfo;
++            deviceInfo->structVersion = 2;
++            deviceInfo->hostApi = hostApiIndex;
++            deviceInfo->name = names[i];
++            deviceInfo->maxOutputChannels = 32;
++            (*hostApi)->deviceInfos[ (*hostApi)->info.deviceCount ] = deviceInfo;
++            ++(*hostApi)->info.deviceCount;
+         }
+     }
+ 
+@@ -1979,6 +1991,9 @@ static PaError ValidateAndSetSampleRate( double sampleRate )
          PA_DEBUG(("No Need to change SR\n"));
      }
  
@@ -64,7 +102,7 @@ index ad5c3db..d6176a5 100644
  error:
      return result;
  }
-@@ -1986,6 +2012,13 @@ error:
+@@ -1986,6 +2001,13 @@ error:
  
  /* see pa_hostapi.h for a list of validity guarantees made about OpenStream  parameters */
  
@@ -78,7 +116,7 @@ index ad5c3db..d6176a5 100644
  static PaError OpenStream( struct PaUtilHostApiRepresentation *hostApi,
                             PaStream** s,
                             const PaStreamParameters *inputParameters,
-@@ -2418,6 +2451,20 @@ static PaError OpenStream( struct PaUtilHostApiRepresentation *hostApi,
+@@ -2418,6 +2440,20 @@ static PaError OpenStream( struct PaUtilHostApiRepresentation *hostApi,
              http://www.portaudio.com/trac/ticket/106
          */
          ASIOSampleType outputType = stream->asioChannelInfos[inputChannelCount].type;
