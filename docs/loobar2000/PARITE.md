@@ -55,7 +55,7 @@ Les phases sont décrites dans le [plan](PLAN.md). Les lignes se déclinent par 
 | N03 | UPnP serveur, contrôleur, renderer, Play on et discovery | À observer | P6 | Matrice des rôles et appareils tiers, playlists, lecture et métadonnées. |
 | N04 | CLI, médias système, notifications, inhibition et scrobbling | Partiel | P1/P6 | Commandes depuis une autre instance, intégration par OS et opt-in réseau. |
 | E01 | Écosystème de plugins et SDK de services, widgets et formats | Hérité | P6 | Exemples compilés par OS, gestion d'erreur, installation et versions SDK. |
-| E02 | Portage de composants Windows/Mac tiers | À observer | P6 | Répertoire par composant, couverture d'API et alternative testée. |
+| E02 | Composants foobar2000 tiers | Partiel | P6 | Compatibilité binaire par famille, version et plateforme. Première passerelle expérimentale pour les DSP Windows x86-64. |
 | E03 | Installation/suppression, mode sûr, rollback et diagnostics | Partiel | P1/P6 | Plugin incompatible, échec de démarrage, restauration et rapport utilisable. |
 | R01 | Identité, paquet, associations, chemins de profil et cohabitation | À développer | P1/P7 | Installer à côté de Fooyin et foobar2000, vérifier dossiers et associations. |
 | R02 | Mode portable, export de profil et sauvegarde/restauration | Partiel | P1/P4/P7 | Migration entre OS, profils isolés, reprise après import interrompu. |
@@ -65,3 +65,10 @@ Les phases sont décrites dans le [plan](PLAN.md). Les lignes se déclinent par 
 ## Consignation d'une validation
 
 Pour chaque sous-cas, consigner version foobar2000, options et extensions, version loobar2000, OS et backend, fixture et provenance, étapes, résultat attendu et observé, statut et lien vers la preuve. Statuts de résultat : **à inventorier**, **spécifié**, **implémenté**, **vérifié**, **équivalent documenté**, **bloqué**. Conserver un cas ouvert lorsque seul un sous-ensemble des architectures, formats ou dialectes a été validé.
+
+### E02.01 — DSP binaires Windows x86-64
+
+- **Référence**. ABI des composants Windows x64 de la famille foobar2000 v2, via le SDK foobar2000 embarqué par le [worker](https://github.com/cwilliams5/foobar-dsp-host/tree/bb4456b66b3673a7cdeb18cd1a3a570f232706bc). La référence générale du projet reste foobar2000 2.26.5. Le test vérifie les binaires via leurs services DSP et ne compare pas une capture de l’application foobar2000.
+- **Vérifié sur loobar2000 0.2 avec Windows x86-64**. Le composant SDK Reference Gain et le binaire x64 officiel de Utility DSP Array 1.3.2 chargent dans la passerelle. Avec Gain / Scale, entrée 6, un préréglage de facteur 0,5 divise exactement par deux les quatre échantillons stéréo à 48 kHz. Vérification sur deux blocs, avec réinitialisation entre les blocs, conservation du nombre de trames, du format et de l’horodatage. Le module absent et l’entrée 0 d’upmix 5.1 laissent passer les échantillons d’origine. [Binaire de référence](https://www.foobar2000.org/components/view/foo_dsp_utility)
+- **Reproduction**. Compiler le worker avec `ci/windows-foobar-dsp-worker.ps1`. Configurer le build Windows avec `LOOBAR2000_FOOBAR_DSP_WORKER`, `LOOBAR2000_FOOBAR_DSP_TEST_COMPONENT` et, pour le binaire officiel, `LOOBAR2000_FOOBAR_DSP_TEST_UTILITY`. Compiler `test_foobardsp` puis lancer `ctest -R FoobarDsp --output-on-failure --no-tests=error` dans le dossier du build.
+- **Contrat de la préversion**. PCM mono ou stéréo, sans latence déclarée, fréquence, disposition des canaux et nombre de trames inchangés. Le transport convertit vers le flottant 32 bits. Le processus séparé limite les conséquences d’un plantage du composant. Le support des DSP avec mémoire tampon, des services de l’hôte et des autres plateformes reste à qualifier.

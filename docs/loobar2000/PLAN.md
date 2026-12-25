@@ -82,6 +82,7 @@ La préversion a été empaquetée en Debian amd64 et en archive portable/instal
 - Qualifier radio/HTTP/HLS existants. Planifier SMB/WebDAV et UPnP par rôle, avec captures de référence et validations d'interopérabilité. Prévoir une liste d'appareils autorisés, découverte bornée et diagnostics.
 - Versionner le SDK de loobar2000, ses interfaces et les manifests. Tester au moins un plugin externe par famille significative sur chaque OS. Ajouter démarrage sécurisé côté application, désactivation ciblée et retour au dernier ensemble de plugins stable lorsque l'installation échoue.
 - Prioriser les composants de foobar2000 selon l'impact sur les workflows, la licence et la capacité de portage. Ajouter d'abord des équivalents fonctionnels puis des adaptateurs source où nécessaire. La compatibilité avec chaque binaire existant requiert sa propre preuve.
+- Étendre la passerelle DSP expérimentale à partir des cas vérifiés de la [matrice](PARITE.md). Relever les services réellement utilisés par les décodeurs, les panneaux et les intégrations avant d’implémenter leurs adaptateurs. Qualifier les variantes Windows x86-64, Linux x86-64 et macOS ARM64 séparément.
 - Maintenir une matrice des dépendances de thèmes et panneaux, du scripting, des DSP externes et des intégrations. Qualifier un thème lourd et les performances de son rendu.
 - **Sortie**. Catalogue de compatibilité, SDK avec exemples, fonctions réseau qualifiées et verdict par workflow tiers prioritaire.
 

@@ -19,7 +19,8 @@ int main(int argc, char** argv)
 {
     const QCoreApplication app{argc, argv};
     const auto arguments = app.arguments();
-    if(arguments.size() != 3 && arguments.size() != 4) {
+    const bool utility = arguments.size() == 4 && arguments.at(3) == QStringLiteral("utility132");
+    if(arguments.size() != 3 && !utility) {
         return 1;
     }
 
@@ -49,7 +50,7 @@ int main(int argc, char** argv)
     constexpr std::array<double, 4> Input{0.25, -0.5, 0.75, -1.0};
     constexpr std::array<double, 4> Expected{0.125, -0.25, 0.375, -0.5};
     QJsonObject gain{{QStringLiteral("file"), file}, {QStringLiteral("entry"), 0}};
-    if(arguments.size() == 4 && arguments.at(3) == QStringLiteral("utility132")) {
+    if(utility) {
         // Utility DSP Array 1.3.2 exposes Gain / Scale at index 6.
         // Its default preset is an eight-byte little-endian double after the owner GUID.
         const auto halfGain = QByteArray::fromHex("9ca916178e5ef04f825027c928be959a000000000000e03f");
@@ -80,5 +81,22 @@ int main(int argc, char** argv)
     ProcessingBufferList chunks;
     chunks.addChunk(ProcessingBuffer{Input, format, 123});
     dsp->process(chunks);
-    return std::ranges::equal(chunks.item(0)->constData(), Input) ? 0 : 8;
+    if(!std::ranges::equal(chunks.item(0)->constData(), Input)) {
+        return 8;
+    }
+
+    if(utility) {
+        // The same component's index 0 upmixes stereo to 5.1. The fixed-format bridge must bypass it.
+        gain[QStringLiteral("entry")] = 0;
+        gain.remove(QStringLiteral("preset"));
+        if(!dsp->loadSettings(QJsonDocument{gain}.toJson(QJsonDocument::Compact))) {
+            return 9;
+        }
+        dsp->prepare(format);
+        dsp->process(chunks);
+        if(chunks.item(0)->format() != format || !std::ranges::equal(chunks.item(0)->constData(), Input)) {
+            return 10;
+        }
+    }
+    return 0;
 }

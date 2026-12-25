@@ -51,6 +51,20 @@ Sans FUSE, utiliser `./loobar2000-0.2-x86_64.AppImage --appimage-extract-and-run
 
 Chaque compilation native Linux a réussi **982 / 982 tests**. Le paquet Ubuntu a également démarré avec le français et l’anglais dans deux profils isolés. Le module projectM est inclus dans les paquets Linux et l’AppImage.
 
+## Préversion de la passerelle DSP foobar2000
+
+L’archive `build/artifacts/loobar2000-0.2-windows-x64-foobar-dsp-preview-portable.zip` contient le lecteur, sa passerelle DSP et le processus qui charge les composants. Les DLL de test et les composants tiers restent distribués par leurs auteurs.
+
+1. Dans **Édition → Réglages → Lecture → Gestionnaire DSP**, ajouter **DSP foobar2000 (Windows x64)** à une chaîne, puis ouvrir ses réglages.
+2. Cliquer sur **Ouvrir le dossier des composants**. Extraire la DLL x64 du paquet `.fb2k-component` d’un éditeur de confiance et la copier dans ce dossier. Rouvrir les réglages pour actualiser la liste.
+3. Sélectionner la DLL et le numéro de l’entrée. Pour **Gain / Scale** dans Utility DSP Array 1.3.2, utiliser l’entrée **6**. **Configurer le DSP** ouvre le dialogue fourni par le composant quand il en possède un. Le préréglage est enregistré avec la chaîne. [Utility DSP Array](https://www.foobar2000.org/components/view/foo_dsp_utility)
+
+Le banc Windows x64 a réussi **921 / 921 tests**, dont les cas **Reference Gain** et **Utility DSP Array 1.3.2** avec un gain de 0,5. Les tests exercent le plugin Qt du lecteur et le processus DSP sur des blocs PCM synthétiques. Le dialogue natif est raccordé au protocole du worker. La campagne automatisée a chargé le préréglage directement.
+
+Le mode actuel accepte les DSP mono ou stéréo qui conservent le format et le nombre de trames et qui déclarent une latence nulle. Le transport utilise le PCM flottant 32 bits. Le traitement se replie sur le signal d’origine en cas d’échec. La fluidité en temps réel sur matériel et les autres familles de composants restent à qualifier. Le processus DSP dispose des droits de la session utilisateur.
+
+La construction du worker est reproductible via `ci/windows-foobar-dsp-worker.ps1`. Le code du worker est sous licence MIT et le SDK embarqué sous BSD à deux clauses. Leurs notices accompagnent les binaires. [Sources du worker](https://github.com/cwilliams5/foobar-dsp-host/tree/bb4456b66b3673a7cdeb18cd1a3a570f232706bc)
+
 ## Écarts et conditions de validation
 
 - Un test de migration a échoué lors d'un passage Linux sous forte concurrence. Il est passé isolément et lors du passage complet suivant avec trois tâches CTest en parallèle. Le cas M3U qui avait échoué utilisait un répertoire de base inexistant. Le test utilise désormais un répertoire temporaire réel.
