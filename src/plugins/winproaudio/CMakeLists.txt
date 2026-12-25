@@ -5,6 +5,9 @@ endif()
 
 include(FetchContent)
 find_package(Git REQUIRED)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
 
 FetchContent_Declare(
     loobar_asio_sdk
@@ -39,6 +42,7 @@ set(PA_USE_WASAPI OFF)
 set(PA_USE_WMME OFF)
 set(PA_USE_DS OFF)
 set(PA_USE_JACK OFF)
+set(CMAKE_DISABLE_FIND_PACKAGE_JACK ON)
 
 FetchContent_Declare(
     loobar_portaudio
