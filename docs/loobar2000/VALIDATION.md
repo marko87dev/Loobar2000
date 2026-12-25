@@ -71,6 +71,16 @@ La campagne a réussi **985 / 985 tests** sous Ubuntu 24.04 x86-64 et **922 / 92
 
 Les deux paquets Linux de cette campagne sont dans `build/artifacts/linux-hifi`. Le `.deb` a été installé et lancé sous Ubuntu 24.04. L’AppImage a démarré sous Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed, avec le module BS2B chargé. Les empreintes des deux paquets ont été comparées à celles calculées dans la VM après construction.
 
+## Réglages ALSA par périphérique
+
+Dans **Édition → Réglages → Plugins → Général**, sélectionner **ALSA** et cliquer sur **Configurer**. Choisir le périphérique, la fréquence, les canaux, le tampon et la période. **Vérifier les capacités du périphérique** affiche les combinaisons PCM que le pilote annonce pour les critères courants. Le profil s’applique à la prochaine ouverture de ce périphérique.
+
+**Exiger un format matériel exact** demande une sortie ALSA directe et refuse les combinaisons incompatibles. **Autoriser le rééchantillonnage par ALSA** gouverne les conversions automatiques côté ALSA. Le commutateur du moteur, la profondeur et le tramage sont accessibles dans **Lecture → Sortie → Général**. Les profils de sortie existants permettent d’associer une profondeur, du tramage et une chaîne DSP à un périphérique.
+
+Pendant la lecture, **Format négocié** présente les paramètres acceptés par la sortie, le périphérique effectivement ouvert et la durée du tampon quand le backend la fournit. Le relevé du moteur et les capacités annoncées par ALSA précèdent les mesures sur un DAC physique.
+
+La campagne a réussi **985 / 985 tests** sur Ubuntu 24.04 x86-64 et **922 / 922 tests** sur Windows x86-64. Le test ALSA a exercé le dialogue et les profils sur des sorties virtuelles. Le paquet Ubuntu a été installé et l’AppImage a démarré sur Ubuntu, Debian, Fedora, Arch et openSUSE. Les deux binaires et leurs empreintes sont dans `build/artifacts/linux-device-controls`.
+
 ## Préversion de la passerelle DSP foobar2000
 
 L’archive `build/artifacts/loobar2000-0.2-windows-x64-foobar-dsp-preview-portable.zip` contient le lecteur, sa passerelle DSP et le processus qui charge les composants. Les DLL de test et les composants tiers restent distribués par leurs auteurs.

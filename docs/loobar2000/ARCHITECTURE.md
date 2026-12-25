@@ -37,6 +37,22 @@ Dans le moteur, un échantillon PCM 24 bits signé occupe les bits de poids fort
 
 Le backend ALSA adapte cet alignement à l’écriture. Il place l’échantillon dans les trois octets de poids faible du conteneur ALSA de 32 bits ou l’écrit sur trois octets pour le PCM 24 bits compact. Un format de repli qui conserve la précision reste préféré quand le périphérique le propose. Le tampon temporaire est alloué pendant la négociation. [Formats PCM ALSA](https://alsa.alsa-project.org/alsa-doc/alsa-lib/pcm.html)
 
+### Réglages du périphérique ALSA
+
+Chaque profil ALSA conserve la fréquence de sortie, le nombre de canaux exigé, le tampon, la période et la politique de négociation. Les anciens réglages globaux de tampon et de période servent de valeurs initiales. Une fréquence explicite est demandée telle quelle au pilote. La chaîne DSP doit fournir le nombre de canaux choisi.
+
+Le relevé des capacités teste les formats PCM et les fréquences pour le nombre de canaux sélectionné. Les plages de tampon et de période sont celles annoncées par ALSA après cette contrainte de canaux. Le type PCM affiché permet d’identifier une sortie matérielle ou une sortie intermédiaire. Les durées souhaitées sont exprimées en millisecondes et le pilote choisit les durées disponibles lors de l’ouverture. Le moteur utilise ensuite le nombre de trames négocié. [Paramètres PCM ALSA](https://alsa-project.org/alsa-doc/alsa-lib/group___p_c_m.html)
+
+Le mode matériel exact exige un PCM matériel. Il refuse les combinaisons incompatibles et désactive les conversions automatiques ainsi que le volume logiciel d’ALSA. Le rééchantillonnage du moteur loobar2000 est un réglage distinct. Le tramage, la profondeur de sortie et la chaîne DSP restent configurables dans les profils de sortie existants.
+
+### Comparaison avec Rox
+
+Rox est un lecteur indépendant inspiré de foobar2000. Il s’appuie sur Rust et GPUI et couvre notamment les bibliothèques locales et les dispositions à panneaux. Les deux projets accordent une place importante aux paramètres de sortie et à l’affichage du format accepté. [Présentation de Rox](https://github.com/zealsprince/rox/blob/a172f1da9ef884bbd9a11ec35cf826a0af003cf4/README.md)
+
+Le parcours audio de Rox expose une fréquence demandée, un format, un réglage de tampon et un état de sortie négocié. Dans son backend ALSA, la négociation choisit une fréquence et un nombre de canaux proches de ceux demandés. Son contrôleur de sortie conserve une raison de repli quand l’ouverture exclusive échoue. [Réglages audio de Rox](https://github.com/zealsprince/rox/blob/a172f1da9ef884bbd9a11ec35cf826a0af003cf4/crates/rox/src/settings/window/audio_page.rs) · [Backend ALSA de Rox](https://github.com/zealsprince/rox/blob/a172f1da9ef884bbd9a11ec35cf826a0af003cf4/crates/rox-playback/src/output/alsa.rs) · [Négociation de sortie de Rox](https://github.com/zealsprince/rox/blob/a172f1da9ef884bbd9a11ec35cf826a0af003cf4/crates/rox-playback/src/output.rs)
+
+loobar2000 expose maintenant le format négocié dans la page de sortie, à côté du périphérique choisi et de la profondeur demandée. La valeur vient de l’état publié par le moteur pendant la lecture. Elle contient la fréquence, la profondeur, le nombre de canaux et, lorsqu’il est disponible, le tampon du périphérique.
+
 ## Backends par système
 
 | Système | Chemin quotidien | Chemin direct à qualifier | Validation |

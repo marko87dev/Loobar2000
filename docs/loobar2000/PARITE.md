@@ -72,6 +72,12 @@ Pour chaque sous-cas, consigner version foobar2000, options et extensions, versi
 - **Reproduction**. Dans le dossier du build, exécuter `ctest -R 'QuantisesToLeftAligned24BitPcm|AlsaNativePcm24' --output-on-failure --no-tests=error`. Le premier cas vérifie les bornes, le plus petit incrément dans les deux signes et les bits de bourrage avec ou sans dither. Le second compare les octets écrits dans un périphérique ALSA de capture logicielle pour deux trames stéréo à 96 kHz.
 - **Vérifié**. Conversion commune sur Ubuntu et Windows, capture logicielle ALSA sur Ubuntu 24.04 x86-64. Les quatre échantillons attendus à l’écriture sont `−8 388 608`, `8 388 607`, `1` et `−1`. L’extrémité matérielle du trajet, la fréquence d’horloge du DAC et ses bits utiles demandent une mesure séparée.
 
+### A04.02 — Paramètres par périphérique ALSA
+
+- **Référence technique**. Ouverture PCM ALSA et validation des combinaisons format, fréquence et canaux. Le mode exact exige un PCM matériel. La référence générale de parité du projet reste foobar2000 2.26.5. [Paramètres PCM ALSA](https://alsa-project.org/alsa-doc/alsa-lib/group___p_c_m.html)
+- **Reproduction**. Sur Ubuntu 24.04 x86-64, exécuter `ctest -R AlsaNativePcm24 --output-on-failure --no-tests=error`. Le test ouvre le dialogue ALSA, vérifie les capacités d’un périphérique virtuel, enregistre un profil, relance la sortie et contrôle l’isolation du profil. Il teste aussi le rejet d’un nombre de canaux incompatible et le refus d’un périphérique virtuel en mode matériel exact.
+- **Vérifié en logiciel**. Le profil de la sortie de capture négocie 48 kHz et un tampon de 3 840 trames pour 80 ms. La seconde sortie conserve 96 kHz. Les incompatibilités conservent un message d’erreur. L’ouverture et les contraintes d’un DAC matériel restent à mesurer.
+
 ### E02.01 — DSP binaires Windows x86-64
 
 - **Référence**. ABI des composants Windows x64 de la famille foobar2000 v2, via le SDK foobar2000 embarqué par le [worker](https://github.com/cwilliams5/foobar-dsp-host/tree/bb4456b66b3673a7cdeb18cd1a3a570f232706bc). La référence générale du projet reste foobar2000 2.26.5. Le test vérifie les binaires via leurs services DSP et ne compare pas une capture de l’application foobar2000.
