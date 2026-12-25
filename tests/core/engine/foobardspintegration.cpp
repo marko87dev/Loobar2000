@@ -30,6 +30,12 @@ int main(int argc, char** argv)
     }
     QStandardPaths::setTestModeEnabled(true);
     qputenv("XDG_CONFIG_HOME", QFile::encodeName(profile.path()));
+#ifdef Q_OS_LINUX
+    const auto winePrefix = QFile::decodeName(qgetenv("LOOBAR2000_TEST_WINE_PREFIX"));
+    if(!QDir{winePrefix}.isAbsolute() || !QFile::link(winePrefix, profile.filePath(QStringLiteral("foobar-dsp-wine")))) {
+        return 2;
+    }
+#endif
     const QDir directory{profile.filePath(QStringLiteral("foobar-dsp-components"))};
     const auto file = QFileInfo{arguments.at(2)}.fileName();
     if(!QDir{}.mkpath(directory.absolutePath())
