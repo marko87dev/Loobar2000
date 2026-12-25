@@ -68,6 +68,7 @@ private:
 
     QCheckBox* m_gaplessPlayback;
     QCheckBox* m_volumeControlEnabled;
+    QCheckBox* m_autoResample;
     QSpinBox* m_bufferSize;
     QSpinBox* m_decodeLowWatermark;
     QSpinBox* m_decodeHighWatermark;
@@ -83,6 +84,7 @@ OutputPageWidget::OutputPageWidget(EngineController* engine, SettingsManager* se
     , m_deviceBox{new ExpandingComboBox(this)}
     , m_gaplessPlayback{new QCheckBox(tr("Gapless playback"), this)}
     , m_volumeControlEnabled{new QCheckBox(tr("Enable volume control"), this)}
+    , m_autoResample{new QCheckBox(tr("Allow automatic resampling in loobar2000"), this)}
     , m_bufferSize{new QSpinBox(this)}
     , m_decodeLowWatermark{new QSpinBox(this)}
     , m_decodeHighWatermark{new QSpinBox(this)}
@@ -144,6 +146,7 @@ OutputPageWidget::OutputPageWidget(EngineController* engine, SettingsManager* se
     row = 0;
     generalLayout->addWidget(m_gaplessPlayback, row++, 0, 1, 2);
     generalLayout->addWidget(m_volumeControlEnabled, row++, 0, 1, 2);
+    generalLayout->addWidget(m_autoResample, row++, 0, 1, 2);
     generalLayout->addWidget(new QLabel(tr("Bit depth") + u":"_s, this), row, 0);
     generalLayout->addWidget(m_bitDepthBox, row++, 1);
     generalLayout->setColumnStretch(2, 1);
@@ -251,6 +254,7 @@ void OutputPageWidget::load()
     syncCurrentOutput();
     m_gaplessPlayback->setChecked(m_settings->value<Settings::Core::GaplessPlayback>());
     m_volumeControlEnabled->setChecked(m_settings->value<Settings::Core::VolumeControlEnabled>());
+    m_autoResample->setChecked(m_settings->value<Settings::Core::Internal::OutputAutoResample>());
 
     refreshBufferConstraints();
 
@@ -273,6 +277,7 @@ void OutputPageWidget::apply()
     };
 
     m_settings->set<Settings::Core::VolumeControlEnabled>(m_volumeControlEnabled->isChecked());
+    m_settings->set<Settings::Core::Internal::OutputAutoResample>(m_autoResample->isChecked());
 
     const QString output = m_outputBox->currentText() + u"|"_s + m_deviceBox->currentData().toString();
     m_settings->set<Settings::Core::AudioOutput>(output);
@@ -296,6 +301,7 @@ void OutputPageWidget::reset()
     m_settings->reset<Settings::Core::AudioOutput>();
     m_settings->reset<Settings::Core::GaplessPlayback>();
     m_settings->reset<Settings::Core::VolumeControlEnabled>();
+    m_settings->reset<Settings::Core::Internal::OutputAutoResample>();
     m_settings->reset<Settings::Core::BufferLength>();
     m_settings->reset<Settings::Core::OutputBitDepth>();
     m_settings->reset<Settings::Core::OutputDither>();

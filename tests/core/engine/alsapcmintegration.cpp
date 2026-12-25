@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <core/coresettings.h>
 #include <core/engine/audiooutput.h>
 #include <core/engine/outputplugin.h>
+#include <gui/plugins/pluginconfigguiplugin.h>
 
-#include <QCoreApplication>
+#include <QApplication>
+#include <QCheckBox>
 #include <QFile>
+#include <QPlainTextEdit>
 #include <QPluginLoader>
+#include <QPushButton>
+#include <QSpinBox>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 
@@ -14,7 +20,7 @@
 
 int main(int argc, char** argv)
 {
-    const QCoreApplication app{argc, argv};
+    const QApplication app{argc, argv};
     if(app.arguments().size() != 2) {
         return 1;
     }
@@ -27,7 +33,8 @@ int main(int argc, char** argv)
 
     const auto capturePath = directory.filePath(QStringLiteral("capture.raw"));
     QFile configuration{directory.filePath(QStringLiteral("asound.conf"))};
-    QByteArray contents{R"(pcm.test_capture { type file slave.pcm { type null } file "@CAPTURE@" format "raw" })"};
+    QByteArray contents{R"(pcm.test_capture { type file slave.pcm { type null } file "@CAPTURE@" format "raw" }
+pcm.default { type null })"};
     contents.replace("@CAPTURE@", QFile::encodeName(capturePath));
     if(!configuration.open(QIODevice::WriteOnly) || configuration.write(contents) != contents.size()) {
         return 3;
@@ -36,8 +43,10 @@ int main(int argc, char** argv)
     qputenv("ALSA_CONFIG_PATH", QFile::encodeName(configuration.fileName()));
 
     QPluginLoader library{app.arguments().at(1)};
-    const auto* plugin = qobject_cast<Fooyin::OutputPlugin*>(library.instance());
-    if(!plugin) {
+    auto* instance = library.instance();
+    const auto* plugin = qobject_cast<Fooyin::OutputPlugin*>(instance);
+    const auto* gui = qobject_cast<Fooyin::PluginConfigGuiPlugin*>(instance);
+    if(!plugin || !gui) {
         qCritical().noquote() << library.errorString();
         return 4;
     }
@@ -64,5 +73,69 @@ int main(int argc, char** argv)
     constexpr std::array<int32_t, 4> expected{-8388608, 8388607, 1, -1};
     const auto data = capture.readAll();
     const QByteArray expectedBytes{reinterpret_cast<const char*>(expected.data()), sizeof(expected)};
-    return data == expectedBytes ? 0 : 8;
+    if(data != expectedBytes) {
+        return 8;
+    }
+    capture.close();
+
+    Fooyin::FySettings preferences;
+    preferences.setValue(QStringLiteral("Engine/AudioOutput"), QStringLiteral("ALSA|test_capture"));
+    preferences.sync();
+    auto provider = gui->settingsProvider();
+    provider->showSettings(nullptr);
+    auto* dialog = qobject_cast<QDialog*>(QApplication::activeWindow());
+    if(!dialog) {
+        const auto windows = QApplication::topLevelWidgets();
+        for(auto* window : windows) {
+            if((dialog = qobject_cast<QDialog*>(window))) {
+                break;
+            }
+        }
+    }
+    if(!dialog) {
+        return 9;
+    }
+    auto* sampleRate = dialog->findChild<QSpinBox*>(QStringLiteral("alsaSampleRate"));
+    auto* channels = dialog->findChild<QSpinBox*>(QStringLiteral("alsaChannels"));
+    auto* exact = dialog->findChild<QCheckBox*>(QStringLiteral("alsaExact"));
+    auto* probe = dialog->findChild<QPushButton*>(QStringLiteral("alsaProbe"));
+    auto* capabilities = dialog->findChild<QPlainTextEdit*>(QStringLiteral("alsaCapabilities"));
+    if(!sampleRate || !channels || !exact || !probe || !capabilities) {
+        return 10;
+    }
+    sampleRate->setValue(48000);
+    channels->setValue(2);
+    probe->click();
+    if(!capabilities->toPlainText().contains(QStringLiteral("S24_LE: 48000"))) {
+        qCritical().noquote() << capabilities->toPlainText();
+        return 11;
+    }
+    dialog->accept();
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+
+    if(!output->init(format) || output->format().sampleRate() != 48000) {
+        qCritical().noquote() << output->error();
+        return 12;
+    }
+    output->uninit();
+    output->setDevice(QStringLiteral("default"));
+    if(!output->init(format) || output->format().sampleRate() != 96000) {
+        return 13;
+    }
+    output->uninit();
+
+    const auto group = QStringLiteral("ALSA/Devices/") + QString::fromLatin1(QByteArray{"test_capture"}.toHex());
+    preferences.setValue(group + QStringLiteral("/Channels"), 1);
+    preferences.sync();
+    output->setDevice(QStringLiteral("test_capture"));
+    if(output->init(format) || output->error().isEmpty()) {
+        return 14;
+    }
+    preferences.setValue(group + QStringLiteral("/Channels"), 2);
+    preferences.setValue(group + QStringLiteral("/Exact"), true);
+    preferences.sync();
+    if(output->init(format) || !output->error().contains(QStringLiteral("direct ALSA hardware device"))) {
+        return 15;
+    }
+    return 0;
 }

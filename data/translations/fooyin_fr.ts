@@ -1853,6 +1853,59 @@
         <source>Period length</source>
         <translation>Durée de la période</translation>
     </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="70"/>
+        <source>Allow ALSA resampling</source>
+        <translation>Autoriser le rééchantillonnage par ALSA</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="71"/>
+        <source>Require exact hardware format</source>
+        <translation>Exiger un format matériel exact</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="88"/>
+        <source>Default device</source>
+        <translation>Périphérique par défaut</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="97"/>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="101"/>
+        <source>Follow the audio stream</source>
+        <translation>Suivre le flux audio</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="102"/>
+        <source>The DSP chain must produce the chosen channel count.</source>
+        <translation>La chaîne DSP doit produire le nombre de canaux choisi.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="103"/>
+        <source>Use a hardware PCM device and reject incompatible sample formats, rates or channels.</source>
+        <translation>Utilise un périphérique PCM matériel et refuse les formats, fréquences ou nombres de canaux incompatibles.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="108"/>
+        <source>Check device capabilities</source>
+        <translation>Vérifier les capacités du périphérique</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="120"/>
+        <source>Device</source>
+        <translation>Périphérique</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="122"/>
+        <source>Sample rate</source>
+        <translation>Fréquence d’échantillonnage</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="57"/>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="124"/>
+        <location filename="../../src/plugins/alsa/alsasettings.cpp" line="158"/>
+        <source>Channels</source>
+        <translation>Canaux</translation>
+    </message>
 </context>
 <context>
     <name>Fooyin::AppearancePropertyDelegate</name>
@@ -19783,6 +19836,11 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
         <source>24-bit (dithered)</source>
         <translation>24 bits (avec tramage)</translation>
     </message>
+    <message>
+        <location filename="../../src/gui/settings/playback/outputpage.cpp" line="87"/>
+        <source>Allow automatic resampling in loobar2000</source>
+        <translation>Autoriser le rééchantillonnage automatique par loobar2000</translation>
+    </message>
 </context>
 <context>
     <name>Fooyin::OutputSelector</name>
@@ -37368,6 +37426,71 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
         <location filename="../../src/plugins/bs2b/bs2bplugin.cpp" line="184"/>
         <source>Crossfeed level</source>
         <translation>Niveau de mélange</translation>
+    </message>
+</context>
+<context>
+    <name>AlsaDevice</name>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="542"/>
+        <source>Could not open the ALSA device: %1</source>
+        <translation>Impossible d’ouvrir le périphérique ALSA : %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="548"/>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="632"/>
+        <source>Exact mode requires a direct ALSA hardware device.</source>
+        <translation>Le mode exact exige un périphérique matériel ALSA direct.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="561"/>
+        <source>Could not query ALSA parameters: %1</source>
+        <translation>Impossible d’interroger les paramètres ALSA : %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="567"/>
+        <source>ALSA PCM type: %1</source>
+        <translation>Type de périphérique PCM ALSA : %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="569"/>
+        <source>Tested rates in Hz with %1 channels</source>
+        <translation>Fréquences testées en Hz pour %1 canaux</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="572"/>
+        <source>This channel count is unavailable.</source>
+        <translation>Ce nombre de canaux est indisponible.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="601"/>
+        <source>None of the tested combinations is available.</source>
+        <translation>Aucune des combinaisons testées n’est disponible.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="636"/>
+        <source>The DSP chain produces %1 channels. This device profile requires %2.</source>
+        <translation>La chaîne DSP produit %1 canaux. Le profil de ce périphérique en exige %2.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="664"/>
+        <source>The ALSA device cannot use the required rate of %1 Hz.</source>
+        <translation>Le périphérique ALSA ne peut pas utiliser la fréquence demandée de %1 Hz.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="672"/>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="696"/>
+        <source>The ALSA device cannot use %1 channels.</source>
+        <translation>Le périphérique ALSA ne peut pas utiliser %1 canaux.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="735"/>
+        <source>ALSA returned an unusable buffer size.</source>
+        <translation>ALSA a renvoyé une taille de tampon inutilisable.</translation>
+    </message>
+    <message>
+        <location filename="../../src/plugins/alsa/alsaoutput.cpp" line="829"/>
+        <source>The ALSA device cannot use the required PCM format: %1.</source>
+        <translation>Le périphérique ALSA ne peut pas utiliser le format PCM demandé : %1.</translation>
     </message>
 </context>
 </TS>

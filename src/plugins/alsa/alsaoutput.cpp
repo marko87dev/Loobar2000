@@ -26,6 +26,7 @@
 #include <alsa/asoundlib.h>
 
 #include <QDebug>
+#include <QCoreApplication>
 #include <QLoggingCategory>
 
 #include <algorithm>
@@ -44,6 +45,24 @@ using namespace Qt::StringLiterals;
 namespace {
 using ChannelPosition = Fooyin::AudioFormat::ChannelPosition;
 constexpr auto PackedS24 = std::endian::native == std::endian::little ? SND_PCM_FORMAT_S24_3LE : SND_PCM_FORMAT_S24_3BE;
+constexpr std::array PcmFormats{
+    std::pair{SND_PCM_FORMAT_U8, 8},     std::pair{SND_PCM_FORMAT_S16, 16},
+    std::pair{SND_PCM_FORMAT_S24, 24},   std::pair{PackedS24, 24},
+    std::pair{SND_PCM_FORMAT_FLOAT, 24}, std::pair{SND_PCM_FORMAT_S32, 32},
+    std::pair{SND_PCM_FORMAT_FLOAT64, 53},
+};
+
+int pcmOpenFlags(bool exact)
+{
+    return exact ? SND_PCM_NONBLOCK | SND_PCM_NO_AUTO_RESAMPLE | SND_PCM_NO_AUTO_CHANNELS
+                       | SND_PCM_NO_AUTO_FORMAT | SND_PCM_NO_SOFTVOL
+                 : SND_PCM_NONBLOCK;
+}
+
+QString deviceText(const char* text)
+{
+    return QCoreApplication::translate("AlsaDevice", text);
+}
 
 snd_pcm_format_t findAlsaFormat(Fooyin::SampleFormat format)
 {
@@ -275,11 +294,12 @@ AlsaOutput::~AlsaOutput()
 
 bool AlsaOutput::init(const AudioFormat& format)
 {
-    m_reinitRequested = false;
-    m_format          = format;
+    resetAlsa();
+    m_initialised = false;
+    m_format = format;
 
     if(!initAlsa()) {
-        uninit();
+        m_pcmHandle.reset();
         return false;
     }
 
@@ -513,6 +533,76 @@ AudioFormat AlsaOutput::format() const
     return m_format;
 }
 
+QString AlsaOutput::probeDevice(const QString& device, int sampleRate, int channels, bool exact,
+                                bool allowResampling)
+{
+    snd_pcm_t* rawHandle{nullptr};
+    int result = snd_pcm_open(&rawHandle, device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK, pcmOpenFlags(exact));
+    if(result < 0) {
+        return deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Could not open the ALSA device: %1"))
+            .arg(QString::fromLocal8Bit(snd_strerror(result)));
+    }
+
+    const PcmHandleUPtr handle{rawHandle, PcmHandleDeleter{}};
+    if(exact && snd_pcm_type(handle.get()) != SND_PCM_TYPE_HW) {
+        return deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Exact mode requires a direct ALSA hardware device."));
+    }
+
+    snd_pcm_hw_params_t* base;
+    snd_pcm_hw_params_alloca(&base);
+    result = snd_pcm_hw_params_any(handle.get(), base);
+    if(result >= 0) {
+        result = snd_pcm_hw_params_set_access(handle.get(), base, SND_PCM_ACCESS_RW_INTERLEAVED);
+    }
+    if(result >= 0) {
+        result = snd_pcm_hw_params_set_rate_resample(handle.get(), base, !exact && allowResampling);
+    }
+    if(result < 0) {
+        return deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Could not query ALSA parameters: %1"))
+            .arg(QString::fromLocal8Bit(snd_strerror(result)));
+    }
+
+    const unsigned int channelCount = channels > 0 ? static_cast<unsigned int>(channels) : 2;
+    QStringList lines{
+        deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "ALSA PCM type: %1"))
+            .arg(QString::fromLatin1(snd_pcm_type_name(snd_pcm_type(handle.get())))),
+        deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Tested rates in Hz with %1 channels")).arg(channelCount),
+    };
+    if(snd_pcm_hw_params_set_channels(handle.get(), base, channelCount) < 0) {
+        lines.push_back(deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "This channel count is unavailable.")));
+        return lines.join(u'\n');
+    }
+
+    constexpr std::array commonRates{8000U, 11025U, 16000U, 22050U, 32000U, 44100U, 48000U, 88200U,
+                                      96000U, 176400U, 192000U, 352800U, 384000U, 705600U, 768000U};
+    const auto fixedRate = static_cast<unsigned int>(sampleRate);
+    const auto rates = sampleRate > 0 ? std::span{&fixedRate, size_t{1}} : std::span<const unsigned int>{commonRates};
+
+    snd_pcm_hw_params_t* trial;
+    snd_pcm_hw_params_alloca(&trial);
+    for(const auto& [format, precision] : PcmFormats) {
+        Q_UNUSED(precision)
+        snd_pcm_hw_params_copy(trial, base);
+        if(snd_pcm_hw_params_set_format(handle.get(), trial, format) < 0) {
+            continue;
+        }
+        QStringList supported;
+        for(const auto rate : rates) {
+            if(snd_pcm_hw_params_test_rate(handle.get(), trial, rate, 0) == 0) {
+                supported.push_back(QString::number(rate));
+            }
+        }
+        if(!supported.isEmpty()) {
+            lines.push_back(u"%1: %2"_s.arg(QString::fromLatin1(snd_pcm_format_name(format)), supported.join(u", "_s)));
+        }
+    }
+
+    if(lines.size() == 2) {
+        lines.push_back(deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "None of the tested combinations is available.")));
+    }
+    return lines.join(u'\n');
+}
+
 void AlsaOutput::resetAlsa()
 {
     if(m_pcmHandle) {
@@ -525,16 +615,28 @@ void AlsaOutput::resetAlsa()
 
 bool AlsaOutput::initAlsa()
 {
+    const auto settings = readAlsaDeviceSettings(m_settings, m_device);
     int err{-1};
     {
         snd_pcm_t* rawHandle;
-        err = snd_pcm_open(&rawHandle, m_device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK, SND_PCM_NONBLOCK);
+        err = snd_pcm_open(&rawHandle, m_device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK,
+                           pcmOpenFlags(settings.exact));
         if(checkError(err, "Failed to open device")) {
             return false;
         }
         m_pcmHandle = {rawHandle, PcmHandleDeleter()};
     }
     snd_pcm_t* handle = m_pcmHandle.get();
+
+    if(settings.exact && snd_pcm_type(handle) != SND_PCM_TYPE_HW) {
+        m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Exact mode requires a direct ALSA hardware device."));
+        return false;
+    }
+    if(settings.channels > 0 && m_format.channelCount() != settings.channels) {
+        m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The DSP chain produces %1 channels. This device profile requires %2."))
+                      .arg(m_format.channelCount()).arg(settings.channels);
+        return false;
+    }
 
     snd_pcm_hw_params_t* hwParams;
     snd_pcm_hw_params_alloca(&hwParams);
@@ -551,36 +653,50 @@ bool AlsaOutput::initAlsa()
         return false;
     }
 
-    if(!setAlsaFormat(hwParams)) {
-        return false;
-    }
-
-    err = snd_pcm_hw_params_set_rate_resample(handle, hwParams, 1);
+    err = snd_pcm_hw_params_set_rate_resample(handle, hwParams, !settings.exact && settings.allowResampling);
     if(checkError(err, "Failed to setup resampling")) {
         return false;
     }
 
-    auto sampleRate = static_cast<uint32_t>(m_format.sampleRate());
-
-    err = snd_pcm_hw_params_set_rate_near(handle, hwParams, &sampleRate, nullptr);
-    if(checkError(err, "Failed to set sample rate")) {
+    const bool requireRate = settings.exact || settings.sampleRate > 0;
+    auto sampleRate = static_cast<uint32_t>(settings.sampleRate > 0 ? settings.sampleRate : m_format.sampleRate());
+    if(requireRate && snd_pcm_hw_params_set_rate(handle, hwParams, sampleRate, 0) < 0) {
+        m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device cannot use the required rate of %1 Hz."))
+                      .arg(sampleRate);
         return false;
     }
 
+    uint32_t channelCount = m_format.channelCount();
+    const bool requireChannels = settings.exact || settings.channels > 0;
+    if(requireChannels && snd_pcm_hw_params_set_channels(handle, hwParams, channelCount) < 0) {
+        m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device cannot use %1 channels.")).arg(channelCount);
+        return false;
+    }
+    if(!setAlsaFormat(hwParams, settings.exact)) {
+        return false;
+    }
+
+    if(!requireRate && checkError(snd_pcm_hw_params_set_rate_near(handle, hwParams, &sampleRate, nullptr),
+                                  "Failed to set sample rate")) {
+        return false;
+    }
     if(std::cmp_not_equal(sampleRate, m_format.sampleRate())) {
         qCDebug(ALSA) << "Sample rate not supported:" << m_format.sampleRate() << "Hz";
         qCDebug(ALSA) << "Using sample rate:" << sampleRate << "Hz";
         m_format.setSampleRate(static_cast<int>(sampleRate));
     }
 
-    uint32_t channelCount = m_format.channelCount();
-
-    err = snd_pcm_hw_params_set_channels_near(handle, hwParams, &channelCount);
-    if(checkError(err, "Failed to set channel count")) {
+    if(!requireChannels && checkError(snd_pcm_hw_params_set_channels_near(handle, hwParams, &channelCount),
+                                      "Failed to set channel count")) {
         return false;
     }
 
     if(std::cmp_not_equal(channelCount, m_format.channelCount())) {
+        if(channelCount == 0 || channelCount > AudioFormat::MaxChannels) {
+            m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device cannot use %1 channels."))
+                          .arg(m_format.channelCount());
+            return false;
+        }
         qCDebug(ALSA) << "Using channels:" << channelCount;
         m_format.setChannelCount(static_cast<int>(channelCount));
     }
@@ -596,50 +712,40 @@ bool AlsaOutput::initAlsa()
         return false;
     }
 
-    uint32_t bufferTime = std::min<uint32_t>(m_settings.value(BufferLengthSetting, DefaultBufferLength).toUInt()
-                                                 * static_cast<uint32_t>(Time::UsPerMs),
-                                             maxBufferTime);
+    uint32_t bufferTime = std::min<uint32_t>(settings.bufferLength * Time::UsPerMs, maxBufferTime);
     err                 = snd_pcm_hw_params_set_buffer_time_near(handle, hwParams, &bufferTime, nullptr);
     if(checkError(err, "Unable to set buffer time")) {
         return false;
     }
-    uint32_t periodTime = std::min<uint32_t>(m_settings.value(PeriodLengthSetting, DefaultPeriodLength).toUInt()
-                                                 * static_cast<uint32_t>(Time::UsPerMs),
-                                             maxPeriodTime);
+    uint32_t periodTime = std::min<uint32_t>(settings.periodLength * Time::UsPerMs, maxPeriodTime);
     err                 = snd_pcm_hw_params_set_period_time_near(handle, hwParams, &periodTime, nullptr);
     if(checkError(err, "Unable to set period time")) {
         return false;
     }
-
-    m_bufferSize = m_format.framesForDuration(bufferTime / static_cast<uint32_t>(Time::UsPerMs));
-    m_periodSize = m_format.framesForDuration(periodTime / static_cast<uint32_t>(Time::UsPerMs));
 
     err = snd_pcm_hw_params(handle, hwParams);
     if(checkError(err, "Failed to apply hardware parameters")) {
         return false;
     }
 
+    if(checkError(snd_pcm_get_params(handle, &m_bufferSize, &m_periodSize), "Failed to read ALSA buffer size")) {
+        return false;
+    }
+    if(m_bufferSize == 0 || m_periodSize == 0 || std::cmp_greater(m_bufferSize, std::numeric_limits<int>::max())) {
+        m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "ALSA returned an unusable buffer size."));
+        return false;
+    }
     if(m_alsaFormat == SND_PCM_FORMAT_S24 || m_alsaFormat == PackedS24) {
-        snd_pcm_uframes_t bufferFrames{0};
-        snd_pcm_uframes_t periodFrames{0};
-        if(checkError(snd_pcm_get_params(handle, &bufferFrames, &periodFrames), "Failed to read ALSA buffer size")
-           || periodFrames == 0) {
-            return false;
-        }
         const auto bytesPerSample = m_alsaFormat == PackedS24 ? 3 : 4;
-        m_s24Buffer.resize(static_cast<size_t>(periodFrames) * m_format.channelCount() * bytesPerSample);
+        m_s24Buffer.resize(static_cast<size_t>(m_periodSize) * m_format.channelCount() * bytesPerSample);
     }
 
     if(ALSA().isDebugEnabled()) {
-        snd_pcm_uframes_t bufferFrames{0};
-        snd_pcm_uframes_t periodFrames{0};
-        if(snd_pcm_get_params(handle, &bufferFrames, &periodFrames) >= 0) {
-            qCDebug(ALSA) << "Negotiated ALSA output:" << "device=" << m_device
+        qCDebug(ALSA) << "Negotiated ALSA output:" << "device=" << m_device
                           << "pcmType=" << snd_pcm_type_name(snd_pcm_type(handle))
                           << "sampleFormat=" << snd_pcm_format_name(m_alsaFormat)
                           << "sampleRate=" << m_format.sampleRate() << "channels=" << m_format.channelCount()
-                          << "bufferFrames=" << bufferFrames << "periodFrames=" << periodFrames;
-        }
+                          << "bufferFrames=" << m_bufferSize << "periodFrames=" << m_periodSize;
     }
 
     snd_pcm_sw_params_t* swParams;
@@ -696,7 +802,7 @@ bool AlsaOutput::checkError(int error, const char* message)
     return false;
 }
 
-bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams)
+bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams, bool exact)
 {
     auto alsaFormat = findAlsaFormat(m_format.sampleFormat());
     const int err   = snd_pcm_hw_params_set_format(m_pcmHandle.get(), hwParams, alsaFormat);
@@ -704,14 +810,6 @@ bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams)
     if(err < 0) {
         qCDebug(ALSA) << "Format not supported:" << m_format.prettyFormat();
         qCDebug(ALSA) << "Trying all supported formats";
-
-        // Use effective precision, including the mantissa's implicit leading bit.
-        static constexpr std::array formats{
-            std::pair{SND_PCM_FORMAT_U8, 8},     std::pair{SND_PCM_FORMAT_S16, 16},
-            std::pair{SND_PCM_FORMAT_S24, 24},   std::pair{PackedS24, 24},
-            std::pair{SND_PCM_FORMAT_FLOAT, 24}, std::pair{SND_PCM_FORMAT_S32, 32},
-            std::pair{SND_PCM_FORMAT_FLOAT64, 53},
-        };
 
         snd_pcm_format_t compatFormat{SND_PCM_FORMAT_UNKNOWN};
         const auto tryFormat = [&](snd_pcm_format_t candidate) {
@@ -723,6 +821,15 @@ bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams)
             return true;
         };
 
+        if(exact) {
+            if(alsaFormat == SND_PCM_FORMAT_S24 && tryFormat(PackedS24)) {
+                m_alsaFormat = compatFormat;
+                return true;
+            }
+            m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device cannot use the required PCM format: %1."))
+                          .arg(QString::fromLatin1(snd_pcm_format_name(alsaFormat)));
+            return false;
+        }
         if(alsaFormat == SND_PCM_FORMAT_FLOAT) {
             tryFormat(SND_PCM_FORMAT_FLOAT64);
         }
@@ -734,7 +841,7 @@ bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams)
             : alsaFormat == SND_PCM_FORMAT_FLOAT64                ? 53
                                                                  : m_format.bitdepth();
         if(compatFormat == SND_PCM_FORMAT_UNKNOWN) {
-            for(const auto& [format, bits] : formats) {
+            for(const auto& [format, bits] : PcmFormats) {
                 if(bits >= precision && tryFormat(format)) {
                     break;
                 }
@@ -742,7 +849,7 @@ bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams)
         }
 
         if(compatFormat == SND_PCM_FORMAT_UNKNOWN) {
-            for(const auto& [format, bits] : formats | std::views::reverse) {
+            for(const auto& [format, bits] : PcmFormats | std::views::reverse) {
                 if(bits < precision && tryFormat(format)) {
                     break;
                 }

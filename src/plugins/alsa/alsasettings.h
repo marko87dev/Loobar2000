@@ -22,7 +22,11 @@
 #include <core/coresettings.h>
 
 #include <QDialog>
+#include <QMap>
 
+class QCheckBox;
+class QComboBox;
+class QPlainTextEdit;
 class QSpinBox;
 
 namespace Fooyin {
@@ -30,6 +34,21 @@ constexpr auto BufferLengthSetting = "ALSA/BufferLength";
 constexpr auto DefaultBufferLength = 200;
 constexpr auto PeriodLengthSetting = "ALSA/PeriodLength";
 constexpr auto DefaultPeriodLength = 40;
+constexpr auto MaxBufferLength = 10000;
+constexpr auto MaxPeriodLength = 5000;
+
+struct AlsaDeviceSettings
+{
+    int bufferLength{DefaultBufferLength};
+    int periodLength{DefaultPeriodLength};
+    int sampleRate{0};
+    int channels{0};
+    bool allowResampling{true};
+    bool exact{false};
+    bool operator==(const AlsaDeviceSettings&) const = default;
+};
+
+[[nodiscard]] AlsaDeviceSettings readAlsaDeviceSettings(const FySettings& settings, const QString& device);
 
 class AlsaSettings : public QDialog
 {
@@ -41,8 +60,20 @@ public:
     void accept() override;
 
 private:
+    void rememberDevice();
+    void loadDevice(const QString& device);
+    void probeDevice();
+
     FySettings m_settings;
+    QMap<QString, AlsaDeviceSettings> m_edits;
+    QString m_device;
+    QComboBox* m_devices;
     QSpinBox* m_bufferLength;
     QSpinBox* m_periodLength;
+    QSpinBox* m_sampleRate;
+    QSpinBox* m_channels;
+    QCheckBox* m_allowResampling;
+    QCheckBox* m_exact;
+    QPlainTextEdit* m_capabilities;
 };
 } // namespace Fooyin

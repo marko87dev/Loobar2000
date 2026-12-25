@@ -62,13 +62,15 @@ public:
 
     [[nodiscard]] QString error() const override;
     [[nodiscard]] AudioFormat format() const override;
+    [[nodiscard]] static QString probeDevice(const QString& device, int sampleRate, int channels, bool exact,
+                                             bool allowResampling);
 
 private:
     void resetAlsa();
     bool initAlsa();
 
     bool checkError(int error, const char* message);
-    bool setAlsaFormat(snd_pcm_hw_params_t* hwParams);
+    bool setAlsaFormat(snd_pcm_hw_params_t* hwParams, bool exact);
     void getHardwareDevices(OutputDevices& devices);
     bool attemptRecovery(snd_pcm_status_t* status);
     bool recoverState(OutputState* state = nullptr);
