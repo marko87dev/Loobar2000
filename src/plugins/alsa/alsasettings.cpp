@@ -82,7 +82,9 @@ AlsaSettings::AlsaSettings(QWidget* parent)
 
     Alsa::AlsaOutput backend;
     for(const auto& device : backend.getAllDevices(true)) {
-        m_devices->addItem(device.desc, device.name);
+        if(!device.name.endsWith(Alsa::ExclusiveSuffix)) {
+            m_devices->addItem(device.desc, device.name);
+        }
     }
     if(m_devices->findData(u"default"_s) < 0) {
         m_devices->addItem(tr("Default device"), u"default"_s);
@@ -137,7 +139,10 @@ AlsaSettings::AlsaSettings(QWidget* parent)
     layout->addWidget(buttons, row, 0, 1, 2, Qt::AlignBottom);
 
     const auto selectedOutput = m_settings.value(u"Engine/AudioOutput"_s).toString();
-    const auto preferred = selectedOutput.startsWith(u"ALSA|"_s) ? selectedOutput.mid(5) : u"default"_s;
+    auto preferred = selectedOutput.startsWith(u"ALSA|"_s) ? selectedOutput.mid(5) : u"default"_s;
+    if(preferred.endsWith(Alsa::ExclusiveSuffix)) {
+        preferred.chop(Alsa::ExclusiveSuffix.size());
+    }
     if(!preferred.isEmpty() && m_devices->findData(preferred) < 0) {
         m_devices->addItem(preferred, preferred);
     }

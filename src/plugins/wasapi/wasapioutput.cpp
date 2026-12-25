@@ -20,6 +20,8 @@
 #define NOMINMAX
 #include "wasapioutput.h"
 
+#include <QCoreApplication>
+
 #include "wasapisettings.h"
 
 #include <QLoggingCategory>
@@ -42,6 +44,10 @@ Q_LOGGING_CATEGORY(WASAPI, "fy.wasapi")
 using namespace Qt::StringLiterals;
 
 namespace {
+QString wasapiText(const char* text)
+{
+    return QCoreApplication::translate("WasapiOutput", text);
+}
 using ChannelPosition = Fooyin::AudioFormat::ChannelPosition;
 
 struct DeviceSelection
@@ -49,6 +55,7 @@ struct DeviceSelection
     QString endpointId;
     bool isDefault{true};
     bool exclusive{false};
+    bool exact{false};
 };
 
 struct ComInitialisation
@@ -81,17 +88,17 @@ QString resultToError(const HRESULT result)
         case(AUDCLNT_E_OUT_OF_ORDER):
             return u"Out of order operation"_s;
         case(AUDCLNT_E_UNSUPPORTED_FORMAT):
-            return u"Unsupported format"_s;
+            return wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Unsupported format"));
         case(AUDCLNT_E_INVALID_SIZE):
             return u"Invalid buffer size"_s;
         case(AUDCLNT_E_DEVICE_IN_USE):
-            return u"Device in use"_s;
+            return wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Device in use"));
         case(AUDCLNT_E_BUFFER_OPERATION_PENDING):
             return u"Buffer operation pending"_s;
         case(AUDCLNT_E_THREAD_NOT_REGISTERED):
             return u"Thread not registered"_s;
         case(AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED):
-            return u"Exclusive mode not allowed"_s;
+            return wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Exclusive mode not allowed"));
         case(AUDCLNT_E_ENDPOINT_CREATE_FAILED):
             return u"Endpoint creation failed"_s;
         case(AUDCLNT_E_SERVICE_NOT_RUNNING):
@@ -169,7 +176,8 @@ DeviceSelection parseDeviceSelection(const QString& device)
     const qsizetype separator = raw.lastIndexOf(u'|');
     if(separator >= 0) {
         const QString mode   = raw.sliced(separator + 1);
-        selection.exclusive  = (mode == u"exclusive"_s);
+        selection.exact      = (mode == u"exclusive-exact"_s);
+        selection.exclusive  = selection.exact || (mode == u"exclusive"_s);
         selection.endpointId = raw.first(separator);
     }
     else {
@@ -693,7 +701,10 @@ OutputDevices WasapiOutput::getAllDevices(bool /*isCurrentOutput*/)
     if(SUCCEEDED(enumerator->GetDefaultAudioEndpoint(eRender, eConsole, &defaultDevice))) {
         devices.emplace_back(u"default|shared"_s, u"Default"_s);
         if(supportsExclusiveMode(defaultDevice.Get())) {
-            devices.emplace_back(u"default|exclusive"_s, u"Default (Exclusive)"_s);
+            devices.emplace_back(u"default|exclusive"_s,
+                                 wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Default (Exclusive)")));
+            devices.emplace_back(u"default|exclusive-exact"_s,
+                                 wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Default (Exclusive, exact format)")));
         }
     }
     else {
@@ -732,7 +743,10 @@ OutputDevices WasapiOutput::getAllDevices(bool /*isCurrentOutput*/)
 
         devices.emplace_back(deviceId + u"|shared"_s, name);
         if(supportsExclusiveMode(device.Get())) {
-            devices.emplace_back(deviceId + u"|exclusive"_s, name + u" (Exclusive)"_s);
+            devices.emplace_back(deviceId + u"|exclusive"_s,
+                                 wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "%1 (Exclusive)")).arg(name));
+            devices.emplace_back(deviceId + u"|exclusive-exact"_s,
+                                 wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "%1 (Exclusive, exact format)")).arg(name));
         }
     }
 
@@ -1073,9 +1087,9 @@ bool WasapiOutput::initAudioClient()
     int requestedMs{0};
     bool push{false};
     if(m_exclusiveMode) {
-        if(!findExclusiveFormat()) {
+        if(!findExclusiveFormat(parseDeviceSelection(m_deviceSelection).exact)) {
             return handleError(AUDCLNT_E_UNSUPPORTED_FORMAT,
-                               u"Exclusive mode does not support the requested format or a compatible fallback"_s);
+                               wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "The device does not support the requested format in exclusive mode.")));
         }
 
         const FySettings settings;
@@ -1150,7 +1164,10 @@ bool WasapiOutput::initAudioClient()
         initResult   = initialiseAligned(true);
     }
     if(FAILED(initResult)) {
-        return handleError(initResult, u"Failed to initialise audio client"_s);
+        const auto description = m_exclusiveMode
+            ? wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Failed to open the device in exclusive mode"))
+            : u"Failed to initialise audio client"_s;
+        return handleError(initResult, description);
     }
 
     const HRESULT sizeResult = m_audioClient->GetBufferSize(&m_bufferFrameCount);
@@ -1234,7 +1251,7 @@ bool WasapiOutput::initAudioClient()
     return true;
 }
 
-bool WasapiOutput::findExclusiveFormat()
+bool WasapiOutput::findExclusiveFormat(bool exact)
 {
     if(!m_audioClient) {
         return false;
@@ -1242,6 +1259,9 @@ bool WasapiOutput::findExclusiveFormat()
 
     if(m_audioClient->IsFormatSupported(AUDCLNT_SHAREMODE_EXCLUSIVE, &m_waveFormat.Format, nullptr) == S_OK) {
         return true;
+    }
+    if(exact) {
+        return false;
     }
 
     std::vector<int> sampleRates;

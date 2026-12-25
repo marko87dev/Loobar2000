@@ -35,6 +35,7 @@ struct PcmHandleDeleter
     }
 };
 using PcmHandleUPtr = std::unique_ptr<snd_pcm_t, PcmHandleDeleter>;
+inline constexpr QStringView ExclusiveSuffix{u"|exclusive"};
 
 class AlsaOutput : public AudioOutput
 {
@@ -84,6 +85,8 @@ private:
     bool m_reinitRequested;
 
     QString m_device;
+    QString m_pcmDevice{m_device};
+    bool m_exclusive{false};
     QString m_error;
 
     PcmHandleUPtr m_pcmHandle;

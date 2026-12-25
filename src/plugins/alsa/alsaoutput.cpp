@@ -461,17 +461,20 @@ void AlsaOutput::setDevice(const QString& device)
 {
     if(!device.isEmpty()) {
         m_device = device;
+        m_exclusive = device.endsWith(ExclusiveSuffix);
+        m_pcmDevice = m_exclusive ? device.chopped(ExclusiveSuffix.size()) : device;
     }
 }
 
 AudioFormat AlsaOutput::negotiateFormat(const AudioFormat& requested) const
 {
-    if(!requested.isValid() || requested.channelCount() <= 0) {
+    if(!requested.isValid() || requested.channelCount() <= 0 || (m_exclusive && !m_pcmDevice.startsWith(u"hw:"))) {
         return requested;
     }
 
     snd_pcm_t* rawHandle{nullptr};
-    if(snd_pcm_open(&rawHandle, m_device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK, SND_PCM_NONBLOCK) < 0) {
+    if(snd_pcm_open(&rawHandle, m_pcmDevice.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK,
+                    pcmOpenFlags(m_exclusive, !m_exclusive)) < 0) {
         return requested;
     }
     const PcmHandleUPtr handle{rawHandle, PcmHandleDeleter()};
@@ -634,12 +637,21 @@ void AlsaOutput::resetAlsa()
 
 bool AlsaOutput::initAlsa()
 {
-    const auto settings = readAlsaDeviceSettings(m_settings, m_device);
+    auto settings = readAlsaDeviceSettings(m_settings, m_pcmDevice);
+    settings.exact = settings.exact || m_exclusive;
+    if(m_exclusive && !m_pcmDevice.startsWith(u"hw:")) {
+        m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Exclusive mode requires a direct ALSA hardware device."));
+        return false;
+    }
     int err{-1};
     {
         snd_pcm_t* rawHandle;
-        err = snd_pcm_open(&rawHandle, m_device.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK,
+        err = snd_pcm_open(&rawHandle, m_pcmDevice.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK,
                            pcmOpenFlags(settings.exact, settings.allowResampling));
+        if(m_exclusive && err == -EBUSY) {
+            m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device is already in use."));
+            return false;
+        }
         if(checkError(err, "Failed to open device")) {
             return false;
         }
@@ -650,6 +662,14 @@ bool AlsaOutput::initAlsa()
     if(settings.exact && snd_pcm_type(handle) != SND_PCM_TYPE_HW) {
         m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Exact mode requires a direct ALSA hardware device."));
         return false;
+    }
+    if(m_exclusive) {
+        snd_pcm_info_t* info;
+        snd_pcm_info_alloca(&info);
+        if(snd_pcm_info(handle, info) < 0 || snd_pcm_info_get_subdevices_count(info) != 1) {
+            m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Exclusive mode requires a single playback substream."));
+            return false;
+        }
     }
     if(settings.channels > 0 && m_format.channelCount() != settings.channels) {
         m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The DSP chain produces %1 channels. This device profile requires %2."))
@@ -951,6 +971,10 @@ void AlsaOutput::getHardwareDevices(OutputDevices& devices)
             device.desc = u"%1 - %2 %3"_s.arg(device.name, QLatin1String(snd_ctl_card_info_get_name(cardinfo)),
                                               QLatin1String(snd_pcm_info_get_name(pcminfo)));
             devices.emplace_back(device);
+            if(snd_pcm_info_get_subdevices_count(pcminfo) == 1) {
+                devices.emplace_back(device.name + ExclusiveSuffix,
+                                     deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "%1 (Exclusive)")).arg(device.desc));
+            }
         }
     }
 }

@@ -19714,6 +19714,7 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
 </context>
 <context>
     <name>Fooyin::OutputPageWidget</name>
+    <message><source>Unavailable device (%1)</source><translation>Périphérique indisponible (%1)</translation></message>
     <message>
         <location filename="../../src/gui/settings/playback/outputpage.cpp" line="84"/>
         <source>Gapless playback</source>
@@ -37527,5 +37528,24 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
         <source>Reported period range: %1 to %2 µs</source>
         <translation>Plage de période indiquée : %1 à %2 µs</translation>
     </message>
+</context>
+<context>
+    <name>AlsaDevice</name>
+    <message><source>%1 (Exclusive)</source><translation>%1 (Exclusif)</translation></message>
+    <message><source>Exclusive mode requires a direct ALSA hardware device.</source><translation>Le mode exclusif exige un accès direct à un périphérique ALSA.</translation></message>
+    <message><source>The ALSA device is already in use.</source><translation>Le périphérique ALSA est déjà utilisé.</translation></message>
+    <message><source>Exclusive mode requires a single playback substream.</source><translation>Le mode exclusif exige un seul sous-flux de lecture.</translation></message>
+</context>
+<context>
+    <name>WasapiOutput</name>
+    <message><source>%1 (Exclusive)</source><translation>%1 (Exclusif)</translation></message>
+    <message><source>Default (Exclusive)</source><translation>Périphérique par défaut (Exclusif)</translation></message>
+    <message><source>%1 (Exclusive, exact format)</source><translation>%1 (Exclusif, format exact)</translation></message>
+    <message><source>Default (Exclusive, exact format)</source><translation>Périphérique par défaut (Exclusif, format exact)</translation></message>
+    <message><source>Unsupported format</source><translation>Format non pris en charge</translation></message>
+    <message><source>Device in use</source><translation>Périphérique déjà utilisé</translation></message>
+    <message><source>Exclusive mode not allowed</source><translation>Mode exclusif non autorisé</translation></message>
+    <message><source>Failed to open the device in exclusive mode</source><translation>Impossible d’ouvrir le périphérique en mode exclusif</translation></message>
+    <message><source>The device does not support the requested format in exclusive mode.</source><translation>Le périphérique ne prend pas en charge le format demandé en mode exclusif.</translation></message>
 </context>
 </TS>

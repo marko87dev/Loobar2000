@@ -79,7 +79,7 @@ private:
     bool initAudioClient();
     bool queryBufferEvent(DWORD timeout);
     void checkPushProgress(UINT32 paddingFrames);
-    bool findExclusiveFormat();
+    bool findExclusiveFormat(bool exact);
     void registerDeviceNotifications(bool followsDefaultDevice);
     void unregisterDeviceNotifications();
     void uninitDevice();

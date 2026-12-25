@@ -143,5 +143,15 @@ pcm.default { type null })"};
     if(output->init(format) || !output->error().contains(QStringLiteral("direct ALSA hardware device"))) {
         return 15;
     }
+    output->setDevice(QStringLiteral("test_capture|exclusive"));
+    if(output->init(format) || !output->error().contains(QStringLiteral("Exclusive mode requires"))
+       || output->device() != QStringLiteral("test_capture|exclusive")) {
+        return 16;
+    }
+    output->setDevice(QStringLiteral("default"));
+    if(!output->init(format)) {
+        return 17;
+    }
+    output->uninit();
     return 0;
 }
