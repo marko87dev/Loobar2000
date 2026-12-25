@@ -15,7 +15,7 @@ loobar2000 0.2 is a customisable Hi-Fi player created by marko8787dev as a fork 
 - Audio CD playback and ripping (Linux-only)
 - File integrity checks and AccurateRip verification for complete discs
 - Internet radio discovery and remote audio stream playback
-- Gapless and bit-perfect playback
+- Gapless playback and transparent PCM output on compatible configurations
 - Playlist-led and queue-led playback modes
 - Configurable fade and crossfade behaviour for pause, stop, seek, manual track changes, and automatic transitions
 - Waveform seekbar, spectrum, spectrogram, oscilloscope, VU and peak meters, and projectM visualisations

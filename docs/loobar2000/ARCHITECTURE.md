@@ -31,6 +31,12 @@ Fichier, sous-piste, CD ou flux
 - **Gapless**. Précharger la suite, appliquer les offsets de priming/padding documentés, respecter les limites de sous-pistes et conserver les positions en frames. Mesurer les transitions d'un même format. Pour deux formats incompatibles, enregistrer le temps de renégociation ou décrire la conversion que le mode traité a choisie.
 - **DSD**. Auditer en premier la lecture actuelle et le format réellement transmis. En mode conversion, relever le PCM effectif et le filtre. Pour DoP/ASIO/ALSA natif, qualifier le DAC, l'enveloppe, les transitions DSD→PCM et la coupure de la sortie en cas de perte de synchronisation.
 
+### Contrat PCM 24 bits
+
+Dans le moteur, un échantillon PCM 24 bits signé occupe les bits de poids fort d’un mot de 32 bits. Une conversion vers cette profondeur met l’octet de poids faible à zéro. Depuis le flottant, elle arrondit et sature aux bornes sur 24 bits. Le tramage triangulaire optionnel s’applique à la réduction vers 24 bits depuis le flottant ou le PCM entier 32 bits. Les échantillons déjà en 24 bits conservent leurs valeurs.
+
+Le backend ALSA adapte cet alignement à l’écriture. Il place l’échantillon dans les trois octets de poids faible du conteneur ALSA de 32 bits ou l’écrit sur trois octets pour le PCM 24 bits compact. Un format de repli qui conserve la précision reste préféré quand le périphérique le propose. Le tampon temporaire est alloué pendant la négociation. [Formats PCM ALSA](https://alsa.alsa-project.org/alsa-doc/alsa-lib/pcm.html)
+
 ## Backends par système
 
 | Système | Chemin quotidien | Chemin direct à qualifier | Validation |

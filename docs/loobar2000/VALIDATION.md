@@ -61,6 +61,16 @@ Le plugin est un module natif Linux et traite le PCM flottant 64 bits de loobar2
 - `build/artifacts/linux-bs2b/loobar2000_0.2-noble_amd64.deb` a été installé et lancé sous Ubuntu 24.04. APT installe `libbs2b0` comme dépendance du paquet.
 - `build/artifacts/linux-bs2b/` contient aussi le résultat JUnit, le journal de chargement sur les cinq distributions et les sommes SHA-256 vérifiées après export.
 
+## Sortie Hi-Fi PCM 24 bits
+
+L’option **24 bits (avec tramage)** est disponible dans les réglages de sortie et dans les profils par périphérique. Le tramage reste facultatif. Pour une lecture à l’identique, la recette du banc utilise la profondeur automatique, un gain unitaire et des traitements désactivés.
+
+Le test ALSA enregistre en logiciel les octets livrés au backend pour une fixture stéréo 24 bits à 96 kHz. Les quatre valeurs PCM correspondent exactement à la référence. Le test du convertisseur vérifie aussi la réduction de profondeur, le tramage et la conservation du PCM déjà sur 24 bits. Le [cas A04.01](PARITE.md#a0401--conversion-et-sortie-pcm-24-bits) contient les entrées et les conditions de reproduction.
+
+La campagne a réussi **985 / 985 tests** sous Ubuntu 24.04 x86-64 et **922 / 922 tests** sous Windows x86-64. La vérification Windows couvre le moteur commun. La capture ALSA reste propre au banc Linux.
+
+Les deux paquets Linux de cette campagne sont dans `build/artifacts/linux-hifi`. Le `.deb` a été installé et lancé sous Ubuntu 24.04. L’AppImage a démarré sous Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed, avec le module BS2B chargé. Les empreintes des deux paquets ont été comparées à celles calculées dans la VM après construction.
+
 ## Préversion de la passerelle DSP foobar2000
 
 L’archive `build/artifacts/loobar2000-0.2-windows-x64-foobar-dsp-preview-portable.zip` contient le lecteur, sa passerelle DSP et le processus qui charge les composants. Les DLL de test et les composants tiers restent distribués par leurs auteurs.
