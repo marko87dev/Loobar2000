@@ -1,0 +1,47 @@
+diff --git a/host/main.cpp b/host/main.cpp
+index 98d18ca..7cfbdbd 100644
+--- a/host/main.cpp
++++ b/host/main.cpp
+@@ -209 +209,2 @@ const std::vector<dsp_entry::ptr>& getComponentEntries(const std::string& path)
+-    HMODULE mod = LoadLibraryExA(path.c_str(), NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
++    const pfc::stringcvt::string_os_from_utf8 libraryPath(path.c_str());
++    HMODULE mod = LoadLibraryExW(libraryPath, nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+@@ -356 +357 @@ int runWorker() {
+-        wrU32(1); // VOCAB_VERSION (this worker's command vocabulary)
++        wrU32(2); // loobar2000 fixed-format worker vocabulary
+@@ -385 +386,7 @@ int runWorker() {
+-        if (blob.size() >= 16) { GUID g; memcpy(&g, blob.data(), 16); p.set_owner(g); p.set_data(blob.data() + 16, blob.size() - 16); }
++        if (blob.size() >= 16) {
++            GUID g;
++            memcpy(&g, blob.data(), 16);
++            if (g != e->get_guid()) return false;
++            p.set_owner(g);
++            p.set_data(blob.data() + 16, blob.size() - 16);
++        }
+@@ -389,2 +396,14 @@ int runWorker() {
+-    auto readChunksTo = [](dsp_chunk_list_impl& list, std::vector<float>& out) {
+-        for (t_size i = 0; i < list.get_count(); i++) { audio_chunk* c = list.get_item(i); const audio_sample* d = c->get_data(); out.insert(out.end(), d, d + c->get_sample_count() * c->get_channels()); }
++    const auto readChunksTo = [&](dsp_chunk_list_impl& list, std::vector<float>& out, uint32_t expectedFrames) {
++        size_t frames = 0;
++        for (t_size i = 0; i < list.get_count(); ++i) {
++            const audio_chunk* chunk = list.get_item(i);
++            if (chunk->get_channels() != nch || chunk->get_sample_rate() != srate
++                || chunk->get_channel_config() != audio_chunk::g_guess_channel_config(nch)
++                || chunk->get_sample_count() > expectedFrames - frames) {
++                return false;
++            }
++            const audio_sample* samples = chunk->get_data();
++            frames += chunk->get_sample_count();
++            out.insert(out.end(), samples, samples + chunk->get_sample_count() * nch);
++        }
++        return frames == expectedFrames;
+@@ -424,2 +443,4 @@ int runWorker() {
+-                manager.run(&list, nullTrack, 0, fb2k::noAbort);
+-                readChunksTo(list, out);
++                const double latency = manager.run(&list, nullTrack, 0, fb2k::noAbort);
++                if (!manager.is_active() || latency != 0 || !readChunksTo(list, out, nf)) {
++                    wrErr("DSP inactive or changed latency, format or frame count"); continue;
++                }
+@@ -432 +453 @@ int runWorker() {
+-                readChunksTo(list, out);
++                if (!readChunksTo(list, out, 0)) { wrErr("Buffered DSP tails are unsupported"); continue; }

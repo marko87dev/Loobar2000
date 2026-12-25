@@ -1,0 +1,8 @@
+{
+    "Name": "foobar2000 DSP",
+    "Version": "${FOOYIN_VERSION}",
+    "Author": "marko8787dev",
+    "Category": "Audio.DSP",
+    "Description": "Runs supported foobar2000 DSP components in a separate process",
+    "DescriptionFr": "Exécute les composants DSP foobar2000 compatibles dans un processus séparé"
+}

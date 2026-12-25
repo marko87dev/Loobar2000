@@ -340,6 +340,9 @@ set_property(
             application/vnd.ms-asf
 )
 
+if(BUILD_TESTING)
+    enable_testing()
+endif()
 add_subdirectory(src)
 
 get_property(FOOYIN_MIMETYPES GLOBAL PROPERTY MIMETYPES)
@@ -410,7 +413,6 @@ endif()
 # ---- Fooyin testing ----
 
 if(BUILD_TESTING)
-    enable_testing()
     find_package(Qt6 REQUIRED COMPONENTS Test)
     set_package_properties(Qt6Test PROPERTIES TYPE REQUIRED)
     find_package(GTest)

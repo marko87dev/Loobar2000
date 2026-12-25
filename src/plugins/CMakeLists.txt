@@ -1,5 +1,7 @@
 include(FooyinPluginSelection)
 
+set(LOOBAR2000_FOOBAR_DSP_WORKER "" CACHE PATH "Directory containing the Windows x64 foobar2000 DSP worker")
+
 set(FOOYIN_KNOWN_PLUGINS
     alsa
     cdda
@@ -7,6 +9,7 @@ set(FOOYIN_KNOWN_PLUGINS
     equaliser
     fileops
     flac
+    foobardsp
     gme
     globalhotkeys
     jack
@@ -95,6 +98,9 @@ endif()
 
 if(WIN32)
     list(APPEND FOOYIN_DEFAULT_PLUGINS wasapi mediacontrol thumbnailtoolbar)
+    if(LOOBAR2000_FOOBAR_DSP_WORKER)
+        list(APPEND FOOYIN_DEFAULT_PLUGINS foobardsp)
+    endif()
 endif()
 
 if(APPLE)
@@ -171,6 +177,7 @@ if(WIN32)
     fooyin_add_selected_plugin(wasapi)
     fooyin_add_selected_plugin(mediacontrol)
     fooyin_add_selected_plugin(thumbnailtoolbar)
+    fooyin_add_selected_plugin(foobardsp)
 else()
     if("wasapi" IN_LIST FOOYIN_RESOLVED_PLUGINS)
         message(STATUS "wasapi plugin is only available on Windows; skipping.")
