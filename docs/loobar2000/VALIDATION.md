@@ -2,6 +2,8 @@
 
 Campagne des 24 et 25 décembre 2026 pour loobar2000 0.2, créé par marko8787dev. Les binaires et fichiers JUnit sont générés sous `build/artifacts`. Les sources et le plan sont versionnés sur la branche `loobar2000`.
 
+Les étapes historiques citent les chemins utilisés lors de chaque campagne. Les paquets remplacés ont été déplacés dans l’archive locale de nettoyage décrite dans [MEMORY.MD](../../MEMORY.MD), avec leur arborescence d’origine. Les rapports et les binaires utilisés par les campagnes en cours restent dans le dossier de construction.
+
 | Cible | Référence Fooyin 0.16.2 | loobar2000 |
 |---|---|---|
 | Linux x86-64 | Ubuntu 24.04 sous QEMU/WHPX. Build et **976 / 976 tests** réussis. | Build 0.2 et **982 / 982 tests** réussis. Paquet Debian crédité à marko8787dev, installé et lancé dans la VM. |

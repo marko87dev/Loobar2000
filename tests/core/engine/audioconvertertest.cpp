@@ -148,7 +148,7 @@ TEST(AudioConverterTest, ExplainsChangesThatPreventBitPerfectPcm)
     info.format.setChannelLayout({AudioFormat::ChannelPosition::FrontRight, AudioFormat::ChannelPosition::FrontLeft});
     EXPECT_EQ(classifyPcmPath(source, info, true, false, false), FormatChanged);
     info.format = source;
-    info.dsps.emplace_back(u"Test DSP"_s);
+    info.dsps.emplace_back(QStringLiteral("Test DSP"));
     EXPECT_EQ(classifyPcmPath(source, info, true, false, false), Dsp);
     info.dsps.clear();
     info.replayGain = {.source = Engine::ReplayGainSource::Track, .processing = Engine::ApplyGain};
