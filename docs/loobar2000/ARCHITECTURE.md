@@ -58,7 +58,7 @@ loobar2000 expose maintenant le format négocié dans la page de sortie, à côt
 | Système | Chemin quotidien | Chemin direct à qualifier | Validation |
 |---|---|---|---|
 | Linux x86-64 | PipeWire, options amont ALSA/JACK/PulseAudio/SDL selon les paquets | Plugin ALSA avec un périphérique `hw:` et des paramètres stricts. Pour PipeWire, relever le format du stream, du graphe et du sink. | Capture logicielle et boucle numérique physique par DAC, changement de fréquence et rebranchement. [PipeWire](https://docs.pipewire.org/page_man_pipewire-props_7.html) |
-| Windows x86-64 | WASAPI partagé, vérifier les modes de sortie hérités | Audit WASAPI exclusif/event-driven et format natif, option ASIO évaluée selon demande, SDK et distribution. | Endpoints multiples, fréquences partagées/exclusives, périphérique occupé et résolution utile. [WASAPI](https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi) |
+| Windows x86-64 | WASAPI partagé et exclusif | WASAPI exclusif à format exact, ASIO avec le pilote du constructeur et Kernel Streaming sur les broches WDM compatibles. | Endpoints multiples, fréquences partagées/exclusives, périphérique occupé et résolution utile. [WASAPI](https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi) |
 | macOS ARM64 | Mesurer la sortie actuelle et identifier le backend distribué | Implémenter ou compléter un backend Core Audio HAL avec négociation de fréquence et politique d'accès exclusif si supportée. Évaluer Audio Units séparément. | Matériel Apple Silicon, DAC USB, repreneur d'horloge, déconnexion et vérification numérique. [Core Audio](https://developer.apple.com/documentation/coreaudio) |
 
 ## Campagne de mesure
