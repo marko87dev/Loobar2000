@@ -366,7 +366,7 @@ int AudioFormat::bytesPerSample() const
         case SampleFormat::S16:
             return 2;
         case SampleFormat::S24In32:
-            // Stored in low three bytes of 32bit int
+            // Signed PCM occupies the high 24 bits of the native-endian word.
         case SampleFormat::S32:
         case SampleFormat::F32:
             return 4;

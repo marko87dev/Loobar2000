@@ -276,6 +276,30 @@ int32_t convertDoubleToS32(double inSample)
                                               std::numeric_limits<int32_t>::max());
 }
 
+int32_t quantiseS24(double sample)
+{
+    constexpr double scale = 8388608.0;
+    constexpr int32_t min = -8388608;
+    constexpr int32_t max = 8388607;
+    if(std::isnan(sample)) {
+        return 0;
+    }
+    return convertToIntegral<double, int32_t>(sample, scale, min, max) * 256;
+}
+
+int32_t quantiseS24Dithered(double sample)
+{
+    constexpr double halfLsb = 0.5 / 8388608.0;
+    thread_local std::mt19937 rng{std::random_device{}()};
+    thread_local std::uniform_real_distribution<double> noise{-halfLsb, halfLsb};
+    return quantiseS24(sample + noise(rng) + noise(rng));
+}
+
+int32_t truncateS32ToS24(int32_t sample)
+{
+    return (sample >> 8) * 256;
+}
+
 float convertDoubleToFloat(double inSample)
 {
     return static_cast<float>(inSample);
@@ -350,6 +374,17 @@ bool convertFormat(const Fooyin::AudioFormat& inFormat, const std::byte* input, 
     const int o = laneIndex(outFormat.sampleFormat());
     if(i < 0 || o < 0) {
         return false;
+    }
+
+    if(outFormat.sampleFormat() == Fooyin::SampleFormat::S24In32) {
+        static constexpr std::array<DispatchFn, static_cast<size_t>(Lane::Count)> toS24{
+            cell<uint8_t, int32_t, convertU8ToS32>(),
+            cell<int16_t, int32_t, convertS16ToS32>(),
+            cell<int32_t, int32_t, truncateS32ToS24>(),
+            cellDither<float, int32_t, quantiseS24, quantiseS24Dithered>(),
+            cellDither<double, int32_t, quantiseS24, quantiseS24Dithered>(),
+        };
+        return toS24[i](inFormat, input, outFormat, output, frames, channels, dither);
     }
 
     static constexpr int N = static_cast<int>(Lane::Count);

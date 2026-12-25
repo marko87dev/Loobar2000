@@ -29,7 +29,9 @@
 #include <QLoggingCategory>
 
 #include <algorithm>
+#include <bit>
 #include <cerrno>
+#include <cstring>
 #include <limits>
 #include <optional>
 #include <ranges>
@@ -41,6 +43,7 @@ using namespace Qt::StringLiterals;
 
 namespace {
 using ChannelPosition = Fooyin::AudioFormat::ChannelPosition;
+constexpr auto PackedS24 = std::endian::native == std::endian::little ? SND_PCM_FORMAT_S24_3LE : SND_PCM_FORMAT_S24_3BE;
 
 snd_pcm_format_t findAlsaFormat(Fooyin::SampleFormat format)
 {
@@ -50,6 +53,7 @@ snd_pcm_format_t findAlsaFormat(Fooyin::SampleFormat format)
         case(Fooyin::SampleFormat::S16):
             return SND_PCM_FORMAT_S16;
         case(Fooyin::SampleFormat::S24In32):
+            return SND_PCM_FORMAT_S24;
         case(Fooyin::SampleFormat::S32):
             return SND_PCM_FORMAT_S32;
         case(Fooyin::SampleFormat::F32):
@@ -69,6 +73,9 @@ Fooyin::SampleFormat findSampleFormat(snd_pcm_format_t format)
             return Fooyin::SampleFormat::U8;
         case(SND_PCM_FORMAT_S16):
             return Fooyin::SampleFormat::S16;
+        case(SND_PCM_FORMAT_S24):
+        case(PackedS24):
+            return Fooyin::SampleFormat::S24In32;
         case(SND_PCM_FORMAT_S32):
             return Fooyin::SampleFormat::S32;
         case(SND_PCM_FORMAT_FLOAT):
@@ -355,12 +362,41 @@ int AlsaOutput::write(const std::span<const std::byte> data, const int frameCoun
     }
 
     const size_t availableFrames = data.size() / static_cast<size_t>(bytesPerFrame);
-    const int framesToWrite      = std::min({frameCount, static_cast<int>(availableFrames), state.freeFrames});
+    int framesToWrite            = std::min({frameCount, static_cast<int>(availableFrames), state.freeFrames});
     if(framesToWrite <= 0) {
         return 0;
     }
 
-    const snd_pcm_sframes_t writtenFrames = snd_pcm_writei(m_pcmHandle.get(), data.data(), framesToWrite);
+    const std::byte* output = data.data();
+    if(m_alsaFormat == SND_PCM_FORMAT_S24 || m_alsaFormat == PackedS24) {
+        const auto outputBytes = m_alsaFormat == PackedS24 ? 3 : 4;
+        const int channels = m_format.channelCount();
+        const auto capacity = m_s24Buffer.size() / (static_cast<size_t>(channels) * outputBytes);
+        framesToWrite = static_cast<int>(std::min(static_cast<size_t>(framesToWrite), capacity));
+        if(framesToWrite == 0) {
+            return 0;
+        }
+
+        const auto samples = static_cast<size_t>(framesToWrite) * channels;
+        for(size_t index = 0; index < samples; ++index) {
+            int32_t sample;
+            std::memcpy(&sample, data.data() + index * sizeof(sample), sizeof(sample));
+            const int32_t rightAligned = sample >> 8;
+            auto* target = m_s24Buffer.data() + index * outputBytes;
+            if(m_alsaFormat == PackedS24) {
+                for(int byte = 0; byte < 3; ++byte) {
+                    const int shift = (std::endian::native == std::endian::little ? byte : 2 - byte) * 8;
+                    target[byte] = static_cast<std::byte>((static_cast<uint32_t>(rightAligned) >> shift) & 0xFF);
+                }
+            }
+            else {
+                std::memcpy(target, &rightAligned, sizeof(rightAligned));
+            }
+        }
+        output = m_s24Buffer.data();
+    }
+
+    const snd_pcm_sframes_t writtenFrames = snd_pcm_writei(m_pcmHandle.get(), output, framesToWrite);
     if(writtenFrames == -EAGAIN) {
         return 0;
     }
@@ -583,12 +619,24 @@ bool AlsaOutput::initAlsa()
         return false;
     }
 
+    if(m_alsaFormat == SND_PCM_FORMAT_S24 || m_alsaFormat == PackedS24) {
+        snd_pcm_uframes_t bufferFrames{0};
+        snd_pcm_uframes_t periodFrames{0};
+        if(checkError(snd_pcm_get_params(handle, &bufferFrames, &periodFrames), "Failed to read ALSA buffer size")
+           || periodFrames == 0) {
+            return false;
+        }
+        const auto bytesPerSample = m_alsaFormat == PackedS24 ? 3 : 4;
+        m_s24Buffer.resize(static_cast<size_t>(periodFrames) * m_format.channelCount() * bytesPerSample);
+    }
+
     if(ALSA().isDebugEnabled()) {
         snd_pcm_uframes_t bufferFrames{0};
         snd_pcm_uframes_t periodFrames{0};
         if(snd_pcm_get_params(handle, &bufferFrames, &periodFrames) >= 0) {
             qCDebug(ALSA) << "Negotiated ALSA output:" << "device=" << m_device
                           << "pcmType=" << snd_pcm_type_name(snd_pcm_type(handle))
+                          << "sampleFormat=" << snd_pcm_format_name(m_alsaFormat)
                           << "sampleRate=" << m_format.sampleRate() << "channels=" << m_format.channelCount()
                           << "bufferFrames=" << bufferFrames << "periodFrames=" << periodFrames;
         }
@@ -657,28 +705,45 @@ bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams)
         qCDebug(ALSA) << "Format not supported:" << m_format.prettyFormat();
         qCDebug(ALSA) << "Trying all supported formats";
 
-        static constexpr std::array<std::pair<snd_pcm_format_t, int>, 5> formats{{{SND_PCM_FORMAT_U8, 8},
-                                                                                  {SND_PCM_FORMAT_S16, 16},
-                                                                                  {SND_PCM_FORMAT_S32, 32},
-                                                                                  {SND_PCM_FORMAT_FLOAT, 32},
-                                                                                  {SND_PCM_FORMAT_FLOAT64, 64}}};
+        // Use effective precision, including the mantissa's implicit leading bit.
+        static constexpr std::array formats{
+            std::pair{SND_PCM_FORMAT_U8, 8},     std::pair{SND_PCM_FORMAT_S16, 16},
+            std::pair{SND_PCM_FORMAT_S24, 24},   std::pair{PackedS24, 24},
+            std::pair{SND_PCM_FORMAT_FLOAT, 24}, std::pair{SND_PCM_FORMAT_S32, 32},
+            std::pair{SND_PCM_FORMAT_FLOAT64, 53},
+        };
 
         snd_pcm_format_t compatFormat{SND_PCM_FORMAT_UNKNOWN};
+        const auto tryFormat = [&](snd_pcm_format_t candidate) {
+            if(candidate == alsaFormat
+               || snd_pcm_hw_params_set_format(m_pcmHandle.get(), hwParams, candidate) < 0) {
+                return false;
+            }
+            compatFormat = candidate;
+            return true;
+        };
 
-        // Try formats with a equal/higher bps first
-        for(const auto& [format, bps] : formats) {
-            if(format != alsaFormat && bps >= m_format.bitsPerSample()) {
-                if(snd_pcm_hw_params_set_format(m_pcmHandle.get(), hwParams, format) >= 0) {
-                    compatFormat = format;
+        if(alsaFormat == SND_PCM_FORMAT_FLOAT) {
+            tryFormat(SND_PCM_FORMAT_FLOAT64);
+        }
+        else if(alsaFormat == SND_PCM_FORMAT_FLOAT64) {
+            tryFormat(SND_PCM_FORMAT_FLOAT);
+        }
+
+        const int precision = alsaFormat == SND_PCM_FORMAT_FLOAT ? 24
+            : alsaFormat == SND_PCM_FORMAT_FLOAT64                ? 53
+                                                                 : m_format.bitdepth();
+        if(compatFormat == SND_PCM_FORMAT_UNKNOWN) {
+            for(const auto& [format, bits] : formats) {
+                if(bits >= precision && tryFormat(format)) {
                     break;
                 }
             }
         }
 
-        for(const auto& [format, bps] : formats | std::views::reverse) {
-            if(format != alsaFormat && bps < m_format.bitsPerSample()) {
-                if(snd_pcm_hw_params_set_format(m_pcmHandle.get(), hwParams, format) >= 0) {
-                    compatFormat = format;
+        if(compatFormat == SND_PCM_FORMAT_UNKNOWN) {
+            for(const auto& [format, bits] : formats | std::views::reverse) {
+                if(bits < precision && tryFormat(format)) {
                     break;
                 }
             }
@@ -690,9 +755,11 @@ bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams)
         }
 
         m_format.setSampleFormat(findSampleFormat(compatFormat));
+        alsaFormat = compatFormat;
         qCDebug(ALSA) << "Found compatible format:" << m_format.prettyFormat();
     }
 
+    m_alsaFormat = alsaFormat;
     return true;
 }
 

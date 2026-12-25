@@ -72,7 +72,7 @@ void writeSample(std::byte* dst, SampleFormat format, double normalized)
             break;
         }
         case SampleFormat::S24In32: {
-            const auto value = quantiseToSigned<int32_t>(normalized, 8388608.0, int32_t{-8388608}, int32_t{8388607});
+            const auto value = quantiseToSigned<int32_t>(normalized, 8388608.0, int32_t{-8388608}, int32_t{8388607}) * 256;
             std::memcpy(dst, &value, sizeof(value));
             break;
         }
@@ -212,5 +212,39 @@ TEST(AudioConverterTest, ConvertsFloatToS16WithDitherEnabled)
         EXPECT_EQ(converted.format(), outFormat);
         EXPECT_EQ(converted.frameCount(), input.frameCount());
     }
+}
+
+TEST(AudioConverterTest, QuantisesToLeftAligned24BitPcm)
+{
+    const AudioFormat source{SampleFormat::F64, 96000, 2};
+    const AudioFormat destination{SampleFormat::S24In32, 96000, 2};
+    constexpr std::array<double, 6> samples{-1.0, 1.0, -0.5, 0.5, 1.0 / 8388608.0, -1.0 / 8388608.0};
+    const AudioBuffer input{std::as_bytes(std::span{samples}), source, 0};
+    const auto output = Audio::convert(input, destination);
+    ASSERT_TRUE(output.isValid());
+    ASSERT_EQ(output.frameCount(), 3);
+
+    std::array<int32_t, samples.size()> values{};
+    std::memcpy(values.data(), output.constData().data(), sizeof(values));
+    constexpr std::array<int32_t, samples.size()> expected{
+        std::numeric_limits<int32_t>::min(), 2147483392, -1073741824, 1073741824, 256, -256};
+    EXPECT_EQ(values, expected);
+
+    const auto dithered = Audio::convert(input, destination, true);
+    ASSERT_TRUE(dithered.isValid());
+    std::memcpy(values.data(), dithered.constData().data(), sizeof(values));
+    for(const int32_t value : values) {
+        EXPECT_EQ(static_cast<uint32_t>(value) & 0xFF, 0U);
+    }
+
+    const AudioFormat beforeNarrowing{SampleFormat::S32, 96000, 2};
+    constexpr std::array<int32_t, 4> nonzeroLowByte{257, -257, 255, -255};
+    const AudioBuffer integers{std::as_bytes(std::span{nonzeroLowByte}), beforeNarrowing, 0};
+    const auto narrowed = Audio::convert(integers, destination);
+    ASSERT_TRUE(narrowed.isValid());
+    std::array<int32_t, nonzeroLowByte.size()> narrowedValues{};
+    std::memcpy(narrowedValues.data(), narrowed.constData().data(), sizeof(narrowedValues));
+    constexpr std::array<int32_t, 4> expectedNarrowed{256, -512, 0, -256};
+    EXPECT_EQ(narrowedValues, expectedNarrowed);
 }
 } // namespace Fooyin::Testing

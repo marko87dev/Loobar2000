@@ -87,5 +87,7 @@ private:
     PcmHandleUPtr m_pcmHandle;
     snd_pcm_uframes_t m_bufferSize;
     snd_pcm_uframes_t m_periodSize;
+    snd_pcm_format_t m_alsaFormat{SND_PCM_FORMAT_UNKNOWN};
+    std::vector<std::byte> m_s24Buffer;
 };
 } // namespace Fooyin::Alsa
