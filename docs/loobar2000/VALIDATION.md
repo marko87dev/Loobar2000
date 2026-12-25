@@ -97,6 +97,8 @@ La construction du worker est reproductible via `ci/windows-foobar-dsp-worker.ps
 
 ## Écarts et conditions de validation
 
+La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.
+
 - Un test de migration a échoué lors d'un passage Linux sous forte concurrence. Il est passé isolément et lors du passage complet suivant avec trois tâches CTest en parallèle. Le cas M3U qui avait échoué utilisait un répertoire de base inexistant. Le test utilise désormais un répertoire temporaire réel.
 - Sous Windows, les tests Qt hors écran nécessitaient le répertoire des plugins de la version Qt du build, dont QSQLITE. Les cas M3U acceptent maintenant les fins de ligne natives. Les tests de syntaxe échappée ont conservé les mêmes expressions en déplaçant les littéraux hors des macros qui posaient problème à MSVC.
 - La campagne logicielle exerce des cas de décodage, conversion PCM, ReplayGain, DSP et transitions. Elle ne contient pas de capture numérique de sortie matérielle. La qualification Hi-Fi sur DAC, la validation macOS du fork et les cas encore ouverts de la [matrice de parité](PARITE.md) restent à faire.
