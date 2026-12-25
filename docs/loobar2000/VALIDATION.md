@@ -51,6 +51,16 @@ Sans FUSE, utiliser `./loobar2000-0.2-x86_64.AppImage --appimage-extract-and-run
 
 Chaque compilation native Linux a réussi **982 / 982 tests**. Le paquet Ubuntu a également démarré avec le français et l’anglais dans deux profils isolés. Le module projectM est inclus dans les paquets Linux et l’AppImage.
 
+## Portage natif BS2B sur Linux
+
+Dans **Édition → Réglages → Lecture → Gestionnaire DSP**, ajouter **Mélange stéréo Bauer (BS2B)** à une chaîne. Le dialogue propose trois préréglages, une fréquence de coupure et un niveau de mélange personnalisables. L’effet est prévu pour l’écoute au casque sur une source stéréo. Les sources mono et multicanal traversent cette étape sans modification.
+
+Le plugin est un module natif Linux et traite le PCM flottant 64 bits de loobar2000 par `libbs2b`. Le build Ubuntu 24.04 a réussi **983 / 983 tests**. Le [cas E02.02](PARITE.md#e0202--portage-natif-bs2b-sous-linux-x86-64) décrit la comparaison des échantillons et les contrôles du dialogue.
+
+- `build/artifacts/linux-bs2b/loobar2000-0.2-x86_64.AppImage` contient le module et la bibliothèque avec sa licence. Le démarrage et le chargement effectif du module ont été vérifiés sur Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed en mode sans FUSE, avec Qt hors écran.
+- `build/artifacts/linux-bs2b/loobar2000_0.2-noble_amd64.deb` a été installé et lancé sous Ubuntu 24.04. APT installe `libbs2b0` comme dépendance du paquet.
+- `build/artifacts/linux-bs2b/` contient aussi le résultat JUnit, le journal de chargement sur les cinq distributions et les sommes SHA-256 vérifiées après export.
+
 ## Préversion de la passerelle DSP foobar2000
 
 L’archive `build/artifacts/loobar2000-0.2-windows-x64-foobar-dsp-preview-portable.zip` contient le lecteur, sa passerelle DSP et le processus qui charge les composants. Les DLL de test et les composants tiers restent distribués par leurs auteurs.
