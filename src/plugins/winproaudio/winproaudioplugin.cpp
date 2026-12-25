@@ -16,6 +16,7 @@
 #include <portaudio.h>
 
 #include <cstring>
+#include <mutex>
 
 extern "C" const wchar_t* PaLoobarWdmks_GetDevicePath(PaDeviceIndex device, unsigned long* pin, int* endpoint);
 extern "C" double PaLoobarAsio_GetSampleRate();
@@ -38,19 +39,34 @@ public:
 
     ~Runtime()
     {
-        run([this] {
-            if(m_ready) {
-                Pa_Terminate();
-            }
-        });
+        shutdown();
+    }
+
+    void shutdown()
+    {
+        const std::scoped_lock lock{m_mutex};
+        if(!m_worker) {
+            return;
+        }
+        QMetaObject::invokeMethod(
+            m_worker,
+            [this] {
+                if(m_ready) {
+                    Pa_Terminate();
+                }
+            },
+            Qt::BlockingQueuedConnection);
         m_thread.quit();
         m_thread.wait();
+        m_worker = nullptr;
     }
 
     template <typename Function>
-    void run(Function&& function) const
+    bool run(Function&& function) const
     {
-        QMetaObject::invokeMethod(m_worker, std::forward<Function>(function), Qt::BlockingQueuedConnection);
+        const std::scoped_lock lock{m_mutex};
+        return m_worker
+            && QMetaObject::invokeMethod(m_worker, std::forward<Function>(function), Qt::BlockingQueuedConnection);
     }
 
     // Called on the driver thread. ASIO's COM and lifecycle calls stay on this thread.
@@ -65,6 +81,7 @@ public:
     }
 
 private:
+    mutable std::mutex m_mutex;
     QThread m_thread;
     QObject* m_worker;
     bool m_ready{false};
@@ -361,6 +378,9 @@ bool DirectOutput::init(const AudioFormat& requested)
     });
     if(!m_stream) {
         uninit();
+        if(m_error.isEmpty()) {
+            m_error = describeError(paNotInitialized);
+        }
         return false;
     }
     return true;
@@ -393,7 +413,7 @@ void DirectOutput::start()
     if(m_started || m_failed) {
         return;
     }
-    PaError result{};
+    PaError result{paNotInitialized};
     m_runtime->run([this, &result] { result = Pa_StartStream(m_stream); });
     if(result == paNoError) {
         m_started = true;
@@ -406,7 +426,7 @@ void DirectOutput::start()
 void DirectOutput::reset()
 {
     if(m_started) {
-        PaError result{};
+        PaError result{paNotInitialized};
         m_runtime->run([this, &result] { result = Pa_AbortStream(m_stream); });
         if(result != paNoError && result != paStreamIsStopped) {
             fatalError(describeError(result));
@@ -433,7 +453,7 @@ OutputState DirectOutput::currentState()
     const auto now = std::chrono::steady_clock::now();
     if(m_started && !m_failed && now >= m_nextCheck) {
         m_nextCheck = now + 250ms;
-        PaError active{};
+        PaError active{paNotInitialized};
         bool rateChanged{false};
         m_runtime->run([this, &active, &rateChanged] {
             active      = Pa_IsStreamActive(m_stream);
@@ -480,6 +500,11 @@ WindowsAudioPlugin::WindowsAudioPlugin()
 { }
 
 WindowsAudioPlugin::~WindowsAudioPlugin() = default;
+
+void WindowsAudioPlugin::shutdown()
+{
+    m_runtime->shutdown();
+}
 
 std::vector<std::pair<QString, OutputCreator>> WindowsAudioPlugin::outputs() const
 {

@@ -19,6 +19,7 @@ class WindowsAudioPlugin : public QObject,
 public:
     WindowsAudioPlugin();
     ~WindowsAudioPlugin() override;
+    void shutdown() override;
     [[nodiscard]] std::vector<std::pair<QString, OutputCreator>> outputs() const override;
 
 private:
