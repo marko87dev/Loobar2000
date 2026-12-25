@@ -49,6 +49,7 @@
 #include <QContextMenuEvent>
 #include <QFileInfo>
 #include <QHBoxLayout>
+#include <QLabel>
 #include <QMenu>
 #include <QSize>
 #include <QToolButton>
@@ -90,6 +91,7 @@ public:
 
     void updateScripts();
     void updatePlayingText();
+    void updatePcmStatus();
     void updateSelectionText();
     void updateRemoteStreamStatus(const Engine::TrackStatusContext& context);
     static void setRichLabelText(StatusLabel* label, const QString& text, ScriptFormatter& formatter);
@@ -120,6 +122,7 @@ public:
     StatusLabel* m_statusText;
     StatusLabel* m_messageText;
     StatusLabel* m_selectionText;
+    QLabel* m_pcmStatus;
 
     QString m_playingScript;
     QString m_selectionScript;
@@ -128,6 +131,7 @@ public:
     uint64_t m_streamStatusGeneration{0};
     bool m_scanActive{false};
     bool m_remoteStreamBuffering{false};
+    bool m_streamBuffering{false};
 
     QBasicTimer m_clearTimer;
 };
@@ -150,6 +154,7 @@ StatusWidgetPrivate::StatusWidgetPrivate(StatusWidget* self, Application* core, 
     , m_statusText{new StatusLabel(m_self)}
     , m_messageText{new StatusLabel(m_self)}
     , m_selectionText{new StatusLabel(m_self)}
+    , m_pcmStatus{new QLabel(m_self)}
 {
     auto* layout = new QHBoxLayout(m_self);
     layout->setContentsMargins(5, 0, 5, 0);
@@ -166,12 +171,18 @@ StatusWidgetPrivate::StatusWidgetPrivate(StatusWidget* self, Application* core, 
     layout->addWidget(m_messageText, 1);
     layout->addWidget(m_statusText, 1);
     layout->addWidget(m_playingText, 1);
+    layout->addWidget(m_pcmStatus, 0, Qt::AlignRight);
     layout->addWidget(m_selectionText, 0, Qt::AlignRight);
 
     m_scanText->hide();
     m_statusText->hide();
     m_playingText->hide();
     m_messageText->hide();
+    m_pcmStatus->setObjectName(u"playbackPcmStatus"_s);
+    auto pcmFont = m_pcmStatus->font();
+    pcmFont.setBold(true);
+    m_pcmStatus->setFont(pcmFont);
+    m_pcmStatus->hide();
     updateSelectionVisibility();
 
     m_selectionText->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
@@ -182,6 +193,7 @@ StatusWidgetPrivate::StatusWidgetPrivate(StatusWidget* self, Application* core, 
     setupConnections();
     updateScripts();
     updatePlayingText();
+    updatePcmStatus();
     updateSelectionText();
 }
 
@@ -197,6 +209,8 @@ void StatusWidgetPrivate::setupConnections()
     QObject::connect(m_engine, &EngineController::trackStatusContextChanged, this,
                      &StatusWidgetPrivate::updateRemoteStreamStatus);
     QObject::connect(m_playerController, &PlayerController::playStateChanged, this, &StatusWidgetPrivate::stateChanged);
+    QObject::connect(m_playerController, &PlayerController::playbackOutputInfoChanged, this,
+                     &StatusWidgetPrivate::updatePcmStatus);
     QObject::connect(m_selectionController, &TrackSelectionController::displaySelectionChanged, this,
                      &StatusWidgetPrivate::updateSelectionText);
     QObject::connect(m_playlistController, &PlaylistController::playlistsLoaded, this,
@@ -494,6 +508,52 @@ void StatusWidgetPrivate::updatePlayingText()
     }
 }
 
+void StatusWidgetPrivate::updatePcmStatus()
+{
+    using enum Engine::PcmPathState;
+    const auto state = m_playerController->playbackOutputInfo().pcmPath;
+    if(m_playerController->playState() != Player::PlayState::Playing || m_streamBuffering || state == Unavailable) {
+        m_pcmStatus->hide();
+        return;
+    }
+
+    QString detail;
+    switch(state) {
+        case OutputUnconfirmed:
+            detail = tr("Select an exclusive output with an exact PCM format.");
+            break;
+        case FormatChanged:
+            detail = tr("The sample rate, channel layout or integer PCM precision differs from the decoded signal.");
+            break;
+        case Dsp:
+            detail = tr("An audio DSP is enabled.");
+            break;
+        case ReplayGain:
+            detail = tr("ReplayGain processing is enabled.");
+            break;
+        case Volume:
+            detail = tr("Playback gain differs from unity.");
+            break;
+        case Dither:
+            detail = tr("Output dithering is enabled.");
+            break;
+        case Fades:
+            detail = tr("A fade or crossfade is enabled.");
+            break;
+        case BitPerfect:
+            detail = tr("The player is configured to preserve the decoded PCM through the direct output. "
+                        "The DAC itself has not been measured.");
+            break;
+        case Unavailable:
+            break;
+    }
+
+    m_pcmStatus->setText(state == BitPerfect ? tr("Bit-perfect PCM") : tr("Bit-perfect off"));
+    m_pcmStatus->setToolTip(detail);
+    m_pcmStatus->setAccessibleDescription(detail);
+    m_pcmStatus->show();
+}
+
 void StatusWidgetPrivate::updateRemoteStreamStatus(const Engine::TrackStatusContext& context)
 {
     if(context.generation < m_streamStatusGeneration) {
@@ -502,9 +562,10 @@ void StatusWidgetPrivate::updateRemoteStreamStatus(const Engine::TrackStatusCont
 
     m_streamStatusGeneration = context.generation;
 
-    const bool bufferingRemoteStream
-        = context.track.isRemote()
-       && (context.status == Engine::TrackStatus::Loading || context.status == Engine::TrackStatus::Buffering);
+    m_streamBuffering
+        = context.status == Engine::TrackStatus::Loading || context.status == Engine::TrackStatus::Buffering;
+    const bool bufferingRemoteStream = context.track.isRemote() && m_streamBuffering;
+    updatePcmStatus();
 
     if(std::exchange(m_remoteStreamBuffering, bufferingRemoteStream) != bufferingRemoteStream) {
         updatePlayingText();
@@ -551,6 +612,7 @@ void StatusWidgetPrivate::stateChanged(const Player::PlayState state)
         case Player::PlayState::Stopped:
             m_streamStatusGeneration = 0;
             m_remoteStreamBuffering  = false;
+            m_streamBuffering        = false;
             updatePlayingText();
             clearMessage();
             break;
@@ -559,6 +621,7 @@ void StatusWidgetPrivate::stateChanged(const Player::PlayState state)
             updatePlayingText();
             break;
     }
+    updatePcmStatus();
 }
 
 void StatusWidgetPrivate::performAction(StatusAction action)

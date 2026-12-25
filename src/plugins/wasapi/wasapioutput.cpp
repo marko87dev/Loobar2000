@@ -23,6 +23,7 @@
 #include "../winwaveformat.h"
 
 #include <QCoreApplication>
+#include <QVariant>
 
 #include "wasapisettings.h"
 
@@ -350,6 +351,7 @@ bool WasapiOutput::init(const AudioFormat& format)
     }
 
     m_initialised.store(true, std::memory_order_release);
+    setProperty(ExactPcmTransportProperty, parseDeviceSelection(m_deviceSelection).exact);
 
     if(m_audioVolume) {
         setVolume(m_volume);

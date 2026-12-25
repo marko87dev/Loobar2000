@@ -22,6 +22,56 @@
 #include <core/track.h>
 
 namespace Fooyin {
+Engine::PcmPathState classifyPcmPath(const AudioFormat& source, const Engine::PlaybackOutputInfo& output,
+                                     bool exactTransport, bool dither, bool fades)
+{
+    using enum Engine::PcmPathState;
+    if(!source.isValid() || !output.format.isValid()) {
+        return Unavailable;
+    }
+    if(!exactTransport) {
+        return OutputUnconfirmed;
+    }
+    auto expected = normaliseChannelLayout(source);
+    expected.setSampleFormat(output.format.sampleFormat());
+    const auto integerPrecision = [](SampleFormat sampleFormat) {
+        switch(sampleFormat) {
+            case SampleFormat::U8:
+                return 8;
+            case SampleFormat::S16:
+                return 16;
+            case SampleFormat::S24In32:
+                return 24;
+            case SampleFormat::S32:
+                return 32;
+            default:
+                return 0;
+        }
+    };
+    const int sourceBits = integerPrecision(source.sampleFormat());
+    if(sourceBits == 0 || integerPrecision(output.format.sampleFormat()) < sourceBits
+       || expected != normaliseChannelLayout(output.format)) {
+        return FormatChanged;
+    }
+    if(!output.dsps.empty()) {
+        return Dsp;
+    }
+    if(output.replayGain.source != Engine::ReplayGainSource::None
+       && output.replayGain.processing != Engine::NoProcessing) {
+        return ReplayGain;
+    }
+    if(output.volume != 1.0) {
+        return Volume;
+    }
+    if(dither) {
+        return Dither;
+    }
+    if(fades) {
+        return Fades;
+    }
+    return BitPerfect;
+}
+
 bool sameTrackIdentity(const Track& lhs, const Track& rhs)
 {
     return lhs.sameIdentityAs(rhs);

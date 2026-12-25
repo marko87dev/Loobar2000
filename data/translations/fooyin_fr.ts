@@ -31160,6 +31160,16 @@ Des valeurs plus élevées augmentent le détail et l&apos;utilisation de la mé
 </context>
 <context>
     <name>Fooyin::StatusWidgetPrivate</name>
+    <message><source>Select an exclusive output with an exact PCM format.</source><translation>Choisissez une sortie exclusive au format PCM exact.</translation></message>
+    <message><source>The sample rate, channel layout or integer PCM precision differs from the decoded signal.</source><translation>La fréquence, la disposition des canaux ou la précision du PCM entier diffère du signal décodé.</translation></message>
+    <message><source>An audio DSP is enabled.</source><translation>Un DSP audio est activé.</translation></message>
+    <message><source>ReplayGain processing is enabled.</source><translation>Le traitement ReplayGain est activé.</translation></message>
+    <message><source>Playback gain differs from unity.</source><translation>Le gain de lecture est différent de 0 dB.</translation></message>
+    <message><source>Output dithering is enabled.</source><translation>Le tramage de sortie est activé.</translation></message>
+    <message><source>A fade or crossfade is enabled.</source><translation>Un fondu ou un fondu enchaîné est activé.</translation></message>
+    <message><source>The player is configured to preserve the decoded PCM through the direct output. The DAC itself has not been measured.</source><translation>Le lecteur est configuré pour conserver le PCM décodé jusqu’à la sortie directe. La vérification au DAC nécessite une mesure externe.</translation></message>
+    <message><source>Bit-perfect PCM</source><translation>PCM bit-perfect</translation></message>
+    <message><source>Bit-perfect off</source><translation>Bit-perfect inactif</translation></message>
     <message>
         <location filename="../../src/gui/widgets/statuswidget.cpp" line="161"/>
         <source>Cancel scan</source>

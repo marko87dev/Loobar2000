@@ -19,6 +19,8 @@
 
 #include "alsaoutput.h"
 
+#include <QVariant>
+
 #include "alsasettings.h"
 
 #include <utils/timeconstants.h>
@@ -309,6 +311,7 @@ bool AlsaOutput::init(const AudioFormat& format)
     }
 
     m_initialised = true;
+    setProperty(ExactPcmTransportProperty, m_exclusive);
     return true;
 }
 

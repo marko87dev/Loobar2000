@@ -44,6 +44,10 @@ struct OutputDevice
 };
 using OutputDevices = std::vector<OutputDevice>;
 
+// Set by backends whose active transport preserves PCM precision and bypasses the system mixer.
+// A QObject property keeps the existing output plugin ABI intact.
+inline constexpr char ExactPcmTransportProperty[]{"fooyinExactPcmTransport"};
+
 /*!
  * Abstract interface for an audio output backend.
  *

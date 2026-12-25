@@ -8,6 +8,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <QCoreApplication>
 #include <QLoggingCategory>
+#include <QVariant>
 
 #include <algorithm>
 #include <cstring>
@@ -375,6 +376,7 @@ bool CoreAudioOutput::init(const Fooyin::AudioFormat& format)
         return fail(
             outputText(QT_TRANSLATE_NOOP("CoreAudioOutput", "Could not create the Core Audio playback stream.")));
     }
+    setProperty(Fooyin::ExactPcmTransportProperty, true);
     return true;
 }
 

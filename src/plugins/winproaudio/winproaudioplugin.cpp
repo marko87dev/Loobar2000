@@ -11,6 +11,7 @@
 #include <QCoreApplication>
 #include <QLoggingCategory>
 #include <QThread>
+#include <QVariant>
 
 #include <pa_win_wdmks.h>
 #include <portaudio.h>
@@ -383,6 +384,7 @@ bool DirectOutput::init(const AudioFormat& requested)
         }
         return false;
     }
+    setProperty(ExactPcmTransportProperty, true);
     return true;
 }
 

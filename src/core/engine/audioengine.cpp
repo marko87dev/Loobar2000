@@ -525,6 +525,8 @@ void AudioEngine::publishPlaybackOutputInfo()
     if(const auto settings = m_replayGainSharedSettings ? m_replayGainSharedSettings->load() : nullptr) {
         info.replayGain = ReplayGainProcessor::outputInfo(m_currentTrack, settings->value);
     }
+    info.pcmPath = classifyPcmPath(runtimeInfo.inputFormat, info, runtimeInfo.exactPcmTransport, runtimeInfo.dither,
+                                   m_fadingEnabled || m_crossfadeEnabled || runtimeInfo.fading);
 
     Q_EMIT playbackOutputInfoChanged(info);
 }
@@ -1558,15 +1560,13 @@ void AudioEngine::setAudioOutput(const OutputCreator& output, const QString& dev
     if(m_format.isValid()) {
         m_outputController.uninitOutput();
         const bool initOk = m_outputController.initOutput(m_format, m_volume);
-        if(initOk) {
-            publishPlaybackOutputInfo();
-            if(wasPlaying) {
-                if(auto stream = m_decoder.activeStream()) {
-                    m_pipeline.sendStreamCommand(stream->id(), AudioStream::Command::Play);
-                }
-                m_pipeline.play();
+        if(initOk && wasPlaying) {
+            if(auto stream = m_decoder.activeStream()) {
+                m_pipeline.sendStreamCommand(stream->id(), AudioStream::Command::Play);
             }
+            m_pipeline.play();
         }
+        publishPlaybackOutputInfo();
     }
 }
 
@@ -1642,9 +1642,7 @@ void AudioEngine::applyOutputProfile(const OutputCreator& output, const QString&
             }
             m_pipeline.play();
         }
-        if(initOk) {
-            publishPlaybackOutputInfo();
-        }
+        publishPlaybackOutputInfo();
     }
 }
 
@@ -1677,9 +1675,7 @@ void AudioEngine::setOutputDevice(const QString& device)
         }
         m_pipeline.play();
     }
-    if(initOk) {
-        publishPlaybackOutputInfo();
-    }
+    publishPlaybackOutputInfo();
 }
 
 void AudioEngine::setAutomaticResampling(const bool enabled, const QStringList& preferredDspNames)
@@ -4180,6 +4176,7 @@ void AudioEngine::handlePipelineWakeSignals(const AudioPipeline::PendingSignals&
                 break;
             }
         }
+        publishPlaybackOutputInfo();
     }
 
     if(pendingSignals.needsData) {
@@ -4442,10 +4439,14 @@ void AudioEngine::setupSettings()
     updateAutoCrossfadeAlbumGrouping();
 
     m_settings->subscribe<Settings::Core::Internal::FadingValues>(this, updateFadeDurations);
-    m_settings->subscribe<Settings::Core::Internal::EngineFading>(this,
-                                                                  [this](bool enabled) { m_fadingEnabled = enabled; });
-    m_settings->subscribe<Settings::Core::Internal::EngineCrossfading>(
-        this, [this](bool enabled) { m_crossfadeEnabled = enabled; });
+    m_settings->subscribe<Settings::Core::Internal::EngineFading>(this, [this](bool enabled) {
+        m_fadingEnabled = enabled;
+        publishPlaybackOutputInfo();
+    });
+    m_settings->subscribe<Settings::Core::Internal::EngineCrossfading>(this, [this](bool enabled) {
+        m_crossfadeEnabled = enabled;
+        publishPlaybackOutputInfo();
+    });
     m_settings->subscribe<Settings::Core::GaplessPlayback>(this, [this](bool enabled) { m_gaplessEnabled = enabled; });
     m_settings->subscribe<Settings::Core::Internal::CrossfadeSwitchPolicy>(
         this, [this](int policy) { m_crossfadeSwitchPolicy = static_cast<Engine::CrossfadeSwitchPolicy>(policy); });
@@ -4552,8 +4553,12 @@ void AudioEngine::setupSettings()
         if(outputFormatChanged) {
             reinitOutputForCurrentFormat();
         }
+        publishPlaybackOutputInfo();
     });
-    m_settings->subscribe<Settings::Core::OutputDither>(this, [this](bool dither) { m_pipeline.setDither(dither); });
+    m_settings->subscribe<Settings::Core::OutputDither>(this, [this](bool dither) {
+        m_pipeline.setDither(dither);
+        publishPlaybackOutputInfo();
+    });
 }
 
 void AudioEngine::updatePlaybackState(Engine::PlaybackState state)

@@ -134,6 +134,10 @@ public:
         AudioFormat format;
         QString device;
         int bufferFrames{0};
+        AudioFormat inputFormat;
+        bool exactPcmTransport{false};
+        bool dither{false};
+        bool fading{false};
     };
 
     struct FadeEvent

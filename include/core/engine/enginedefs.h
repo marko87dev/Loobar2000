@@ -137,6 +137,19 @@ struct ReplayGainOutputInfo
     bool operator==(const ReplayGainOutputInfo&) const = default;
 };
 
+enum class PcmPathState : uint8_t
+{
+    Unavailable,
+    OutputUnconfirmed,
+    FormatChanged,
+    Dsp,
+    ReplayGain,
+    Volume,
+    Dither,
+    Fades,
+    BitPerfect,
+};
+
 struct PlaybackOutputInfo
 {
     AudioFormat format;
@@ -146,6 +159,7 @@ struct PlaybackOutputInfo
     double volume{1.0};
     int bufferLengthMs{0};
     ReplayGainOutputInfo replayGain;
+    PcmPathState pcmPath{PcmPathState::Unavailable};
 
     bool operator==(const PlaybackOutputInfo&) const = default;
 };

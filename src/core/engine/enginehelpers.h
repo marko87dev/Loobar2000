@@ -22,6 +22,7 @@
 #include "fycore_export.h"
 
 #include "core/engine/audioformat.h"
+#include "core/engine/enginedefs.h"
 
 #include <limits>
 
@@ -47,6 +48,8 @@ FYCORE_EXPORT uint64_t relativeTrackPositionMs(uint64_t streamPosMs, uint64_t st
 FYCORE_EXPORT bool shouldEmitTrackEndOnce(Track& lastEndedTrack, const Track& currentTrack);
 //! Infer a default channel layout when positions are missing but channel count is known.
 FYCORE_EXPORT AudioFormat normaliseChannelLayout(const AudioFormat& format);
+FYCORE_EXPORT Engine::PcmPathState classifyPcmPath(const AudioFormat& source, const Engine::PlaybackOutputInfo& output,
+                                                   bool exactTransport, bool dither, bool fades);
 //! Add two unsigned timeline values without overflow.
 [[nodiscard]] constexpr uint64_t saturatingAdd(uint64_t lhs, uint64_t rhs) noexcept
 {

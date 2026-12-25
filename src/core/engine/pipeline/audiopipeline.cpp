@@ -19,6 +19,8 @@
 
 #include "audiopipeline.h"
 
+#include <QVariant>
+
 #include "audioanalysisbus.h"
 #include "chunktimelineassembler.h"
 #include "dsp/dspregistry.h"
@@ -1426,10 +1428,17 @@ AudioPipeline::RuntimeOutputInfo AudioPipeline::runtimeOutputInfo() const
 {
     return onAudioThread([](const AudioPipeline& pipeline) {
         RuntimeOutputInfo info;
-        info.format       = pipeline.m_renderer.outputFormat();
         info.bufferFrames = pipeline.m_outputUnit.bufferFrames();
-        if(pipeline.m_outputUnit.output()) {
-            info.device = pipeline.m_outputUnit.output()->device();
+        info.inputFormat  = pipeline.m_renderer.inputFormat();
+        info.dither       = pipeline.m_ditherEnabled;
+        info.fading       = pipeline.m_outputFader.isFading();
+        if(const auto* output = pipeline.m_outputUnit.output()) {
+            info.device = output->device();
+            if(output->initialised() && pipeline.m_outputUnit.isOutputInitialized()) {
+                info.format = pipeline.m_renderer.outputFormat();
+                info.exactPcmTransport
+                    = output->format() == info.format && output->property(ExactPcmTransportProperty).toBool();
+            }
         }
         return info;
     });
