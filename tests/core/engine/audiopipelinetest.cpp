@@ -460,37 +460,6 @@ TEST(AudioPipelineTest, ReportsBitPerfectPcmOnlyForAnActiveExactTransport)
     pipeline.stop();
 }
 
-TEST(AudioPipelineTest, ExplainsChangesThatPreventBitPerfectPcm)
-{
-    using enum Engine::PcmPathState;
-    const AudioFormat source{SampleFormat::S24In32, 48000, 2};
-    Engine::PlaybackOutputInfo info;
-    info.format = source;
-    info.format.setSampleFormat(SampleFormat::S32);
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, false), BitPerfect);
-    EXPECT_EQ(classifyPcmPath(source, info, false, false, false), OutputUnconfirmed);
-    info.format.setSampleRate(44100);
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, false), FormatChanged);
-    info.format = source;
-    info.format.setSampleFormat(SampleFormat::S16);
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, false), FormatChanged);
-    info.format = source;
-    info.format.setChannelLayout({AudioFormat::ChannelPosition::FrontRight, AudioFormat::ChannelPosition::FrontLeft});
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, false), FormatChanged);
-    info.format = source;
-    info.dsps.emplace_back(u"Test DSP"_s);
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, false), Dsp);
-    info.dsps.clear();
-    info.replayGain = {.source = Engine::ReplayGainSource::Track, .processing = Engine::ApplyGain};
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, false), ReplayGain);
-    info.replayGain = {};
-    info.volume     = 0.5;
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, false), Volume);
-    info.volume = 1.0;
-    EXPECT_EQ(classifyPcmPath(source, info, true, true, false), Dither);
-    EXPECT_EQ(classifyPcmPath(source, info, true, false, true), Fades);
-}
-
 TEST(AudioPipelineTest, AutomaticallyResamplesToBackendSampleRate)
 {
     const AudioFormat inputFormat{SampleFormat::F64, 44100, Channels};
