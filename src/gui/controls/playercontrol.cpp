@@ -118,14 +118,13 @@ void PlayerControl::setProminent()
 void PlayerControl::updateProminentButtonPalette() const
 {
     const auto colours = palette();
-    const auto style
-        = u"QToolButton { border-radius: 20px; background: %1; }"
-          u"QToolButton:hover { border: 1px solid %2; }"
-          u"QToolButton:focus { border: 2px solid %2; }"
-          u"QToolButton:disabled { background: %3; }"_s
-              .arg(colours.color(QPalette::Active, QPalette::Highlight).name(QColor::HexArgb),
-                   colours.color(QPalette::Active, QPalette::HighlightedText).name(QColor::HexArgb),
-                   colours.color(QPalette::Disabled, QPalette::Mid).name(QColor::HexArgb));
+    const auto style   = u"QToolButton { border-radius: 20px; background: %1; }"
+                         u"QToolButton:hover { border: 1px solid %2; }"
+                         u"QToolButton:focus { border: 2px solid %2; }"
+                         u"QToolButton:disabled { background: %3; }"_s.arg(
+                             colours.color(QPalette::Active, QPalette::Highlight).name(QColor::HexArgb),
+                             colours.color(QPalette::Active, QPalette::HighlightedText).name(QColor::HexArgb),
+                             colours.color(QPalette::Disabled, QPalette::Mid).name(QColor::HexArgb));
     if(m_playPause->styleSheet() != style) {
         m_playPause->setStyleSheet(style);
     }

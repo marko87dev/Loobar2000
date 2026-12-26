@@ -2,15 +2,20 @@ name: Clang-format check
 
 on:
   push:
-    branches-ignore:
-      - update-translations
-    paths-ignore:
-      - '*.md'
-      - 'data/translations/**'
+    branches: [main, master]
+    paths:
+      - 'src/**'
+      - 'include/**'
+      - 'tests/**'
+      - '.clang-format'
+      - '.github/workflows/clang-format-check.yml'
   pull_request:
-    paths-ignore:
-      - '*.md'
-      - 'data/translations/**'
+    paths:
+      - 'src/**'
+      - 'include/**'
+      - 'tests/**'
+      - '.clang-format'
+      - '.github/workflows/clang-format-check.yml'
 
 jobs:
   formatting-check:

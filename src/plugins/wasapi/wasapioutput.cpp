@@ -698,8 +698,9 @@ OutputDevices WasapiOutput::getAllDevices(bool /*isCurrentOutput*/)
         if(supportsExclusiveMode(device.Get())) {
             devices.emplace_back(deviceId + u"|exclusive"_s,
                                  wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "%1 (Exclusive)")).arg(name));
-            devices.emplace_back(deviceId + u"|exclusive-exact"_s,
-                                 wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "%1 (Exclusive, exact format)")).arg(name));
+            devices.emplace_back(
+                deviceId + u"|exclusive-exact"_s,
+                wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "%1 (Exclusive, exact format)")).arg(name));
         }
     }
 
@@ -1041,8 +1042,10 @@ bool WasapiOutput::initAudioClient()
     bool push{false};
     if(m_exclusiveMode) {
         if(!findExclusiveFormat(parseDeviceSelection(m_deviceSelection).exact)) {
-            return handleError(AUDCLNT_E_UNSUPPORTED_FORMAT,
-                               wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "The device does not support the requested format in exclusive mode.")));
+            return handleError(
+                AUDCLNT_E_UNSUPPORTED_FORMAT,
+                wasapiText(QT_TRANSLATE_NOOP("WasapiOutput",
+                                             "The device does not support the requested format in exclusive mode.")));
         }
 
         const FySettings settings;
@@ -1117,9 +1120,10 @@ bool WasapiOutput::initAudioClient()
         initResult   = initialiseAligned(true);
     }
     if(FAILED(initResult)) {
-        const auto description = m_exclusiveMode
-            ? wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Failed to open the device in exclusive mode"))
-            : u"Failed to initialise audio client"_s;
+        const auto description
+            = m_exclusiveMode
+                ? wasapiText(QT_TRANSLATE_NOOP("WasapiOutput", "Failed to open the device in exclusive mode"))
+                : u"Failed to initialise audio client"_s;
         return handleError(initResult, description);
     }
 

@@ -511,14 +511,9 @@ void WindowsAudioPlugin::shutdown()
 std::vector<std::pair<QString, OutputCreator>> WindowsAudioPlugin::outputs() const
 {
     return {
-        {u"Windows ASIO"_s,
-         [runtime = m_runtime] {
-             return std::make_unique<DirectOutput>(runtime, paASIO);
-         }},
+        {u"Windows ASIO"_s, [runtime = m_runtime] { return std::make_unique<DirectOutput>(runtime, paASIO); }},
         {u"Windows Kernel Streaming"_s,
-         [runtime = m_runtime] {
-             return std::make_unique<DirectOutput>(runtime, paWDMKS);
-         }},
+         [runtime = m_runtime] { return std::make_unique<DirectOutput>(runtime, paWDMKS); }},
     };
 }
 } // namespace Fooyin::WindowsAudio

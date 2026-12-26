@@ -26,7 +26,7 @@ int checkExclusiveHardware(Fooyin::OutputPlugin& plugin, const QString& device)
 {
     const auto selection = device + QStringLiteral("|exclusive");
     const Fooyin::AudioFormat format{Fooyin::SampleFormat::S16, 48000, 2};
-    auto first = plugin.creator()();
+    auto first         = plugin.creator()();
     const auto devices = first->getAllDevices(false);
     if(std::ranges::none_of(devices, [&selection](const auto& entry) { return entry.name == selection; })) {
         qCritical().noquote() << "Exclusive entry missing for" << selection;
@@ -128,7 +128,9 @@ int main(int argc, char** argv)
         if(const int result = checkExclusiveHardware(*plugin, app.arguments().at(2)); result != 0) {
             return result;
         }
-        return app.arguments().size() == 4 ? checkLoopbackHardware(*plugin, app.arguments().at(2), app.arguments().at(3)) : 0;
+        return app.arguments().size() == 4
+                 ? checkLoopbackHardware(*plugin, app.arguments().at(2), app.arguments().at(3))
+                 : 0;
     }
 
     const auto capturePath = directory.filePath(QStringLiteral("capture.raw"));
@@ -143,9 +145,9 @@ pcm.default { type null })"};
     qputenv("ALSA_CONFIG_PATH", QFile::encodeName(configuration.fileName()));
 
     QPluginLoader library{app.arguments().at(1)};
-    auto* instance = library.instance();
+    auto* instance     = library.instance();
     const auto* plugin = qobject_cast<Fooyin::OutputPlugin*>(instance);
-    const auto* gui = qobject_cast<Fooyin::PluginConfigGuiPlugin*>(instance);
+    const auto* gui    = qobject_cast<Fooyin::PluginConfigGuiPlugin*>(instance);
     if(!plugin || !gui) {
         qCritical().noquote() << library.errorString();
         return 4;
@@ -195,14 +197,14 @@ pcm.default { type null })"};
     if(!dialog) {
         return 9;
     }
-    auto* sampleRate = dialog->findChild<QSpinBox*>(QStringLiteral("alsaSampleRate"));
-    auto* channels = dialog->findChild<QSpinBox*>(QStringLiteral("alsaChannels"));
-    auto* buffer = dialog->findChild<QSpinBox*>(QStringLiteral("alsaBufferLength"));
-    auto* period = dialog->findChild<QSpinBox*>(QStringLiteral("alsaPeriodLength"));
+    auto* sampleRate      = dialog->findChild<QSpinBox*>(QStringLiteral("alsaSampleRate"));
+    auto* channels        = dialog->findChild<QSpinBox*>(QStringLiteral("alsaChannels"));
+    auto* buffer          = dialog->findChild<QSpinBox*>(QStringLiteral("alsaBufferLength"));
+    auto* period          = dialog->findChild<QSpinBox*>(QStringLiteral("alsaPeriodLength"));
     auto* allowResampling = dialog->findChild<QCheckBox*>(QStringLiteral("alsaAllowResampling"));
-    auto* exact = dialog->findChild<QCheckBox*>(QStringLiteral("alsaExact"));
-    auto* probe = dialog->findChild<QPushButton*>(QStringLiteral("alsaProbe"));
-    auto* capabilities = dialog->findChild<QPlainTextEdit*>(QStringLiteral("alsaCapabilities"));
+    auto* exact           = dialog->findChild<QCheckBox*>(QStringLiteral("alsaExact"));
+    auto* probe           = dialog->findChild<QPushButton*>(QStringLiteral("alsaProbe"));
+    auto* capabilities    = dialog->findChild<QPlainTextEdit*>(QStringLiteral("alsaCapabilities"));
     if(!sampleRate || !channels || !buffer || !period || !allowResampling || !exact || !probe || !capabilities) {
         return 10;
     }

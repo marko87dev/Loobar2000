@@ -387,8 +387,8 @@ void ThemePresetSelector::deletePreset()
 
 void ThemePresetSelector::importPreset()
 {
-    const auto path = QFileDialog::getOpenFileName(this, tr("Import Preset"), {}, tr("loobar2000 Theme (*.fyt)"), nullptr,
-                                                   QFileDialog::DontResolveSymlinks);
+    const auto path = QFileDialog::getOpenFileName(this, tr("Import Preset"), {}, tr("loobar2000 Theme (*.fyt)"),
+                                                   nullptr, QFileDialog::DontResolveSymlinks);
     if(path.isEmpty()) {
         return;
     }
@@ -425,8 +425,8 @@ void ThemePresetSelector::exportPreset()
 
     auto preset{m_current};
     preset.name = selected ? selected->name : tr("Custom preset");
-    auto path   = QFileDialog::getSaveFileName(this, tr("Export Preset"), preset.name + u".fyt"_s,
-                                               tr("loobar2000 Theme (*.fyt)"), nullptr, QFileDialog::DontResolveSymlinks);
+    auto path = QFileDialog::getSaveFileName(this, tr("Export Preset"), preset.name + u".fyt"_s,
+                                             tr("loobar2000 Theme (*.fyt)"), nullptr, QFileDialog::DontResolveSymlinks);
     if(path.isEmpty()) {
         return;
     }
@@ -886,7 +886,8 @@ void GuiColoursPageWidget::updateColourOptionState() const
     m_colourHint->setVisible(!enabled);
 
     const bool supportsAppearance = styleName.compare("fooyin"_L1, Qt::CaseInsensitive) == 0;
-    const auto appearanceTooltip = supportsAppearance ? QString{} : tr("Select loobar2000 above to use appearance presets");
+    const auto appearanceTooltip
+        = supportsAppearance ? QString{} : tr("Select loobar2000 above to use appearance presets");
     m_themeDetails->setTabEnabled(2, supportsAppearance);
     m_themeDetails->setTabToolTip(2, appearanceTooltip);
     m_editAppearance->setEnabled(supportsAppearance);
@@ -1075,8 +1076,8 @@ void GuiColoursPageWidget::newTheme()
 
 void GuiColoursPageWidget::importTheme()
 {
-    const QString path = QFileDialog::getOpenFileName(this, tr("Open Theme"), {}, tr("loobar2000 Theme (*.fyt)"), nullptr,
-                                                      QFileDialog::DontResolveSymlinks);
+    const QString path = QFileDialog::getOpenFileName(this, tr("Open Theme"), {}, tr("loobar2000 Theme (*.fyt)"),
+                                                      nullptr, QFileDialog::DontResolveSymlinks);
     if(path.isEmpty()) {
         return;
     }
@@ -1104,8 +1105,9 @@ void GuiColoursPageWidget::exportTheme()
         theme.name = tr("Custom theme");
     }
 
-    QString path = QFileDialog::getSaveFileName(this, tr("Save Theme"), theme.name + u".fyt"_s,
-                                                tr("loobar2000 Theme (*.fyt)"), nullptr, QFileDialog::DontResolveSymlinks);
+    QString path
+        = QFileDialog::getSaveFileName(this, tr("Save Theme"), theme.name + u".fyt"_s, tr("loobar2000 Theme (*.fyt)"),
+                                       nullptr, QFileDialog::DontResolveSymlinks);
     if(path.isEmpty()) {
         return;
     }

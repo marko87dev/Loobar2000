@@ -132,7 +132,9 @@ TEST_F(M3uParserTest, ReadsFoobarSubsongSelectionsInOrder)
     ASSERT_TRUE(buffer.seek(0));
 
     PlaylistParser::ReadPlaylistEntry readEntry;
-    readEntry.readTrack = [](const Track& track) { return track; };
+    readEntry.readTrack = [](const Track& track) {
+        return track;
+    };
     const auto tracks = m_parser->readPlaylist(&buffer, filepath, dir, readEntry, false);
 
     ASSERT_EQ(5, tracks.size());
@@ -153,9 +155,11 @@ TEST_F(M3uParserTest, IgnoresMalformedOrOversizedFoobarSubsongSelections)
     ASSERT_TRUE(buffer.open(QIODevice::ReadOnly));
 
     PlaylistParser::ReadPlaylistEntry readEntry;
-    readEntry.readTrack = [](const Track& track) { return track; };
-    const auto tracks = m_parser->readPlaylist(&buffer, u"/playlists/test.m3u"_s, QDir{u"/playlists"_s},
-                                               readEntry, false);
+    readEntry.readTrack = [](const Track& track) {
+        return track;
+    };
+    const auto tracks
+        = m_parser->readPlaylist(&buffer, u"/playlists/test.m3u"_s, QDir{u"/playlists"_s}, readEntry, false);
 
     ASSERT_EQ(2, tracks.size());
     EXPECT_EQ(0, tracks.at(0).subsong());

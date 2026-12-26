@@ -22,7 +22,7 @@ using namespace Qt::StringLiterals;
 
 namespace Fooyin {
 namespace {
-constexpr char DspId[] = "loobar2000.bs2b";
+constexpr char DspId[]         = "loobar2000.bs2b";
 constexpr qint32 PresetVersion = 1;
 
 struct Level
@@ -67,9 +67,8 @@ std::optional<Level> decode(const QByteArray& data)
     qint32 version{};
     Level level{};
     stream >> version >> level.cutoff >> level.feed;
-    if(stream.status() != QDataStream::Ok || !stream.atEnd() || version != PresetVersion
-       || level.cutoff < BS2B_MINFCUT || level.cutoff > BS2B_MAXFCUT
-       || level.feed < BS2B_MINFEED || level.feed > BS2B_MAXFEED) {
+    if(stream.status() != QDataStream::Ok || !stream.atEnd() || version != PresetVersion || level.cutoff < BS2B_MINFCUT
+       || level.cutoff > BS2B_MAXFCUT || level.feed < BS2B_MINFEED || level.feed > BS2B_MAXFEED) {
         return {};
     }
     return level;
@@ -263,7 +262,8 @@ public:
 
 std::vector<DspNode::Entry> Bs2bPlugin::dspCreators() const
 {
-    return {{.id = QString::fromLatin1(DspId), .name = dspName(), .factory = [] { return std::make_unique<Bs2bDsp>(); }}};
+    return {
+        {.id = QString::fromLatin1(DspId), .name = dspName(), .factory = [] { return std::make_unique<Bs2bDsp>(); }}};
 }
 
 std::vector<std::unique_ptr<DspSettingsProvider>> Bs2bPlugin::settingsProviders() const

@@ -74,7 +74,8 @@ void writeSample(std::byte* dst, SampleFormat format, double normalized)
             break;
         }
         case SampleFormat::S24In32: {
-            const auto value = quantiseToSigned<int32_t>(normalized, 8388608.0, int32_t{-8388608}, int32_t{8388607}) * 256;
+            const auto value
+                = quantiseToSigned<int32_t>(normalized, 8388608.0, int32_t{-8388608}, int32_t{8388607}) * 256;
             std::memcpy(dst, &value, sizeof(value));
             break;
         }

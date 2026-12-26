@@ -58,23 +58,21 @@ QString copyright()
                "<br/>"
                "You should have received a copy of the GNU General Public License along with this program. If "
                "not, see %3")
-        .arg(QCoreApplication::applicationName(),
-                      R"(<a href="https://github.com/fooyin/fooyin">Fooyin</a>.)"_L1,
-                      R"(<a href="http://www.gnu.org/licenses">http://www.gnu.org/licenses</a>.)"_L1);
+        .arg(QCoreApplication::applicationName(), R"(<a href="https://github.com/fooyin/fooyin">Fooyin</a>.)"_L1,
+             R"(<a href="http://www.gnu.org/licenses">http://www.gnu.org/licenses</a>.)"_L1);
 }
 
 QString qtVersion()
 {
     return QCoreApplication::translate("AboutDialog", "Based on Qt %1 (%2, %3)")
-        .arg(QString::fromLatin1(QT_VERSION_STR), compilerVersion(),
-                                            QSysInfo::buildCpuArchitecture());
+        .arg(QString::fromLatin1(QT_VERSION_STR), compilerVersion(), QSysInfo::buildCpuArchitecture());
 }
 
 QString description()
 {
     const auto version = QCoreApplication::translate("AboutDialog", "Version: %1");
-    return u"<h3>%1</h3>%2<br/>%3<br/><br/>"_s.arg(
-        QCoreApplication::applicationName(), version.arg(QCoreApplication::applicationVersion()), qtVersion());
+    return u"<h3>%1</h3>%2<br/>%3<br/><br/>"_s.arg(QCoreApplication::applicationName(),
+                                                   version.arg(QCoreApplication::applicationVersion()), qtVersion());
 }
 } // namespace
 

@@ -18,9 +18,9 @@ on:
         required: false
         type: string
         default: ''
+  workflow_dispatch:
   push:
-    branches-ignore:
-      - update-translations
+    branches: [main, master]
     paths-ignore:
       - '*.md'
       - 'data/translations/**'
@@ -39,6 +39,7 @@ permissions:
 jobs:
   linux:
     name: Build Linux
+    if: github.repository == 'fooyin/fooyin' || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/build-linux.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
@@ -46,6 +47,7 @@ jobs:
 
   freebsd:
     name: Build FreeBSD
+    if: github.repository == 'fooyin/fooyin' || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/build-freebsd.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
@@ -53,6 +55,7 @@ jobs:
 
   windows:
     name: Build Windows
+    if: github.repository == 'fooyin/fooyin' || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/build-windows.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
@@ -61,6 +64,7 @@ jobs:
 
   macos:
     name: Build macOS
+    if: github.repository == 'fooyin/fooyin' || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/build-macos.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
@@ -68,6 +72,7 @@ jobs:
 
   flatpak:
     name: Build Flatpak
+    if: github.repository == 'fooyin/fooyin' || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/build-flatpak.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}
@@ -75,6 +80,7 @@ jobs:
 
   appimage:
     name: Build AppImage
+    if: github.repository == 'fooyin/fooyin' || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/build-appimage.yml
     with:
       version_suffix: ${{ inputs.version_suffix || '' }}

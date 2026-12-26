@@ -134,7 +134,8 @@ RunServicesPageWidget::RunServicesPageWidget(SettingsManager* settings)
             messageBox.setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
             messageBox.setText(
                 tr("<p>The Flatpak sandbox cannot directly launch applications installed on the host. "
-                   "To allow loobar2000 to launch host applications, add <code>org.freedesktop.Flatpak</code> to loobar2000’s "
+                   "To allow loobar2000 to launch host applications, add <code>org.freedesktop.Flatpak</code> to "
+                   "loobar2000’s "
                    "Session Bus ‘talk’ permissions in Flatseal, or run:</p>"
                    "<pre>flatpak override --user --talk-name=org.freedesktop.Flatpak io.github.loobar2000</pre>"
                    "<p>Then prefix each service command with <code>flatpak-spawn --host</code>. For example:</p>"

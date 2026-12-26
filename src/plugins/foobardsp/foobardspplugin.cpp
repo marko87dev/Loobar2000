@@ -36,13 +36,13 @@ using namespace Qt::StringLiterals;
 
 namespace Fooyin {
 namespace {
-constexpr char Id[] = "loobar2000.foobar2000.dsp";
+constexpr char Id[]            = "loobar2000.foobar2000.dsp";
 constexpr int StartupTimeoutMs = 3000;
-constexpr int BlockTimeoutMs = 100;
-constexpr int MaxFrames = 4096;
-constexpr int MaxNameBytes = 4096;
-constexpr int MaxEntry = 65535;
-constexpr int MaxPresetBytes = 64 * 1024;
+constexpr int BlockTimeoutMs   = 100;
+constexpr int MaxFrames        = 4096;
+constexpr int MaxNameBytes     = 4096;
+constexpr int MaxEntry         = 65535;
+constexpr int MaxPresetBytes   = 64 * 1024;
 
 QString displayName()
 {
@@ -71,13 +71,14 @@ std::optional<Settings> readSettings(const QByteArray& data)
     if(!json.isObject()) {
         return {};
     }
-    const auto object = json.object();
-    const auto file = object.value(u"file"_s).toString();
-    const int entry = object.value(u"entry"_s).toInt(-1);
+    const auto object  = json.object();
+    const auto file    = object.value(u"file"_s).toString();
+    const int entry    = object.value(u"entry"_s).toInt(-1);
     const auto encoded = object.value(u"preset"_s).toString().toLatin1();
     if(entry < 0 || entry > MaxEntry
-       || (!file.isEmpty() && (QFileInfo{file}.fileName() != file || file.contains(u':') || file.contains(u'\\')
-                               || !file.endsWith(u".dll"_s, Qt::CaseInsensitive)))
+       || (!file.isEmpty()
+           && (QFileInfo{file}.fileName() != file || file.contains(u':') || file.contains(u'\\')
+               || !file.endsWith(u".dll"_s, Qt::CaseInsensitive)))
        || encoded.size() > MaxPresetBytes * 2) {
         return {};
     }
@@ -132,8 +133,8 @@ public:
         appendWord(hello, 1);
         appendWord(hello, 2);
         QDeadlineTimer deadline{StartupTimeoutMs};
-        if(!send(hello, deadline) || read(4, deadline) != "VOK "
-           || readWord(deadline) != 1 || readWord(deadline) != 2 || !readString(deadline)) {
+        if(!send(hello, deadline) || read(4, deadline) != "VOK " || readWord(deadline) != 1 || readWord(deadline) != 2
+           || !readString(deadline)) {
             return false;
         }
 
@@ -239,8 +240,7 @@ private:
         while(data.size() < size) {
             data += m_process.read(size - data.size());
             if(data.size() < size
-               && (deadline.hasExpired()
-                   || !m_process.waitForReadyRead(static_cast<int>(deadline.remainingTime())))) {
+               && (deadline.hasExpired() || !m_process.waitForReadyRead(static_cast<int>(deadline.remainingTime())))) {
                 return {};
             }
         }
@@ -297,7 +297,7 @@ public:
     void prepare(const AudioFormat& format) override
     {
         m_worker.reset();
-        m_channels = format.channelCount();
+        m_channels          = format.channelCount();
         const auto settings = readSettings(m_preset);
         if(!settings || settings->file.isEmpty() || !format.isValid() || m_channels < 1 || m_channels > 2
            || format.channelLayout() != AudioFormat::defaultChannelLayoutForChannelCount(m_channels)) {
@@ -368,10 +368,11 @@ public:
         : DspSettingsDialog{parent}
         , m_component{new QComboBox{this}}
         , m_entry{new QSpinBox{this}}
-        , m_configure{new QPushButton{
-              QCoreApplication::translate("FoobarDsp", "Configure DSP"), this}}
+        , m_configure{new QPushButton{QCoreApplication::translate("FoobarDsp", "Configure DSP"), this}}
     {
-        const auto translate = [](const char* text) { return QCoreApplication::translate("FoobarDsp", text); };
+        const auto translate = [](const char* text) {
+            return QCoreApplication::translate("FoobarDsp", text);
+        };
         const auto directory = componentDirectory();
         m_component->addItem(translate(QT_TRANSLATE_NOOP("FoobarDsp", "No component")), QString{});
         for(const QString& file : directory.entryList({u"*.dll"_s}, QDir::Files, QDir::Name)) {
@@ -384,7 +385,8 @@ public:
         contentLayout()->addLayout(form);
 
         auto* label = new QLabel{
-            translate(QT_TRANSLATE_NOOP("FoobarDsp", "Copy trusted Windows x64 DSP DLLs to this folder, then reopen this dialog.")),
+            translate(QT_TRANSLATE_NOOP("FoobarDsp",
+                                        "Copy trusted Windows x64 DSP DLLs to this folder, then reopen this dialog.")),
             this};
         label->setWordWrap(true);
         contentLayout()->addWidget(label);
@@ -422,8 +424,8 @@ public:
     QByteArray saveSettings() const override
     {
         return QJsonDocument{QJsonObject{{u"file"_s, m_component->currentData().toString()},
-                                        {u"entry"_s, m_entry->value()},
-                                        {u"preset"_s, QString::fromLatin1(m_preset.toBase64())}}}
+                                         {u"entry"_s, m_entry->value()},
+                                         {u"preset"_s, QString::fromLatin1(m_preset.toBase64())}}}
             .toJson(QJsonDocument::Compact);
     }
 
@@ -439,7 +441,7 @@ private:
     {
         const Settings settings{m_component->currentData().toString(), m_entry->value(), m_preset};
         const auto path = componentPath(settings.file);
-        auto worker = std::make_unique<Worker>();
+        auto worker     = std::make_unique<Worker>();
         if(path.isEmpty() || !worker->start(path, 44100, 2, settings)) {
             showConfigurationError();
             return;
@@ -502,8 +504,9 @@ public:
 
 std::vector<DspNode::Entry> FoobarDspPlugin::dspCreators() const
 {
-    return {{.id = QString::fromLatin1(Id), .name = displayName(),
-             .factory = [] { return std::make_unique<FoobarDsp>(); }}};
+    return {{.id = QString::fromLatin1(Id), .name = displayName(), .factory = [] {
+                 return std::make_unique<FoobarDsp>();
+             }}};
 }
 
 std::vector<std::unique_ptr<DspSettingsProvider>> FoobarDspPlugin::settingsProviders() const

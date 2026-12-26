@@ -163,7 +163,8 @@ DockWidgetAppearanceEditor::DockWidgetAppearanceEditor(AppearancePropertyModel* 
         borderOpacity->suffix = tr(" %");
         if(frame) {
             page->addHint(new HintLabel(
-                tr("The frame applies to floating dock widgets when loobar2000 draws their window decorations."), page));
+                tr("The frame applies to floating dock widgets when loobar2000 draws their window decorations."),
+                page));
         }
     }
 

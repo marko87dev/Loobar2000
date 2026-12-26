@@ -47,16 +47,16 @@ AlsaDeviceSettings readAlsaDeviceSettings(const FySettings& settings, const QStr
 {
     const auto group = deviceGroup(device);
     return {
-        .bufferLength = std::clamp(settings.value(group + u"BufferLength"_s,
-                                                 settings.value(BufferLengthSetting, DefaultBufferLength)).toInt(),
-                                   1, MaxDurationMs),
-        .periodLength = std::clamp(settings.value(group + u"PeriodLength"_s,
-                                                 settings.value(PeriodLengthSetting, DefaultPeriodLength)).toInt(),
-                                   1, MaxDurationMs),
-        .sampleRate = std::max(0, settings.value(group + u"SampleRate"_s, 0).toInt()),
-        .channels = std::clamp(settings.value(group + u"Channels"_s, 0).toInt(), 0, AudioFormat::MaxChannels),
+        .bufferLength = std::clamp(
+            settings.value(group + u"BufferLength"_s, settings.value(BufferLengthSetting, DefaultBufferLength)).toInt(),
+            1, MaxDurationMs),
+        .periodLength = std::clamp(
+            settings.value(group + u"PeriodLength"_s, settings.value(PeriodLengthSetting, DefaultPeriodLength)).toInt(),
+            1, MaxDurationMs),
+        .sampleRate      = std::max(0, settings.value(group + u"SampleRate"_s, 0).toInt()),
+        .channels        = std::clamp(settings.value(group + u"Channels"_s, 0).toInt(), 0, AudioFormat::MaxChannels),
         .allowResampling = settings.value(group + u"AllowResampling"_s, true).toBool(),
-        .exact = settings.value(group + u"Exact"_s, false).toBool(),
+        .exact           = settings.value(group + u"Exact"_s, false).toBool(),
     };
 }
 
@@ -139,7 +139,7 @@ AlsaSettings::AlsaSettings(QWidget* parent)
     layout->addWidget(buttons, row, 0, 1, 2, Qt::AlignBottom);
 
     const auto selectedOutput = m_settings.value(u"Engine/AudioOutput"_s).toString();
-    auto preferred = selectedOutput.startsWith(u"ALSA|"_s) ? selectedOutput.mid(5) : u"default"_s;
+    auto preferred            = selectedOutput.startsWith(u"ALSA|"_s) ? selectedOutput.mid(5) : u"default"_s;
     if(preferred.endsWith(Alsa::ExclusiveSuffix)) {
         preferred.chop(Alsa::ExclusiveSuffix.size());
     }
@@ -158,7 +158,7 @@ void AlsaSettings::accept()
 {
     rememberDevice();
     for(auto edit = m_edits.cbegin(); edit != m_edits.cend(); ++edit) {
-        const auto group = deviceGroup(edit.key());
+        const auto group   = deviceGroup(edit.key());
         const auto& device = edit.value();
         m_settings.setValue(group + u"BufferLength"_s, device.bufferLength);
         m_settings.setValue(group + u"PeriodLength"_s, device.periodLength);
@@ -176,12 +176,12 @@ void AlsaSettings::rememberDevice()
         return;
     }
     const AlsaDeviceSettings config{
-        .bufferLength = m_bufferLength->value(),
-        .periodLength = m_periodLength->value(),
-        .sampleRate = m_sampleRate->value(),
-        .channels = m_channels->value(),
+        .bufferLength    = m_bufferLength->value(),
+        .periodLength    = m_periodLength->value(),
+        .sampleRate      = m_sampleRate->value(),
+        .channels        = m_channels->value(),
         .allowResampling = m_allowResampling->isChecked(),
-        .exact = m_exact->isChecked(),
+        .exact           = m_exact->isChecked(),
     };
     if(config == readAlsaDeviceSettings(m_settings, m_device)) {
         m_edits.remove(m_device);
@@ -193,7 +193,7 @@ void AlsaSettings::rememberDevice()
 
 void AlsaSettings::loadDevice(const QString& device)
 {
-    m_device = device;
+    m_device          = device;
     const auto config = m_edits.value(device, readAlsaDeviceSettings(m_settings, device));
     m_bufferLength->setValue(config.bufferLength);
     m_periodLength->setValue(config.periodLength);
@@ -206,7 +206,7 @@ void AlsaSettings::loadDevice(const QString& device)
 
 void AlsaSettings::probeDevice()
 {
-    m_capabilities->setPlainText(Alsa::AlsaOutput::probeDevice(
-        m_device, m_sampleRate->value(), m_channels->value(), m_exact->isChecked(), m_allowResampling->isChecked()));
+    m_capabilities->setPlainText(Alsa::AlsaOutput::probeDevice(m_device, m_sampleRate->value(), m_channels->value(),
+                                                               m_exact->isChecked(), m_allowResampling->isChecked()));
 }
 } // namespace Fooyin

@@ -104,7 +104,6 @@ bool shouldAutomaticallyDither(SampleFormat input, SampleFormat output)
 
     const AudioFormat inputFormat{input, 1, 1};
     const AudioFormat outputFormat{output, 1, 1};
-    return inputFormat.isValid() && outputFormat.isValid()
-        && outputFormat.bitdepth() < inputFormat.bitdepth();
+    return inputFormat.isValid() && outputFormat.isValid() && outputFormat.bitdepth() < inputFormat.bitdepth();
 }
 } // namespace Fooyin::Audio

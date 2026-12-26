@@ -19,7 +19,7 @@ bool sameSample(double actual, double expected)
 {
     return std::abs(actual - expected) < 1e-12;
 }
-}
+} // namespace
 
 int main(int argc, char** argv)
 {
@@ -30,18 +30,18 @@ int main(int argc, char** argv)
     }
 
     QPluginLoader library{arguments.at(1)};
-    auto* instance = library.instance();
+    auto* instance     = library.instance();
     const auto* plugin = qobject_cast<Fooyin::DspPlugin*>(instance);
-    const auto* gui = qobject_cast<Fooyin::DspGuiPlugin*>(instance);
+    const auto* gui    = qobject_cast<Fooyin::DspGuiPlugin*>(instance);
     if(!plugin || !gui) {
         qCritical().noquote() << library.errorString();
         return 2;
     }
 
-    auto dsp = plugin->dspCreators().at(0).factory();
+    auto dsp             = plugin->dspCreators().at(0).factory();
     const auto providers = gui->settingsProviders();
-    auto dialog = std::unique_ptr<Fooyin::DspSettingsDialog>{providers.at(0)->createSettingsWidget(nullptr)};
-    auto* presets = dialog->findChild<QComboBox*>();
+    auto dialog          = std::unique_ptr<Fooyin::DspSettingsDialog>{providers.at(0)->createSettingsWidget(nullptr)};
+    auto* presets        = dialog->findChild<QComboBox*>();
     if(!presets || dsp->id() != providers.at(0)->id()) {
         return 3;
     }

@@ -163,7 +163,7 @@ void PlaybackDock::updateOutputFormat()
     const auto format = m_player->playbackOutputInfo().format;
     m_format->setVisible(m_track.isValid() && format.isValid());
     if(format.isValid()) {
-        const auto rate = locale().toString(format.sampleRate() / 1000.0, 'g', 6);
+        const auto rate         = locale().toString(format.sampleRate() / 1000.0, 'g', 6);
         const auto sampleFormat = format.sampleFormat();
         const auto bitDepth     = sampleFormat == SampleFormat::S24In32 ? 24 : format.bitsPerSample();
         const bool floating     = sampleFormat == SampleFormat::F32 || sampleFormat == SampleFormat::F64;

@@ -99,7 +99,7 @@ void PresetRegistry::loadDefaults()
     studio.track.rowHeight   = 29;
     studio.track.text.script = preset.track.text.script;
     studio.columnLayout      = PlaylistColumnLayout{
-             .columns = {{8, Qt::AlignHCenter}, {1}, {2}, {5}, {9}, {7, Qt::AlignRight}},
+        .columns = {{8, Qt::AlignHCenter}, {1}, {2}, {5}, {9}, {7, Qt::AlignRight}},
     };
     addDefaultItem(studio);
 }

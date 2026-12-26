@@ -1930,7 +1930,7 @@ void GuiApplication::setStyle()
         style = QStyleFactory::create(m_settings->value<Settings::Gui::Internal::SystemStyle>());
     }
 
-    const auto styleName = Gui::styleName(style);
+    const auto styleName     = Gui::styleName(style);
     const bool nightFallback = style && m_settings->value<Settings::Gui::DarkMode>()
                             && !Gui::styleSupportsCustomPalette(styleName) && !Gui::styleSupportsDarkMode(styleName);
     if(builtIn || nightFallback) {

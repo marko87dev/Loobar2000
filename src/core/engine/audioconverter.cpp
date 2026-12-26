@@ -279,8 +279,8 @@ int32_t convertDoubleToS32(double inSample)
 int32_t quantiseS24(double sample)
 {
     constexpr double scale = 8388608.0;
-    constexpr int32_t min = -8388608;
-    constexpr int32_t max = 8388607;
+    constexpr int32_t min  = -8388608;
+    constexpr int32_t max  = 8388607;
     if(std::isnan(sample)) {
         return 0;
     }

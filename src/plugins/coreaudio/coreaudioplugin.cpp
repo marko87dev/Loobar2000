@@ -24,17 +24,17 @@ using namespace std::chrono_literals;
 using namespace Qt::StringLiterals;
 using Fooyin::SampleFormat;
 
-constexpr AudioObjectPropertyAddress property(AudioObjectPropertySelector selector,
-                                              AudioObjectPropertyScope scope = kAudioObjectPropertyScopeGlobal)
+constexpr AudioObjectPropertyAddress propertyAddress(AudioObjectPropertySelector selector,
+                                                     AudioObjectPropertyScope scope = kAudioObjectPropertyScopeGlobal)
 {
     return {selector, scope, kAudioObjectPropertyElementMain};
 }
 
-constexpr auto HogMode        = property(kAudioDevicePropertyHogMode);
-constexpr auto NominalRate    = property(kAudioDevicePropertyNominalSampleRate);
-constexpr auto OutputStreams  = property(kAudioDevicePropertyStreams, kAudioDevicePropertyScopeOutput);
-constexpr auto PhysicalFormat = property(kAudioStreamPropertyPhysicalFormat);
-constexpr auto VirtualFormat  = property(kAudioStreamPropertyVirtualFormat);
+constexpr auto HogMode        = propertyAddress(kAudioDevicePropertyHogMode);
+constexpr auto NominalRate    = propertyAddress(kAudioDevicePropertyNominalSampleRate);
+constexpr auto OutputStreams  = propertyAddress(kAudioDevicePropertyStreams, kAudioDevicePropertyScopeOutput);
+constexpr auto PhysicalFormat = propertyAddress(kAudioStreamPropertyPhysicalFormat);
+constexpr auto VirtualFormat  = propertyAddress(kAudioStreamPropertyVirtualFormat);
 
 template <typename T>
 std::optional<T> readProperty(AudioObjectID object, const AudioObjectPropertyAddress& address)
@@ -65,7 +65,7 @@ std::optional<AudioStreamID> outputStream(AudioDeviceID device)
 
 QString readString(AudioObjectID object, AudioObjectPropertySelector selector)
 {
-    const auto value = readProperty<CFStringRef>(object, property(selector));
+    const auto value = readProperty<CFStringRef>(object, propertyAddress(selector));
     if(!value || !*value) {
         return {};
     }
@@ -79,7 +79,7 @@ QString readString(AudioObjectID object, AudioObjectPropertySelector selector)
 
 std::vector<AudioDeviceID> devices()
 {
-    constexpr auto address = property(kAudioHardwarePropertyDevices);
+    constexpr auto address = propertyAddress(kAudioHardwarePropertyDevices);
     UInt32 size{};
     if(AudioObjectGetPropertyDataSize(kAudioObjectSystemObject, &address, 0, nullptr, &size) != noErr || !size) {
         return {};
@@ -357,15 +357,16 @@ bool CoreAudioOutput::init(const Fooyin::AudioFormat& format)
         }
     }
 
-    const auto period = readProperty<UInt32>(m_device, property(kAudioDevicePropertyBufferFrameSize));
+    const auto period = readProperty<UInt32>(m_device, propertyAddress(kAudioDevicePropertyBufferFrameSize));
     if(!period || *period == 0 || *period > 65536) {
         return fail(outputText(QT_TRANSLATE_NOOP("CoreAudioOutput", "Core Audio returned an unusable buffer size.")));
     }
     constexpr auto scope = kAudioObjectPropertyScopeOutput;
-    m_latencyFrames = *period + readProperty<UInt32>(m_device, property(kAudioDevicePropertyLatency, scope)).value_or(0)
-                    + readProperty<UInt32>(m_stream, property(kAudioStreamPropertyLatency)).value_or(0);
-    m_bufferFrames = std::max(static_cast<int>(*period) * 2, format.framesForDuration(100));
-    m_format       = format;
+    m_latencyFrames = *period
+                    + readProperty<UInt32>(m_device, propertyAddress(kAudioDevicePropertyLatency, scope)).value_or(0)
+                    + readProperty<UInt32>(m_stream, propertyAddress(kAudioStreamPropertyLatency)).value_or(0);
+    m_bufferFrames  = std::max(static_cast<int>(*period) * 2, format.framesForDuration(100));
+    m_format        = format;
     m_format.setSampleFormat(sampleFormat);
     m_streamFormat = *physical;
     m_io           = std::make_unique<IoContext>(m_bufferFrames, physical->mBytesPerFrame, physical->mChannelsPerFrame);

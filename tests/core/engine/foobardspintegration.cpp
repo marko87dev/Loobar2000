@@ -19,7 +19,7 @@ int main(int argc, char** argv)
 {
     const QCoreApplication app{argc, argv};
     const auto arguments = app.arguments();
-    const bool utility = arguments.size() == 4 && arguments.at(3) == QStringLiteral("utility132");
+    const bool utility   = arguments.size() == 4 && arguments.at(3) == QStringLiteral("utility132");
     if(arguments.size() != 3 && !utility) {
         return 1;
     }
@@ -32,8 +32,7 @@ int main(int argc, char** argv)
     qputenv("XDG_CONFIG_HOME", QFile::encodeName(profile.path()));
     const QDir directory{profile.filePath(QStringLiteral("foobar-dsp-components"))};
     const auto file = QFileInfo{arguments.at(2)}.fileName();
-    if(!QDir{}.mkpath(directory.absolutePath())
-       || !QFile::copy(arguments.at(2), directory.filePath(file))) {
+    if(!QDir{}.mkpath(directory.absolutePath()) || !QFile::copy(arguments.at(2), directory.filePath(file))) {
         return 3;
     }
 
@@ -53,8 +52,8 @@ int main(int argc, char** argv)
     if(utility) {
         // Utility DSP Array 1.3.2 exposes Gain / Scale at index 6.
         // Its default preset is an eight-byte little-endian double after the owner GUID.
-        const auto halfGain = QByteArray::fromHex("9ca916178e5ef04f825027c928be959a000000000000e03f");
-        gain[QStringLiteral("entry")] = 6;
+        const auto halfGain            = QByteArray::fromHex("9ca916178e5ef04f825027c928be959a000000000000e03f");
+        gain[QStringLiteral("entry")]  = 6;
         gain[QStringLiteral("preset")] = QString::fromLatin1(halfGain.toBase64());
     }
 

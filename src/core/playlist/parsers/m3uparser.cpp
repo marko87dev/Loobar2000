@@ -40,8 +40,8 @@ Q_LOGGING_CATEGORY(M3U, "fy.m3u")
 
 using namespace Qt::StringLiterals;
 
-constexpr auto HlsProbeBytes = 32 * 1024;
-constexpr auto SubsongPrefix = "#foo-subsongs:"_L1;
+constexpr auto HlsProbeBytes      = 32 * 1024;
+constexpr auto SubsongPrefix      = "#foo-subsongs:"_L1;
 constexpr int MaxSubsongsPerEntry = 4096;
 
 namespace Fooyin {
@@ -278,7 +278,7 @@ TrackList M3uParser::readPlaylist(QIODevice* device, const QString& filepath, co
         else if(!line.isEmpty()) {
             QString path{Utils::resolveEntryPath(filepath, line, dir)};
 
-            const int subsong = Utils::takeSubsongSuffix(path);
+            const int subsong            = Utils::takeSubsongSuffix(path);
             const auto requestedSubsongs = std::exchange(pendingSubsongs, {});
             if(isCuePath(path)) {
                 const auto cueTracks = readCuePlaylist(path, readEntry, skipNotFound);
@@ -346,7 +346,7 @@ void M3uParser::savePlaylist(QIODevice* device, const QString& extension, const 
             bool allHaveTrackNumbers{true};
             const auto collectIndex = [&indices, &allHaveTrackNumbers](const Track& cueTrack) {
                 bool ok{false};
-                const int number = cueTrack.trackNumber().toInt(&ok);
+                const int number    = cueTrack.trackNumber().toInt(&ok);
                 allHaveTrackNumbers = allHaveTrackNumbers && ok && number > 0;
                 indices.push_back(QString::number(number));
             };

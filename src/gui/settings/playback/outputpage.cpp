@@ -160,10 +160,12 @@ OutputPageWidget::OutputPageWidget(EngineController* engine, PlayerController* p
         }
 
         const auto sampleFormat = info.format.sampleFormat();
-        const bool floating = sampleFormat == SampleFormat::F32 || sampleFormat == SampleFormat::F64;
-        QString summary = (floating ? tr("%L1 Hz · %2-bit float · %3 channels")
-                                    : tr("%L1 Hz · %2-bit PCM · %3 channels"))
-                              .arg(info.format.sampleRate()).arg(info.format.bitdepth()).arg(info.format.channelCount());
+        const bool floating     = sampleFormat == SampleFormat::F32 || sampleFormat == SampleFormat::F64;
+        QString summary
+            = (floating ? tr("%L1 Hz · %2-bit float · %3 channels") : tr("%L1 Hz · %2-bit PCM · %3 channels"))
+                  .arg(info.format.sampleRate())
+                  .arg(info.format.bitdepth())
+                  .arg(info.format.channelCount());
         if(!info.device.isEmpty()) {
             summary += u"\n"_s + info.device;
         }
@@ -377,7 +379,8 @@ void OutputPageWidget::setupDevices(const QString& output)
     }
 
     const QString currentDevice = currentOutput.size() > 1 && currentOutput.first() == output
-                                    ? currentOutput.sliced(1).join(u"|"_s) : QString{};
+                                    ? currentOutput.sliced(1).join(u"|"_s)
+                                    : QString{};
     const auto outputDevices    = m_engine->getOutputDevices(output);
 
     for(const auto& [name, desc] : outputDevices) {
@@ -403,10 +406,9 @@ void OutputPageWidget::syncCurrentOutput()
     setupDevices(m_outputBox->currentText());
 
     const int bitDepthSetting = m_settings->value<Settings::Core::OutputBitDepth>();
-    const bool ditherSetting
-        = (bitDepthSetting == static_cast<int>(SampleFormat::S16)
-           || bitDepthSetting == static_cast<int>(SampleFormat::S24In32))
-       && m_settings->value<Settings::Core::OutputDither>();
+    const bool ditherSetting  = (bitDepthSetting == static_cast<int>(SampleFormat::S16)
+                                 || bitDepthSetting == static_cast<int>(SampleFormat::S24In32))
+                             && m_settings->value<Settings::Core::OutputDither>();
 
     int bitDepthIndex{-1};
     const int bitDepthItemCount = m_bitDepthBox->count();

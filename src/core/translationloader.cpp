@@ -38,7 +38,7 @@ TranslationLoader::TranslationLoader(QObject* parent)
 void TranslationLoader::initialiseTranslations(const QString& customLanguage)
 {
     const auto requestedLocale = customLanguage.isEmpty() ? QLocale::system() : QLocale{customLanguage};
-    const bool french = requestedLocale.language() == QLocale::French;
+    const bool french          = requestedLocale.language() == QLocale::French;
     if(!customLanguage.isEmpty()) {
         QLocale::setDefault(french ? requestedLocale : QLocale{QLocale::English});
     }

@@ -186,8 +186,8 @@ bool OutputDevicesModel::setData(const QModelIndex& index, const QVariant& value
                 return changed;
             }
             if(role == DitherRole) {
-                const bool dither = (row.bitDepth == SampleFormat::S16 || row.bitDepth == SampleFormat::S24In32)
-                    && value.toBool();
+                const bool dither
+                    = (row.bitDepth == SampleFormat::S16 || row.bitDepth == SampleFormat::S24In32) && value.toBool();
                 if(row.dither == dither) {
                     return false;
                 }

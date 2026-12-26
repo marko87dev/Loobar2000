@@ -66,8 +66,8 @@ QString installErrorText(PluginInstaller::InstallError error)
             return QCoreApplication::translate("Fooyin::PluginPageWidget",
                                                "No recognised loobar2000 plugin was found in the installation files.");
         case InstallError::IncompatibleApi:
-            return QCoreApplication::translate("Fooyin::PluginPageWidget",
-                                               "This plugin uses an incompatible version of the loobar2000 plugin API.");
+            return QCoreApplication::translate(
+                "Fooyin::PluginPageWidget", "This plugin uses an incompatible version of the loobar2000 plugin API.");
         case InstallError::InvalidMetadata:
             return QCoreApplication::translate("Fooyin::PluginPageWidget",
                                                "The plugin has an invalid identifier or is missing its version.");

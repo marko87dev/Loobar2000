@@ -335,10 +335,13 @@ void Widgets::registerWidgets()
     provider->setSubMenus(u"PlayerControls"_s, {tr("Controls")});
     provider->setAppearanceComponents(u"PlayerControls"_s, Component::ToolButton);
 
-    provider->registerWidget(u"PlaybackDock"_s, [this]() {
-        return new PlaybackDock(m_gui->actionManager(), m_core->playerController(), m_coverProvider,
-                                m_outputProfileManager, m_settings, m_window);
-    }, tr("Playback Dock"));
+    provider->registerWidget(
+        u"PlaybackDock"_s,
+        [this]() {
+            return new PlaybackDock(m_gui->actionManager(), m_core->playerController(), m_coverProvider,
+                                    m_outputProfileManager, m_settings, m_window);
+        },
+        tr("Playback Dock"));
     provider->setSubMenus(u"PlaybackDock"_s, {tr("Controls")});
     provider->setLimit(u"PlaybackDock"_s, 1);
 

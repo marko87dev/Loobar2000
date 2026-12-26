@@ -104,8 +104,9 @@ void InhibitorDbus::inhibitScreenSaver()
         }
     }
 
-    const auto pendingCall = m_screenSaverInterface->asyncCall("Inhibit"_L1, "loobar2000"_L1, tr("loobar2000 is running"));
-    auto* watcher          = new QDBusPendingCallWatcher(pendingCall, this);
+    const auto pendingCall
+        = m_screenSaverInterface->asyncCall("Inhibit"_L1, "loobar2000"_L1, tr("loobar2000 is running"));
+    auto* watcher = new QDBusPendingCallWatcher(pendingCall, this);
     QObject::connect(watcher, &QDBusPendingCallWatcher::finished, this,
                      &InhibitorDbus::onScreenSaverInhibitCallFinished);
 }
@@ -198,7 +199,7 @@ void InhibitorDbus::startInhibitSleep(InhibitionType type)
             break;
         case Interface::GnomeSessionManager: {
             static constexpr auto XWindowId = 0U;
-            args                            = {"io.github.loobar2000"_L1, XWindowId, tr("loobar2000 is running"), flags};
+            args = {"io.github.loobar2000"_L1, XWindowId, tr("loobar2000 is running"), flags};
             break;
         }
         case Interface::FreedesktopPower:

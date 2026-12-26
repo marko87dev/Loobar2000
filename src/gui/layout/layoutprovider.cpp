@@ -622,8 +622,8 @@ FyLayout LayoutProvider::importLayout(const QString& path)
 
 void LayoutProvider::importLayout(QWidget* parent)
 {
-    const QString layoutFile = QFileDialog::getOpenFileName(parent, tr("Open Layout"), {}, tr("loobar2000 Layout (*.fyl)"),
-                                                            nullptr, QFileDialog::DontResolveSymlinks);
+    const QString layoutFile = QFileDialog::getOpenFileName(
+        parent, tr("Open Layout"), {}, tr("loobar2000 Layout (*.fyl)"), nullptr, QFileDialog::DontResolveSymlinks);
 
     if(layoutFile.isEmpty()) {
         return;

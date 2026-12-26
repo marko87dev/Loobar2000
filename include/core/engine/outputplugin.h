@@ -42,7 +42,7 @@ public:
 class MultipleOutputPlugin
 {
 public:
-    virtual ~MultipleOutputPlugin() = default;
+    virtual ~MultipleOutputPlugin()                                                      = default;
     [[nodiscard]] virtual std::vector<std::pair<QString, OutputCreator>> outputs() const = 0;
 };
 } // namespace Fooyin

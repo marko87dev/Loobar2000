@@ -99,11 +99,10 @@ void FreedesktopNotificationBackend::sendNotification(const NotificationRequest&
 
     const uint32_t replacesId = m_notificationExpiryTimer.isActive() ? m_lastNotificationId : 0;
 
-    auto* watcher
-        = new QDBusPendingCallWatcher(m_notifications->Notify(QApplication::applicationDisplayName(), replacesId,
-                                                              QApplication::desktopFileName(), request.title,
-                                                              request.body, actions, hints, request.timeoutMs),
-                                      this);
+    auto* watcher = new QDBusPendingCallWatcher(
+        m_notifications->Notify(QApplication::applicationDisplayName(), replacesId, QApplication::desktopFileName(),
+                                request.title, request.body, actions, hints, request.timeoutMs),
+        this);
     QObject::connect(watcher, &QDBusPendingCallWatcher::finished, this,
                      &FreedesktopNotificationBackend::notificationCallFinished);
 
