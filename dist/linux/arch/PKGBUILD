@@ -1,6 +1,6 @@
 # Maintainer: marko8787dev
 pkgname=loobar2000
-pkgver=0.2
+pkgver=0.3
 pkgrel=1
 pkgdesc='Customisable Hi-Fi music player'
 arch=('x86_64')
@@ -23,7 +23,7 @@ optdepends=(
 )
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('9f115318c34a75232b240010d32d01f1b131f70a16ec6913518fe0f2dee1d39a')
+sha256sums=('de5d90224c67eb104e40784b9827ea63f0013ed89c3a2043eea05cff02d6a93c')
 
 build() {
   cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja \
