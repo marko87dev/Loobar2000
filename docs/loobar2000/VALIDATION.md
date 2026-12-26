@@ -125,6 +125,14 @@ Les paquets x86-64 compilés passent 924 tests sous Windows et 986 sous Ubuntu. 
 
 La capture `build/artifacts/windows-contour/contour-apercu.png` montre le lecteur avec le thème Contour sombre et une bibliothèque de démonstration. La campagne utilise un profil isolé pour vérifier que Studio, Ember et Contour restent sélectionnables et qu’un réglage de panneau est restauré après un changement de disposition.
 
+## Livraison 0.3
+
+La [release 0.3](https://github.com/marko87dev/Loobar2000/releases/tag/v0.3) introduit Contour et conserve les dispositions existantes. Les paquets sont dans `build/artifacts/windows-v0.3`, `build/artifacts/linux-v0.3` et `build/artifacts/arch-v0.3`.
+
+- **Windows x86-64**. 924 tests réussis, dont la vérification exacte de `loobar2000 --version`. Le profil d’essai démarre dans Studio, affiche Contour avec une bibliothèque de démonstration et restaure le réglage de la file après un aller-retour par Ember.
+- **Linux x86-64**. 986 tests réussis sous Ubuntu 24.04. Le DEB a été installé et a renvoyé la version 0.3. L’AppImage a démarré sous Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed.
+- **Arch Linux x86-64**. La recette utilise l’archive `loobar2000-0.3.tar.gz` de la révision `640213cb4dfd36e1e9a95ed7f0d68942decf3243`. Le `PKGBUILD` est distribué séparément. Le paquet `0.3-1` a passé 986 tests, puis a été installé et lancé en français et en anglais dans deux conteneurs Arch, avec JACK2 et PipeWire-JACK.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.
