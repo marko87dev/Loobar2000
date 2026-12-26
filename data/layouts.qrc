@@ -7,5 +7,6 @@
         <file alias="layouts/04-obsidian.fyl">layouts/obsidian.fyl</file>
         <file alias="layouts/05-ember.fyl">layouts/ember.fyl</file>
         <file alias="layouts/06-gallery.fyl">layouts/gallery.fyl</file>
+        <file alias="layouts/07-contour.fyl">layouts/contour.fyl</file>
     </qresource>
 </RCC>

@@ -2010,8 +2010,15 @@ void GuiApplication::applyTheme()
         m_settings->set<Settings::Gui::Internal::SystemFont>(systemFont);
 
         auto currTheme = m_settings->value<Settings::Gui::CustomTheme>().value<FyTheme>();
-        if(!currTheme.isValid() && m_layoutProvider->currentLayout().name() == u"Studio") {
-            currTheme = ThemeRegistry::studioTheme(QApplication::palette().color(QPalette::Window).lightness() < 128);
+        if(!currTheme.isValid()) {
+            const auto layoutName = m_layoutProvider->currentLayout().name();
+            const bool dark       = QApplication::palette().color(QPalette::Window).lightness() < 128;
+            if(layoutName == u"Studio") {
+                currTheme = ThemeRegistry::studioTheme(dark);
+            }
+            else if(layoutName == u"Contour") {
+                currTheme = ThemeRegistry::contourTheme(dark);
+            }
         }
         if(currTheme.fonts.contains(QString{})) {
             QApplication::setFont(currTheme.fonts.value(QString{}));

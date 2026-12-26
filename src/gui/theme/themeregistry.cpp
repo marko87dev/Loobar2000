@@ -374,6 +374,8 @@ void ThemeRegistry::loadDefaults()
                               .placeholderText   = 0x7f849c}));
     addDefaultItem(studioTheme(true));
     addDefaultItem(studioTheme(false));
+    addDefaultItem(contourTheme(true));
+    addDefaultItem(contourTheme(false));
 }
 
 FyTheme ThemeRegistry::studioTheme(bool dark)
@@ -394,5 +396,25 @@ FyTheme ThemeRegistry::studioTheme(bool dark)
                       .highlight = 0x2e7061, .disabledHighlight = 0xc7d8d6, .highlightedText = 0xffffff,
                       .link = 0x216d59, .linkVisited = 0x655383, .alternateBase = 0xf3f7fa,
                       .toolTipBase = 0xfafcfd, .toolTipText = 0x202d39, .placeholderText = 0x536879});
+}
+
+FyTheme ThemeRegistry::contourTheme(bool dark)
+{
+    if(dark) {
+        return makeTheme(tr("Contour Dark"), 120, 13,
+                         {.windowText = 0xf1edf5, .disabledText = 0xaaa0b2, .button = 0x302937,
+                          .light = 0x564762, .midlight = 0x41354a, .dark = 0x17141c, .mid = 0x45394f,
+                          .base = 0x27212e, .window = 0x1d1924, .shadow = 0x110e16,
+                          .highlight = 0x695582, .disabledHighlight = 0x3e344a, .highlightedText = 0xfffaff,
+                          .link = 0xdfbbff, .linkVisited = 0xffc7d7, .alternateBase = 0x2d2536,
+                          .toolTipBase = 0x352a3e, .toolTipText = 0xf1edf5, .placeholderText = 0xbbafc8});
+    }
+    return makeTheme(tr("Contour Light"), 121, 14,
+                     {.windowText = 0x2e2634, .disabledText = 0x74677d, .button = 0xe9e0ee,
+                      .light = 0xffffff, .midlight = 0xeee7f2, .dark = 0xa999b1, .mid = 0xcbbcd3,
+                      .base = 0xfdfaff, .window = 0xf0e9f4, .shadow = 0x87768c,
+                      .highlight = 0x694e85, .disabledHighlight = 0xdcd0e5, .highlightedText = 0xffffff,
+                      .link = 0x674186, .linkVisited = 0x934368, .alternateBase = 0xf4edf7,
+                      .toolTipBase = 0xfdfaff, .toolTipText = 0x2e2634, .placeholderText = 0x6e5c79});
 }
 } // namespace Fooyin

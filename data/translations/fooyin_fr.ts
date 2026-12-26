@@ -37595,5 +37595,7 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <name>Fooyin::ThemeRegistry</name>
     <message><source>Studio Dark</source><translation>Studio sombre</translation></message>
     <message><source>Studio Light</source><translation>Studio clair</translation></message>
+    <message><source>Contour Dark</source><translation>Contour sombre</translation></message>
+    <message><source>Contour Light</source><translation>Contour clair</translation></message>
 </context>
 </TS>

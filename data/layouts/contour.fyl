@@ -1,0 +1,98 @@
+{
+    "Name": "Contour",
+    "Widgets": [
+        {
+            "SplitterVertical": {
+                "Spacing": 6,
+                "Sizes": [600, 94, 24],
+                "Locked": [false, true, true],
+                "Widgets": [
+                    {
+                        "SplitterHorizontal": {
+                            "Spacing": 10,
+                            "Sizes": [188, 704, 270],
+                            "Locked": [true, false, true],
+                            "Widgets": [
+                                {
+                                    "SplitterVertical": {
+                                        "Spacing": 8,
+                                        "Sizes": [342, 244],
+                                        "Widgets": [
+                                            { "LibraryTree": {} },
+                                            { "PlaylistOrganiser": {} }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "SplitterVertical": {
+                                        "Spacing": 7,
+                                        "Sizes": [34, 336, 230],
+                                        "Locked": [true, false, false],
+                                        "Widgets": [
+                                            { "SearchBar": {} },
+                                            {
+                                                "LibraryFilter": {
+                                                    "Group": "Contour",
+                                                    "Columns": "3|1",
+                                                    "Display": 1,
+                                                    "Captions": 1,
+                                                    "IconWidth": 130,
+                                                    "IconHeight": 130,
+                                                    "IconHorizontalGap": 12,
+                                                    "IconVerticalGap": 12,
+                                                    "ArtworkCornerRadius": 8,
+                                                    "DoubleClickAction": 10,
+                                                    "ExpandGroups": true,
+                                                    "PlaylistEnabled": false,
+                                                    "ShowHeader": true,
+                                                    "ShowSummary": false
+                                                }
+                                            },
+                                            {
+                                                "PlaylistTabs": {
+                                                    "Widgets": [
+                                                        {
+                                                            "Playlist": {
+                                                                "Preset": 100,
+                                                                "CustomColumns": false,
+                                                                "ShowHeader": true,
+                                                                "AlternatingRows": true
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "SplitterVertical": {
+                                        "Spacing": 8,
+                                        "Sizes": [272, 314],
+                                        "Widgets": [
+                                            { "ArtworkPanel": { "TrackPreference": 0, "FadeCoverChanges": true } },
+                                            {
+                                                "PlaybackQueue": {
+                                                    "DisplayMode": 1,
+                                                    "DisplayScript": "%title%$crlf()%artist%<right>%duration%",
+                                                    "ShowCurrent": true,
+                                                    "ShowIcon": true,
+                                                    "IconWidth": 38,
+                                                    "IconHeight": 38,
+                                                    "ArtworkCornerRadius": 8,
+                                                    "ShowHeader": true
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    { "PlaybackDock": {} },
+                    { "StatusBar": {} }
+                ]
+            }
+        }
+    ]
+}

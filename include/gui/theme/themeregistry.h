@@ -45,6 +45,7 @@ public:
 
     static QFont defaultFont(const QString& className, const QFont& systemFont);
     [[nodiscard]] static FyTheme studioTheme(bool dark);
+    [[nodiscard]] static FyTheme contourTheme(bool dark);
     [[nodiscard]] QFont resolveFont(const QString& className, const FyTheme& theme, const QFont& systemFont) const;
 
 protected:
