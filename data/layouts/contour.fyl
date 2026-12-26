@@ -18,7 +18,7 @@
                                         "Spacing": 8,
                                         "Sizes": [342, 244],
                                         "Widgets": [
-                                            { "LibraryTree": {} },
+                                            { "LibraryTree": { "ShowHeader": false } },
                                             { "PlaylistOrganiser": {} }
                                         ]
                                     }
