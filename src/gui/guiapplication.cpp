@@ -927,9 +927,6 @@ void GuiApplication::setupConnections()
 
     QObject::connect(m_layoutProvider.get(), &LayoutProvider::requestChangeLayout, m_editableLayout.get(),
                      &EditableLayout::changeLayout);
-    QObject::connect(m_layoutProvider.get(), &LayoutProvider::currentLayoutChanged, this, [this]() {
-        scheduleThemeUpdate();
-    });
     QObject::connect(m_editableLayout.get(), &EditableLayout::layoutChanged, m_searchController,
                      &SearchController::loadWidgets);
 
@@ -966,15 +963,7 @@ void GuiApplication::setupConnections()
             m_settings->refresh<Settings::Gui::IconTheme>();
         }
     });
-    m_settings->subscribe<Settings::Gui::DarkMode>(this, [this]() {
-        updateColourScheme();
-        scheduleThemeUpdate(true);
-        if(setIconTheme()) {
-            QPixmapCache::clear();
-            m_settings->refresh<Settings::Gui::IconTheme>();
-        }
-    });
-    m_settings->subscribe<Settings::Gui::Style>(this, [this]() {
+    const auto updateStyle = [this]() {
         setStyle();
         updateColourScheme();
         scheduleThemeUpdate(true);
@@ -982,7 +971,9 @@ void GuiApplication::setupConnections()
             QPixmapCache::clear();
             m_settings->refresh<Settings::Gui::IconTheme>();
         }
-    });
+    };
+    m_settings->subscribe<Settings::Gui::DarkMode>(this, updateStyle);
+    m_settings->subscribe<Settings::Gui::Style>(this, updateStyle);
 
     m_settings->subscribe<Settings::Gui::Internal::ImageAllocationLimit>(m_settings, &QImageReader::setAllocationLimit);
 
@@ -1933,9 +1924,17 @@ void GuiApplication::mute() const
 void GuiApplication::setStyle()
 {
     const auto currStyle = m_settings->value<Settings::Gui::Style>();
+    const bool builtIn   = currStyle.compare("fooyin"_L1, Qt::CaseInsensitive) == 0;
+    QStyle* style        = builtIn ? nullptr : QStyleFactory::create(currStyle);
+    if(!builtIn && !style) {
+        style = QStyleFactory::create(m_settings->value<Settings::Gui::Internal::SystemStyle>());
+    }
 
-    QStyle* style{nullptr};
-    if(currStyle.compare("fooyin"_L1, Qt::CaseInsensitive) == 0) {
+    const auto styleName = Gui::styleName(style);
+    const bool nightFallback = style && m_settings->value<Settings::Gui::DarkMode>()
+                            && !Gui::styleSupportsCustomPalette(styleName) && !Gui::styleSupportsDarkMode(styleName);
+    if(builtIn || nightFallback) {
+        delete style;
         const auto theme      = m_settings->value<Settings::Gui::CustomTheme>().value<FyTheme>();
         const auto appearance = resolveThemeAppearance(theme.appearance);
         if(!appearance) {
@@ -1943,14 +1942,6 @@ void GuiApplication::setStyle()
         }
         style = new FooyinStyle(appearance.value_or(ThemeAppearance{}));
     }
-    else {
-        style = QStyleFactory::create(currStyle);
-    }
-
-    if(!style) {
-        style = QStyleFactory::create(m_settings->value<Settings::Gui::Internal::SystemStyle>());
-    }
-
     if(style) {
         if(Gui::styleName(style).compare("windows11"_L1, Qt::CaseInsensitive) == 0) {
             style = new NativeStyle(style);
@@ -1963,11 +1954,9 @@ void GuiApplication::setStyle()
 
 void GuiApplication::updateColourScheme() const
 {
-#ifdef Q_OS_WIN
-    const auto* style = QApplication::style();
-    const bool useDarkMode
-        = style && Gui::styleSupportsDarkMode(Gui::styleName(style)) && m_settings->value<Settings::Gui::DarkMode>();
-    QGuiApplication::styleHints()->setColorScheme(useDarkMode ? Qt::ColorScheme::Dark : Qt::ColorScheme::Unknown);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+    const bool night = m_settings->value<Settings::Gui::DarkMode>();
+    QGuiApplication::styleHints()->setColorScheme(night ? Qt::ColorScheme::Dark : Qt::ColorScheme::Unknown);
 #endif
 }
 
@@ -2009,16 +1998,10 @@ void GuiApplication::applyTheme()
         const auto systemFont = QApplication::font();
         m_settings->set<Settings::Gui::Internal::SystemFont>(systemFont);
 
-        auto currTheme = m_settings->value<Settings::Gui::CustomTheme>().value<FyTheme>();
-        if(!currTheme.isValid()) {
-            const auto layoutName = m_layoutProvider->currentLayout().name();
-            const bool dark       = QApplication::palette().color(QPalette::Window).lightness() < 128;
-            if(layoutName == u"Studio") {
-                currTheme = ThemeRegistry::studioTheme(dark);
-            }
-            else if(layoutName == u"Contour") {
-                currTheme = ThemeRegistry::contourTheme(dark);
-            }
+        auto currTheme   = m_settings->value<Settings::Gui::CustomTheme>().value<FyTheme>();
+        const bool night = m_settings->value<Settings::Gui::DarkMode>();
+        if(night) {
+            currTheme.colours = ThemeRegistry::studioTheme(true).colours;
         }
         if(currTheme.fonts.contains(QString{})) {
             QApplication::setFont(currTheme.fonts.value(QString{}));
@@ -2049,7 +2032,9 @@ void GuiApplication::applyTheme()
         }
 
         m_themePalette = newPalette;
-        newPalette     = m_artworkPaletteController->palette(m_themePalette);
+        if(!night) {
+            newPalette = m_artworkPaletteController->palette(m_themePalette);
+        }
         QApplication::setPalette(newPalette);
         QPixmapCache::clear();
 
@@ -2059,6 +2044,10 @@ void GuiApplication::applyTheme()
 
 void GuiApplication::updateArtworkPalette()
 {
+    if(m_settings->value<Settings::Gui::DarkMode>()) {
+        return;
+    }
+
     if(m_applyingTheme) {
         m_themeUpdatePending = true;
         return;

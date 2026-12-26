@@ -2,7 +2,7 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-loobar2000 0.3 is a customisable Hi-Fi player created by marko8787dev as a fork of Fooyin for Linux x86-64, Windows x86-64 and Apple Silicon macOS. Foobar2000 is the behavioural reference for migration and feature parity.
+loobar2000 0.4 is a customisable Hi-Fi player created by marko8787dev as a fork of Fooyin for Linux x86-64, Windows x86-64 and Apple Silicon macOS. Foobar2000 is the behavioural reference for migration and feature parity.
 
 [Downloads](https://github.com/marko87dev/Loobar2000/releases) · [Build instructions](BUILD.md) · [Project memory](MEMORY.MD) · [Parity matrix](docs/loobar2000/PARITE.md) · [Development plan](docs/loobar2000/PLAN.md)
 
@@ -49,6 +49,7 @@ loobar2000 0.3 is a customisable Hi-Fi player created by marko8787dev as a fork 
 ### Widgets, scripting, and customisation
 
 - Fully customisable interface from a blank canvas or preset layouts
+- Shared interface colours across the built-in layouts and a global **View → Night mode** toggle
 - Custom application style and component theme editor with artwork-derived colours
 - Lyrics search, editing, syncing, and display
 - FooScript for advanced formatting, display logic, queries, and autoplaylists

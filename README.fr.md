@@ -2,7 +2,7 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-loobar2000 0.3 est un lecteur Hi-Fi personnalisable créé par marko8787dev à partir de Fooyin. Il cible Linux x86-64, Windows x86-64 et macOS sur Apple Silicon. Foobar2000 sert de référence pour la migration et la parité fonctionnelle.
+loobar2000 0.4 est un lecteur Hi-Fi personnalisable créé par marko8787dev à partir de Fooyin. Il cible Linux x86-64, Windows x86-64 et macOS sur Apple Silicon. Foobar2000 sert de référence pour la migration et la parité fonctionnelle.
 
 [Téléchargements](https://github.com/marko87dev/Loobar2000/releases) · [Instructions de compilation](BUILD.md) · [Mémoire du projet](MEMORY.MD) · [Matrice de parité](docs/loobar2000/PARITE.md) · [Plan de développement](docs/loobar2000/PLAN.md)
 
@@ -49,6 +49,7 @@ loobar2000 0.3 est un lecteur Hi-Fi personnalisable créé par marko8787dev à p
 ### Widgets, scripts et personnalisation
 
 - Interface entièrement modifiable à partir d’une disposition vierge ou prédéfinie
+- Couleurs communes aux dispositions intégrées et mode nuit global accessible dans **Affichage → Mode nuit**
 - Style d’application personnalisable et éditeur de thème par composant, avec couleurs dérivées des pochettes
 - Recherche, édition, synchronisation et affichage des paroles
 - FooScript pour le formatage avancé, la logique d’affichage, les requêtes et les listes automatiques

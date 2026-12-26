@@ -12606,8 +12606,8 @@ Lorsque l&apos;œuvre est désactivée, l&apos;œuvre s&apos;harmonise avec chaq
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="524"/>
-        <source>Dark mode</source>
-        <translation>Mode sombre</translation>
+        <source>Night mode</source>
+        <translation>Mode nuit</translation>
     </message>
     <message>
         <location filename="../../src/gui/settings/guithemespage.cpp" line="527"/>
@@ -34172,6 +34172,10 @@ Inherited utilise la métrique de style par défaut.</translation>
 </context>
 <context>
     <name>Fooyin::ViewMenu</name>
+    <message>
+        <source>&amp;Night mode</source>
+        <translation>Mode &amp;nuit</translation>
+    </message>
     <message>
         <location filename="../../src/gui/menubar/viewmenu.cpp" line="49"/>
         <location filename="../../src/gui/menubar/viewmenu.cpp" line="129"/>

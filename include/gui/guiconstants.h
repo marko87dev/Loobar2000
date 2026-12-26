@@ -197,6 +197,7 @@ constexpr auto PlaybackQueue             = "View.PlaybackQueue";
 constexpr auto PlaylistManager           = "View.PlaylistManager";
 constexpr auto LibraryTree               = "View.LibraryTree";
 constexpr auto ShowNowPlaying            = "View.ShowNowPlaying";
+constexpr auto NightMode                 = "View.NightMode";
 constexpr auto ToggleMainWindow          = "View.ToggleMainWindow";
 constexpr auto FocusSearchBar            = "View.FocusSearchBar";
 constexpr auto QuickSearch               = "Library.QuickSearch";

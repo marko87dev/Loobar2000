@@ -24,6 +24,7 @@
 
 #include <gui/dsp/dspsettingsprovider.h>
 #include <gui/guiconstants.h>
+#include <gui/guisettings.h>
 #include <gui/iconloader.h>
 #include <utils/actions/actioncontainer.h>
 #include <utils/actions/actionmanager.h>
@@ -47,6 +48,16 @@ ViewMenu::ViewMenu(ActionManager* actionManager, SettingsManager* settings, QObj
     auto* viewMenu = m_actionManager->actionContainer(Constants::Menus::View);
 
     const QStringList viewCategory{tr("View")};
+
+    auto* nightMode = new QAction(tr("&Night mode"), this);
+    nightMode->setCheckable(true);
+    nightMode->setChecked(m_settings->value<Settings::Gui::DarkMode>());
+    auto* nightModeCmd = m_actionManager->registerAction(nightMode, Constants::Actions::NightMode);
+    nightModeCmd->setCategories(viewCategory);
+    viewMenu->addAction(nightModeCmd, Actions::Groups::One);
+    QObject::connect(nightMode, &QAction::triggered, this,
+                     [this](bool enabled) { m_settings->set<Settings::Gui::DarkMode>(enabled); });
+    m_settings->subscribe<Settings::Gui::DarkMode>(nightMode, &QAction::setChecked);
 
     auto* openQuickSetup = new QAction(tr("Quick &setup"), this);
     Gui::setThemeIcon(openQuickSetup, Constants::Icons::QuickSetup);

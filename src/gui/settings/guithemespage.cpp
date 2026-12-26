@@ -484,9 +484,7 @@ private:
     SettingsManager* m_settings;
 
     QComboBox* m_styles;
-#ifdef Q_OS_WIN
     QCheckBox* m_darkMode;
-#endif
     QComboBox* m_themes;
     QPushButton* m_newButton;
     QPushButton* m_saveButton;
@@ -520,9 +518,7 @@ GuiColoursPageWidget::GuiColoursPageWidget(ThemeRegistry* themeRegistry, Setting
     , m_themeRegistry{themeRegistry}
     , m_settings{settings}
     , m_styles{new QComboBox(this)}
-#ifdef Q_OS_WIN
-    , m_darkMode{new QCheckBox(tr("Dark mode"), this)}
-#endif
+    , m_darkMode{new QCheckBox(tr("Night mode"), this)}
     , m_themes{new QComboBox(this)}
     , m_newButton{new QPushButton(tr("Save as…"), this)}
     , m_saveButton{new QPushButton(tr("&Save"), this)}
@@ -577,9 +573,7 @@ GuiColoursPageWidget::GuiColoursPageWidget(ThemeRegistry* themeRegistry, Setting
         m_styles->setCurrentIndex(style.isEmpty() || index < 0 ? 0 : index);
         updateColourOptionState();
     });
-#ifdef Q_OS_WIN
     m_settings->subscribe<Settings::Gui::DarkMode>(m_darkMode, &QCheckBox::setChecked);
-#endif
 
     QObject::connect(m_editAppearance, &QPushButton::clicked, this, &GuiColoursPageWidget::editAppearance);
     QObject::connect(m_themePage, &GuiThemesPage::appearanceApplying, this, [this](const QJsonObject& appearance) {
@@ -610,9 +604,7 @@ GuiColoursPageWidget::GuiColoursPageWidget(ThemeRegistry* themeRegistry, Setting
     auto* selectorsLayout = new QGridLayout();
     selectorsLayout->addWidget(new QLabel(tr("Widget style") + u":"_s, this), 0, 0);
     selectorsLayout->addWidget(m_styles, 0, 1);
-#ifdef Q_OS_WIN
     selectorsLayout->addWidget(m_darkMode, 0, 2);
-#endif
     selectorsLayout->addWidget(new QLabel(tr("Theme") + u":"_s, this), 1, 0);
     selectorsLayout->addLayout(themesLayout, 1, 1, 1, 2);
     selectorsLayout->setColumnStretch(1, 1);
@@ -728,9 +720,7 @@ void GuiColoursPageWidget::load()
     const auto style     = m_settings->value<Settings::Gui::Style>();
     const int styleIndex = m_styles->findData(style, Qt::UserRole, Qt::MatchFixedString);
     m_styles->setCurrentIndex(style.isEmpty() || styleIndex < 0 ? 0 : styleIndex);
-#ifdef Q_OS_WIN
     m_darkMode->setChecked(m_settings->value<Settings::Gui::DarkMode>());
-#endif
 
     {
         const QSignalBlocker blocker{m_themes};
@@ -761,9 +751,7 @@ void GuiColoursPageWidget::load()
 void GuiColoursPageWidget::apply()
 {
     m_settings->set<Settings::Gui::Style>(m_styles->currentData().toString());
-#ifdef Q_OS_WIN
     m_settings->set<Settings::Gui::DarkMode>(m_darkMode->isChecked());
-#endif
 
     const FyTheme theme = currentTheme();
     m_updatingSetting   = true;
@@ -782,9 +770,7 @@ void GuiColoursPageWidget::apply()
 void GuiColoursPageWidget::reset()
 {
     m_settings->reset<Settings::Gui::Style>();
-#ifdef Q_OS_WIN
     m_settings->reset<Settings::Gui::DarkMode>();
-#endif
 
     m_updatingSetting = true;
     m_settings->reset<Settings::Gui::CustomTheme>();
@@ -892,12 +878,6 @@ void GuiColoursPageWidget::updateColourOptionState() const
 {
     const QString styleName = m_styles->currentIndex() == 0 ? m_settings->value<Settings::Gui::Internal::SystemStyle>()
                                                             : m_styles->currentData().toString();
-
-#ifdef Q_OS_WIN
-    const bool supportsDarkMode = Gui::styleSupportsDarkMode(styleName);
-    m_darkMode->setEnabled(supportsDarkMode);
-    m_darkMode->setToolTip(supportsDarkMode ? QString{} : tr("Dark mode is not supported by this style."));
-#endif
 
     const bool enabled    = Gui::styleSupportsCustomPalette(styleName);
     const QString tooltip = enabled ? QString{} : m_colourHint->text();
