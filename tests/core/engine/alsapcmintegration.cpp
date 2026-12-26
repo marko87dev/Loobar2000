@@ -15,6 +15,8 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 
+#include <alsa/asoundlib.h>
+
 #include <algorithm>
 #include <array>
 #include <limits>
@@ -50,12 +52,63 @@ int checkExclusiveHardware(Fooyin::OutputPlugin& plugin, const QString& device)
     second->uninit();
     return 0;
 }
+
+int checkLoopbackHardware(Fooyin::OutputPlugin& plugin, const QString& device, const QString& captureDevice)
+{
+    auto sibling = plugin.creator()();
+    sibling->setDevice(device + QStringLiteral(",2"));
+    const Fooyin::AudioFormat format{Fooyin::SampleFormat::S24In32, 96000, 2};
+    if(!sibling->init(format)) {
+        qCritical().noquote() << sibling->error();
+        return 22;
+    }
+
+    auto output = plugin.creator()();
+    output->setDevice(device + QStringLiteral(",0|exclusive"));
+    if(output->init(format) || !output->error().contains(QStringLiteral("already in use"))) {
+        qCritical().noquote() << output->error();
+        return 23;
+    }
+    sibling->uninit();
+    sibling->setDevice(device + QStringLiteral(",1"));
+    if(!sibling->init(format)) {
+        qCritical().noquote() << "Failed reservation kept an unrelated substream open:" << sibling->error();
+        return 24;
+    }
+    sibling->uninit();
+
+    snd_pcm_t* rawCapture;
+    if(snd_pcm_open(&rawCapture, captureDevice.toLocal8Bit().constData(), SND_PCM_STREAM_CAPTURE, 0) < 0) {
+        return 25;
+    }
+    const std::unique_ptr<snd_pcm_t, decltype(&snd_pcm_close)> capture{rawCapture, snd_pcm_close};
+    if(snd_pcm_set_params(capture.get(), SND_PCM_FORMAT_S32, SND_PCM_ACCESS_RW_INTERLEAVED, 2, 96000, 0, 100000) < 0
+       || snd_pcm_start(capture.get()) < 0) {
+        return 26;
+    }
+    const Fooyin::AudioFormat expected{Fooyin::SampleFormat::S32, 96000, 2};
+    if(!output->init(format) || output->format() != expected) {
+        qCritical().noquote() << "Expected 24-bit PCM in the device's 32-bit transport:" << output->error()
+                              << output->format().prettyFormat();
+        return 27;
+    }
+    if(sibling->init(format)) {
+        qCritical().noquote() << "Another application could open a reserved playback substream";
+        return 28;
+    }
+    output->uninit();
+    if(!sibling->init(format)) {
+        qCritical().noquote() << "A playback substream stayed reserved:" << sibling->error();
+        return 29;
+    }
+    return 0;
+}
 } // namespace
 
 int main(int argc, char** argv)
 {
     const QApplication app{argc, argv};
-    if(app.arguments().size() < 2 || app.arguments().size() > 3) {
+    if(app.arguments().size() < 2 || app.arguments().size() > 4) {
         return 1;
     }
     QTemporaryDir directory;
@@ -65,14 +118,17 @@ int main(int argc, char** argv)
     QStandardPaths::setTestModeEnabled(true);
     qputenv("XDG_CONFIG_HOME", QFile::encodeName(directory.path()));
 
-    if(app.arguments().size() == 3) {
+    if(app.arguments().size() >= 3) {
         QPluginLoader library{app.arguments().at(1)};
         auto* plugin = qobject_cast<Fooyin::OutputPlugin*>(library.instance());
         if(!plugin) {
             qCritical().noquote() << library.errorString();
             return 4;
         }
-        return checkExclusiveHardware(*plugin, app.arguments().at(2));
+        if(const int result = checkExclusiveHardware(*plugin, app.arguments().at(2)); result != 0) {
+            return result;
+        }
+        return app.arguments().size() == 4 ? checkLoopbackHardware(*plugin, app.arguments().at(2), app.arguments().at(3)) : 0;
     }
 
     const auto capturePath = directory.filePath(QStringLiteral("capture.raw"));

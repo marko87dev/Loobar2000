@@ -306,6 +306,7 @@ bool AlsaOutput::init(const AudioFormat& format)
     m_format = format;
 
     if(!initAlsa()) {
+        m_reservedSubstreams.clear();
         m_pcmHandle.reset();
         return false;
     }
@@ -630,12 +631,44 @@ QString AlsaOutput::probeDevice(const QString& device, int sampleRate, int chann
 
 void AlsaOutput::resetAlsa()
 {
+    m_reservedSubstreams.clear();
     if(m_pcmHandle) {
         m_pcmHandle.reset();
     }
     m_started         = false;
     m_reinitRequested = false;
     m_error.clear();
+}
+
+bool AlsaOutput::reservePlaybackSubstreams()
+{
+    snd_pcm_info_t* info;
+    snd_pcm_info_alloca(&info);
+    if(checkError(snd_pcm_info(m_pcmHandle.get(), info), "Failed to query playback substreams")) {
+        return false;
+    }
+
+    const auto card = snd_pcm_info_get_card(info);
+    const auto device = snd_pcm_info_get_device(info);
+    const auto playingSubstream = snd_pcm_info_get_subdevice(info);
+    const auto count = snd_pcm_info_get_subdevices_count(info);
+    for(unsigned int substream = 0; substream < count; ++substream) {
+        if(substream == playingSubstream) {
+            continue;
+        }
+        const auto address = u"hw:%1,%2,%3"_s.arg(card).arg(device).arg(substream).toLatin1();
+        snd_pcm_t* rawHandle;
+        const int error = snd_pcm_open(&rawHandle, address.constData(), SND_PCM_STREAM_PLAYBACK, pcmOpenFlags(true, false));
+        if(error == -EBUSY) {
+            m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device is already in use."));
+            return false;
+        }
+        if(checkError(error, "Failed to reserve playback substream")) {
+            return false;
+        }
+        m_reservedSubstreams.emplace_back(rawHandle);
+    }
+    return true;
 }
 
 bool AlsaOutput::initAlsa()
@@ -651,7 +684,7 @@ bool AlsaOutput::initAlsa()
         snd_pcm_t* rawHandle;
         err = snd_pcm_open(&rawHandle, m_pcmDevice.toLocal8Bit().constData(), SND_PCM_STREAM_PLAYBACK,
                            pcmOpenFlags(settings.exact, settings.allowResampling));
-        if(m_exclusive && err == -EBUSY) {
+        if(settings.exact && err == -EBUSY) {
             m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device is already in use."));
             return false;
         }
@@ -666,13 +699,8 @@ bool AlsaOutput::initAlsa()
         m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Exact mode requires a direct ALSA hardware device."));
         return false;
     }
-    if(m_exclusive) {
-        snd_pcm_info_t* info;
-        snd_pcm_info_alloca(&info);
-        if(snd_pcm_info(handle, info) < 0 || snd_pcm_info_get_subdevices_count(info) != 1) {
-            m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "Exclusive mode requires a single playback substream."));
-            return false;
-        }
+    if(m_exclusive && !reservePlaybackSubstreams()) {
+        return false;
     }
     if(settings.channels > 0 && m_format.channelCount() != settings.channels) {
         m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The DSP chain produces %1 channels. This device profile requires %2."))
@@ -714,6 +742,8 @@ bool AlsaOutput::initAlsa()
         m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device cannot use %1 channels.")).arg(channelCount);
         return false;
     }
+    const auto requestedFormat = findAlsaFormat(m_format.sampleFormat());
+    const int requestedPrecision = snd_pcm_format_linear(requestedFormat) == 1 ? m_format.bitdepth() : 0;
     if(!setAlsaFormat(hwParams, settings.exact)) {
         return false;
     }
@@ -767,6 +797,12 @@ bool AlsaOutput::initAlsa()
 
     err = snd_pcm_hw_params(handle, hwParams);
     if(checkError(err, "Failed to apply hardware parameters")) {
+        return false;
+    }
+    const int significantBits = snd_pcm_hw_params_get_sbits(hwParams);
+    if(settings.exact && requestedPrecision > 0 && significantBits < requestedPrecision) {
+        m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device cannot use the required PCM format: %1."))
+                      .arg(QString::fromLatin1(snd_pcm_format_name(requestedFormat)));
         return false;
     }
 
@@ -850,16 +886,24 @@ bool AlsaOutput::checkError(int error, const char* message)
 bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams, bool exact)
 {
     auto alsaFormat = findAlsaFormat(m_format.sampleFormat());
-    const int err   = snd_pcm_hw_params_set_format(m_pcmHandle.get(), hwParams, alsaFormat);
+    snd_pcm_hw_params_t* trial;
+    snd_pcm_hw_params_alloca(&trial);
+    const auto applyFormat = [&](snd_pcm_format_t candidate) {
+        snd_pcm_hw_params_copy(trial, hwParams);
+        if(snd_pcm_hw_params_set_format(m_pcmHandle.get(), trial, candidate) < 0) {
+            return false;
+        }
+        snd_pcm_hw_params_copy(hwParams, trial);
+        return true;
+    };
 
-    if(err < 0) {
+    if(!applyFormat(alsaFormat)) {
         qCDebug(ALSA) << "Format not supported:" << m_format.prettyFormat();
         qCDebug(ALSA) << "Trying all supported formats";
 
         snd_pcm_format_t compatFormat{SND_PCM_FORMAT_UNKNOWN};
         const auto tryFormat = [&](snd_pcm_format_t candidate) {
-            if(candidate == alsaFormat
-               || snd_pcm_hw_params_set_format(m_pcmHandle.get(), hwParams, candidate) < 0) {
+            if(candidate == alsaFormat || !applyFormat(candidate)) {
                 return false;
             }
             compatFormat = candidate;
@@ -867,9 +911,15 @@ bool AlsaOutput::setAlsaFormat(snd_pcm_hw_params_t* hwParams, bool exact)
         };
 
         if(exact) {
-            if(alsaFormat == SND_PCM_FORMAT_S24 && tryFormat(PackedS24)) {
-                m_alsaFormat = compatFormat;
-                return true;
+            if(snd_pcm_format_linear(alsaFormat) == 1) {
+                for(const auto& [format, bits] : PcmFormats) {
+                    if(snd_pcm_format_linear(format) == 1 && bits >= m_format.bitdepth() && tryFormat(format)) {
+                        m_format.setSampleFormat(findSampleFormat(format));
+                        m_alsaFormat = format;
+                        qCDebug(ALSA) << "Using lossless integer PCM format:" << snd_pcm_format_name(format);
+                        return true;
+                    }
+                }
             }
             m_error = deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "The ALSA device cannot use the required PCM format: %1."))
                           .arg(QString::fromLatin1(snd_pcm_format_name(alsaFormat)));
@@ -974,10 +1024,8 @@ void AlsaOutput::getHardwareDevices(OutputDevices& devices)
             device.desc = u"%1 - %2 %3"_s.arg(device.name, QLatin1String(snd_ctl_card_info_get_name(cardinfo)),
                                               QLatin1String(snd_pcm_info_get_name(pcminfo)));
             devices.emplace_back(device);
-            if(snd_pcm_info_get_subdevices_count(pcminfo) == 1) {
-                devices.emplace_back(device.name + ExclusiveSuffix,
-                                     deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "%1 (Exclusive)")).arg(device.desc));
-            }
+            devices.emplace_back(device.name + ExclusiveSuffix,
+                                 deviceText(QT_TRANSLATE_NOOP("AlsaDevice", "%1 (Exclusive)")).arg(device.desc));
         }
     }
 }

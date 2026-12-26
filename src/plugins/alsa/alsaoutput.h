@@ -69,6 +69,7 @@ public:
 private:
     void resetAlsa();
     bool initAlsa();
+    bool reservePlaybackSubstreams();
 
     bool checkError(int error, const char* message);
     bool setAlsaFormat(snd_pcm_hw_params_t* hwParams, bool exact);
@@ -90,6 +91,7 @@ private:
     QString m_error;
 
     PcmHandleUPtr m_pcmHandle;
+    std::vector<PcmHandleUPtr> m_reservedSubstreams;
     snd_pcm_uframes_t m_bufferSize;
     snd_pcm_uframes_t m_periodSize;
     snd_pcm_format_t m_alsaFormat{SND_PCM_FORMAT_UNKNOWN};
