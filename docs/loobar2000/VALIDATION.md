@@ -109,6 +109,14 @@ Studio s’ouvre par défaut dans un profil neuf de loobar2000 0.2. Dans un prof
 
 Le [cas U01.02](PARITE.md#u0102--visibilité-des-curseurs-hors-focus) couvre les curseurs de lecture et de volume dans Ember et Studio. Les paquets corrigés et leurs empreintes sont dans `build/artifacts/windows-slider` et `build/artifacts/linux-slider`. Les suites x86-64 ont réussi 924 tests sous Windows et 986 sous Ubuntu. La campagne AppImage couvre Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed. La compilation native macOS ARM64 reste à valider.
 
+## Paquet natif Arch Linux
+
+La recette [PKGBUILD](../../dist/linux/arch/PKGBUILD) construit loobar2000 0.2 depuis l’archive source de la révision `2bfac20b686c4aa686723fdc657254a1e9687fcb`. Les fichiers de la campagne sont regroupés dans `build/artifacts/arch-linux`. Le paquet utilise les bibliothèques d’Arch pour Qt, FFmpeg et les modules audio. ALSA, PipeWire, PulseAudio, SDL, Bauer Crossfeed et projectM sont compris. Le module JACK utilise la bibliothèque fournie par `jack2` ou `pipewire-jack`.
+
+Le build x86-64 sous Arch Linux a réussi **986 tests** avec GCC 16.2.1, Qt 6.12.1 et FFmpeg 9.1. Deux conteneurs Arch propres ont installé le paquet par pacman, l’un avec `jack2` et l’autre avec `pipewire-jack`. Les sept modules listés ci-dessus ont résolu leurs bibliothèques. Le lecteur a démarré hors écran en anglais et en français dans les deux conteneurs. Les journaux ont confirmé le chargement du module Bauer Crossfeed et des catalogues français du lecteur et de Qt. Le SHA-256 du paquet a été revérifié après son export.
+
+Pour reconstruire le paquet, placer le `PKGBUILD` et `loobar2000-0.2.tar.gz` dans le même dossier puis exécuter `makepkg --syncdeps` avec un compte utilisateur Arch Linux. Pour installer le binaire, exécuter `sudo pacman -U ./loobar2000-0.2-1-x86_64.pkg.tar.zst`.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.

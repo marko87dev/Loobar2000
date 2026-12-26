@@ -1,0 +1,50 @@
+# Maintainer: marko8787dev
+pkgname=loobar2000
+pkgver=0.2
+pkgrel=1
+pkgdesc='Customisable Hi-Fi music player'
+arch=('x86_64')
+url='https://www.fooyin.org/'
+license=('GPL-3.0-or-later' 'LicenseRef-PFFFT')
+depends=(
+  alsa-lib ffmpeg flac glibc hicolor-icon-theme icu kdsingleapplication
+  libarchive libbs2b libcdio libcdio-paranoia libebur128 libgcc libgme
+  libopenmpt libpipewire libprojectm libpulse libsndfile libsoxr libstdc++
+  libvorbis libx11 libxcb mpg123 opusfile qcoro qt6-base qt6-svg qt6-translations sdl2-compat
+  soundtouch taglib zlib
+)
+makedepends=(cmake ninja pipewire-jack qt6-tools vulkan-headers)
+checkdepends=(gtest)
+optdepends=(
+  'jack2: JACK audio output'
+  'pipewire: PipeWire audio server'
+  'pipewire-jack: JACK audio output via PipeWire'
+  'qt6-wayland: native Wayland support'
+)
+options=('!debug' '!lto')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('9f115318c34a75232b240010d32d01f1b131f70a16ec6913518fe0f2dee1d39a')
+
+build() {
+  cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_SKIP_INSTALL_RPATH=OFF \
+    -DBUILD_PCH=ON \
+    -DINSTALL_FHS=ON \
+    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+  cmake --build "$srcdir/build"
+}
+
+check() {
+  cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -DBUILD_TESTING=ON
+  cmake --build "$srcdir/build"
+  QT_QPA_PLATFORM=offscreen ctest --test-dir "$srcdir/build" --output-on-failure --parallel 3
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+  install -Dm644 "$srcdir/$pkgname-$pkgver/3rdparty/pffft/src/LICENSE.txt" \
+    "$pkgdir/usr/share/licenses/$pkgname/PFFFT.txt"
+}

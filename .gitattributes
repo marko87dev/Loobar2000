@@ -1,1 +1,2 @@
 src/plugins/winproaudio/portaudio-pcm.patch text eol=lf
+dist/linux/arch/PKGBUILD text eol=lf
