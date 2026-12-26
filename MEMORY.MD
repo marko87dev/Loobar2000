@@ -7,7 +7,7 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 ## État au 26 décembre 2026
 
 - Dossier local : `F:\foobar2000`.
-- Branche locale : `loobar2000`. Distant amont : `upstream`, pointant vers https://github.com/fooyin/fooyin.git.
+- Branche locale : `loobar2000`. Branche de publication : `origin/main` sur [marko87dev/Loobar2000](https://github.com/marko87dev/Loobar2000). Distant amont : `upstream`, pointant vers https://github.com/fooyin/fooyin.git.
 - Créateur de loobar2000 : marko8787dev. Version du projet : `0.2`.
 - Base : Fooyin `v0.16.2`, commit `c7596b2ac1f511df8411b7d7026e2582b455732d`. Conserver l'historique, les crédits et les en-têtes existants. Voir [COPYING](COPYING) et les notices par fichier.
 - Référence initiale de parité : foobar2000 2.26.5 sur Windows et macOS, options et composants versionnés séparément.
