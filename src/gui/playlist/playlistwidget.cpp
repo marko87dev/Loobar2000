@@ -1771,17 +1771,17 @@ void PlaylistWidget::applyDefaultHeaderConfiguration()
     m_header->resetSectionPositions();
 
     std::map<int, double> widths;
-    const auto capabilities      = m_session->capabilities();
-    const bool showPlayingColumn = !m_configurablePreview && (capabilities.editablePlaylist || capabilities.preview);
-    const double totalWidth      = showPlayingColumn ? 1.0 : 1.0 - DefaultPlaylistColumns.front().width;
-
     int columnIndex{0};
-    for(const auto& defaultColumn : DefaultPlaylistColumns) {
-        if(defaultColumn.id == PlayingColumnId && !showPlayingColumn) {
-            continue;
+    for(const auto& column : m_layoutState.columns) {
+        const auto defaults = std::ranges::find(DefaultPlaylistColumns, column.id, &DefaultPlaylistColumn::id);
+        if(defaults != DefaultPlaylistColumns.end()) {
+            widths.emplace(columnIndex, defaults->width);
+            m_model->changeColumnAlignment(columnIndex, defaults->alignment);
         }
-        widths.emplace(columnIndex, defaultColumn.width / totalWidth);
-        m_model->changeColumnAlignment(columnIndex++, defaultColumn.alignment);
+        else {
+            widths.emplace(columnIndex, 0.19);
+        }
+        ++columnIndex;
     }
 
     m_header->setHeaderSectionWidths(widths);
