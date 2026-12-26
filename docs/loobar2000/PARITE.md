@@ -106,6 +106,12 @@ Pour chaque sous-cas, consigner version foobar2000, options et extensions, versi
 - **Reproduction**. Ouvrir un profil neuf pour charger Studio ou le sélectionner depuis le menu de disposition. Importer des fichiers avec artiste, album et pochette. Vérifier la recherche, la navigation bibliothèque/listes, les colonnes de la liste de pistes, puis la lecture, le défilement dans la piste et le changement de volume et de sortie via la barre du bas. Vérifier l’indicateur de A04.05 en lecture. Passer à une autre disposition et revenir à Studio pour contrôler que les deux dispositions gardent leurs propres réglages. Essayer les palettes Studio claire et sombre dans les réglages d’interface.
 - **Vérification logicielle**. Les builds x86-64 ont passé 924 tests sous Windows et 986 sous Ubuntu. La disposition par défaut a été ouverte dans un profil Windows isolé. La vérification visuelle de la liste de pistes, du bandeau de lecture et du statut PCM utilisait des métadonnées et un état de lecture de démonstration. La validation et les chemins des paquets sont consignés dans [VALIDATION.md](VALIDATION.md#interface-studio). La compilation native macOS ARM64 reste à faire.
 
+### U01.02 — Visibilité des curseurs hors focus
+
+- **Référence**. loobar2000 0.2, dispositions Ember et Studio, style du lecteur.
+- **Reproduction**. Lancer une piste et placer une autre fenêtre au premier plan tout en laissant visibles les commandes de loobar2000. La portion lue, la portion restante et le niveau de volume doivent rester lisibles. Vérifier également l’aspect du curseur de volume quand la commande de volume est désactivée.
+- **Vérification visuelle automatisée**. Sous Windows, un profil isolé a chargé Ember puis Studio. Le test a rendu les deux curseurs dans les états actif, inactif et désactivé avec une palette dans laquelle la couleur de surbrillance inactive se confond avec le fond. Le défaut a été reproduit avec le paquet précédent. Avec le correctif, les rendus actif et inactif des curseurs activés sont identiques, et le rendu désactivé utilise sa palette dédiée.
+
 ### E02.01 — DSP binaires Windows x86-64
 
 - **Référence**. ABI des composants Windows x64 de la famille foobar2000 v2, via le SDK foobar2000 embarqué par le [worker](https://github.com/cwilliams5/foobar-dsp-host/tree/bb4456b66b3673a7cdeb18cd1a3a570f232706bc). La référence générale du projet reste foobar2000 2.26.5. Le test vérifie les binaires via leurs services DSP et ne compare pas une capture de l’application foobar2000.

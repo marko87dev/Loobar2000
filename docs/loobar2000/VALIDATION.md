@@ -105,6 +105,10 @@ Studio s’ouvre par défaut dans un profil neuf de loobar2000 0.2. Dans un prof
 - Sous Ubuntu 24.04 x86-64, le build a passé 986 tests. Le paquet DEB a été installé et son exécutable a renvoyé la version 0.2. L’AppImage a démarré sur Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed. Les deux paquets, leurs empreintes vérifiées et les rapports sont dans `build/artifacts/linux-studio`.
 - La compilation native macOS ARM64 reste à faire.
 
+## Curseurs hors focus
+
+Le [cas U01.02](PARITE.md#u0102--visibilité-des-curseurs-hors-focus) couvre les curseurs de lecture et de volume dans Ember et Studio. Les paquets corrigés et leurs empreintes sont dans `build/artifacts/windows-slider` et `build/artifacts/linux-slider`. Les suites x86-64 ont réussi 924 tests sous Windows et 986 sous Ubuntu. La campagne AppImage couvre Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed. La compilation native macOS ARM64 reste à valider.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.
