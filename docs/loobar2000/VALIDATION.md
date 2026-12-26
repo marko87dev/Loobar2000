@@ -133,6 +133,22 @@ La [release 0.3](https://github.com/marko87dev/Loobar2000/releases/tag/v0.3) int
 - **Linux x86-64**. 986 tests réussis sous Ubuntu 24.04. Le DEB a été installé et a renvoyé la version 0.3. L’AppImage a démarré sous Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed.
 - **Arch Linux x86-64**. La recette utilise l’archive `loobar2000-0.3.tar.gz` de la révision `640213cb4dfd36e1e9a95ed7f0d68942decf3243`. Le `PKGBUILD` est distribué séparément. Le paquet `0.3-1` a passé 986 tests, puis a été installé et lancé en français et en anglais dans deux conteneurs Arch, avec JACK2 et PipeWire-JACK.
 
+## Interface 0.4
+
+Studio, Contour et Ember utilisent les mêmes couleurs par défaut. Le réglage **Affichage → Mode nuit** est mémorisé par profil et accessible aussi depuis les réglages de thèmes. Il applique une palette sombre globale, y compris si le thème habituel est clair, puis restaure le thème choisi quand on le désactive. Les préréglages Studio et Contour sont disponibles dans l’éditeur de thèmes. Voir [U01.04](PARITE.md#u0104--palette-commune-et-mode-nuit).
+
+La capture `build/artifacts/windows-v0.4/mode-nuit-apercu.png` présente le mode nuit avec une bibliothèque de démonstration. Les paquets et rapports se trouvent dans `build/artifacts/windows-v0.4`, `build/artifacts/linux-v0.4` et `build/artifacts/arch-v0.4`. La recette Arch utilise une archive source de la révision `719497a5f105ec9d20fc19a25f800a39d573cc1f`.
+
+### ALSA 0.4
+
+Le rapport `build/artifacts/linux-v0.4/alsa-loopback.log` enregistre le repli exact de 24 bits vers `S32_LE` à 96 kHz en stéréo, ainsi que l’essai de réservation sur quatre sous-flux du PCM matériel virtuel `snd-aloop`. Le protocole est dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Il reste à tester sur un DAC physique.
+
+- Les versions finales DEB, Arch et AppImage sur Ubuntu passent chacune les 51 cas de `tests/core/engine/linux_pcm_loopback.py`. Les fichiers WAV couvrent le PCM 8, 16, 24 et 32 bits, six fréquences de 44,1 à 192 kHz et un, deux ou six canaux. Le test vérifie aussi un FLAC 24 bits, le rangement compact `S24_3LE` et le refus d’une conversion avec perte en mode exact.
+- L’AppImage réussit également 20 cas par distribution sous Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed. Ces essais utilisent les bibliothèques et plugins de l’AppImage extraite avec un périphérique ALSA fourni par le noyau de la VM.
+- Le DEB a réussi six répétitions à 44,1 kHz ainsi qu’une capture continue de 15 secondes à 96 kHz en 24 bits dans `S32_LE`. Un écart ponctuel est apparu lors d’un essai parallèle à la compilation dans la VM. La matrice complète et les répétitions suivantes ont réussi. Les premiers échecs liés à l’espace disque du banc sont exclus des mesures PCM.
+- 986 tests CTest réussis sous Ubuntu et Arch. Une campagne Ubuntu avec les tests sensibles activés a réussi les 82 cas sélectionnés du moteur et du pipeline, dont l’indicateur bit-perfect, le rééchantillonnage, le passage sans blanc et la reprise.
+- Les journaux du banc sont dans `build/artifacts/linux-v0.4/pcm-audit`. Deux essais PipeWire avec un périphérique virtuel ont capturé 96 000 trames à 48 kHz où loobar2000 et un autre lecteur jouaient simultanément, avec le DEB puis l’AppImage.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.

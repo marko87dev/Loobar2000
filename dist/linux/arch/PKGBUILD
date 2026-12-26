@@ -23,7 +23,7 @@ optdepends=(
 )
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('60c303ad4e4d453d7de877c4fdd74ab5d096e77d084784270d2388e098bb6a4d')
+sha256sums=('715e6cf5d462e91735e3fd9bed5e54313b8370404ff7a109012cf521bfade14f')
 
 build() {
   cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja \
