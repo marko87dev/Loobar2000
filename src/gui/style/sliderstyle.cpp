@@ -80,9 +80,10 @@ QPainterPath taperedGroovePath(const QRectF& rect, const SliderAppearance::Groov
 void draw(const QStyle& style, const SliderAppearance& appearance, const QStyleOptionSlider& option, QPainter& painter,
           const QWidget* widget)
 {
-    const auto group             = colourGroup(option);
+    const bool enabled = option.state & QStyle::State_Enabled;
+    // The inactive highlight can match the window background and erase the filled track.
+    const auto group             = enabled ? QPalette::Active : QPalette::Disabled;
     const QRectF handle          = style.subControlRect(QStyle::CC_Slider, &option, QStyle::SC_SliderHandle, widget);
-    const bool enabled           = option.state & QStyle::State_Enabled;
     const auto& grooveAppearance = stateAppearance(appearance.groove, enabled, option.state & QStyle::State_MouseOver,
                                                    option.state & QStyle::State_Sunken);
 
