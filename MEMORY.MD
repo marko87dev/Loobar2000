@@ -8,7 +8,7 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 
 - Dossier local : `F:\foobar2000`.
 - Branche locale : `loobar2000`. Branche de publication : `origin/main` sur [marko87dev/Loobar2000](https://github.com/marko87dev/Loobar2000). Distant amont : `upstream`, pointant vers https://github.com/fooyin/fooyin.git.
-- La [release 0.3](https://github.com/marko87dev/Loobar2000/releases/tag/v0.3) introduit Contour. Les paquets Windows, Linux et Arch ont été recompilés et vérifiés. La compilation macOS ARM64 est en file d’attente sur GitHub Actions. Voir la [validation 0.3](docs/loobar2000/VALIDATION.md#livraison-03).
+- La [release 0.3](https://github.com/marko87dev/Loobar2000/releases/tag/v0.3) introduit Contour. Les paquets Windows, Linux et Arch ont été recompilés et vérifiés. Les builds macOS ARM64 de la release attendent un exécuteur GitHub Actions. Le workflow **Build macOS** permet de compiler un tag précis dans une exécution dédiée. Voir la [validation 0.3](docs/loobar2000/VALIDATION.md#livraison-03).
 - La [release 0.2](https://github.com/marko87dev/Loobar2000/releases/tag/v0.2) regroupe l’installateur et le portable Windows, l’AppImage Linux, le paquet Ubuntu et le paquet natif Arch Linux. Le workflow amont de remplacement automatique des fichiers de release est limité au dépôt Fooyin.
 - Créateur de loobar2000 : marko8787dev. Version du projet : `0.3`.
 - Base : Fooyin `v0.16.2`, commit `c7596b2ac1f511df8411b7d7026e2582b455732d`. Conserver l'historique, les crédits et les en-têtes existants. Voir [COPYING](COPYING) et les notices par fichier.
