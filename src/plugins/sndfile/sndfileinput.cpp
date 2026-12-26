@@ -19,6 +19,8 @@
 
 #include "sndfileinput.h"
 
+#include <core/engine/audioconverter.h>
+
 #include <QFileInfo>
 #include <QLoggingCategory>
 
@@ -108,6 +110,30 @@ QString codecForFormat(int format)
     }
     return u"PCM"_s;
 }
+
+Fooyin::SampleFormat sampleFormatFor(int format)
+{
+    using enum Fooyin::SampleFormat;
+    switch(format & SF_FORMAT_SUBMASK) {
+        case SF_FORMAT_PCM_U8:
+        case SF_FORMAT_PCM_S8:
+            return U8;
+        case SF_FORMAT_PCM_16:
+        case SF_FORMAT_ALAC_16:
+            return S16;
+        case SF_FORMAT_PCM_24:
+        case SF_FORMAT_ALAC_20:
+        case SF_FORMAT_ALAC_24:
+            return S24In32;
+        case SF_FORMAT_PCM_32:
+        case SF_FORMAT_ALAC_32:
+            return S32;
+        case SF_FORMAT_FLOAT:
+            return F32;
+        default:
+            return F64;
+    }
+}
 } // namespace
 
 namespace Fooyin::Snd {
@@ -147,7 +173,7 @@ std::optional<AudioFormat> SndFileDecoder::init(const AudioSource& source, const
 
     m_format.setChannelCount(info.channels);
     m_format.setSampleRate(info.samplerate);
-    m_format.setSampleFormat(SampleFormat::F64);
+    m_format.setSampleFormat(sampleFormatFor(info.format));
 
     return m_format;
 }
@@ -171,23 +197,44 @@ void SndFileDecoder::seek(uint64_t pos)
 
 AudioBuffer SndFileDecoder::readBuffer(size_t bytes)
 {
-    AudioBuffer buffer{m_format, m_format.durationForFrames(static_cast<int>(m_currentFrame))};
-    buffer.resize(bytes);
-
     const auto frames = static_cast<sf_count_t>(m_format.framesForBytes(static_cast<int>(bytes)));
-
-    const auto readFrames = sf_readf_double(m_sndFile, reinterpret_cast<double*>(buffer.data()), frames);
-    m_currentFrame += readFrames;
-
-    if(readFrames == 0) {
+    if(frames <= 0) {
         return {};
     }
+
+    auto readFormat = m_format;
+    if(m_format.sampleFormat() == SampleFormat::U8) {
+        readFormat.setSampleFormat(SampleFormat::S16);
+    }
+    AudioBuffer buffer{readFormat, m_format.durationForFrames(static_cast<int>(m_currentFrame))};
+    buffer.resize(static_cast<size_t>(readFormat.bytesForFrames(static_cast<int>(frames))));
+
+    sf_count_t readFrames{0};
+    switch(readFormat.sampleFormat()) {
+        case SampleFormat::S16:
+            readFrames = sf_readf_short(m_sndFile, reinterpret_cast<short*>(buffer.data()), frames);
+            break;
+        case SampleFormat::S24In32:
+        case SampleFormat::S32:
+            readFrames = sf_readf_int(m_sndFile, reinterpret_cast<int*>(buffer.data()), frames);
+            break;
+        case SampleFormat::F32:
+            readFrames = sf_readf_float(m_sndFile, reinterpret_cast<float*>(buffer.data()), frames);
+            break;
+        default:
+            readFrames = sf_readf_double(m_sndFile, reinterpret_cast<double*>(buffer.data()), frames);
+            break;
+    }
+    if(readFrames <= 0) {
+        return {};
+    }
+    m_currentFrame += readFrames;
     if(readFrames < frames) {
-        const auto bufferSize = m_format.bytesForFrames(static_cast<int>(readFrames));
+        const auto bufferSize = readFormat.bytesForFrames(static_cast<int>(readFrames));
         buffer.resize(static_cast<size_t>(bufferSize));
     }
 
-    return buffer;
+    return readFormat == m_format ? buffer : Audio::convert(buffer, m_format);
 }
 
 QStringList SndFileReader::extensions() const
