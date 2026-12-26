@@ -55,6 +55,7 @@ protected:
 private:
     void updateOrientation();
     void updateIcons() const;
+    void updateProminentButtonPalette() const;
     void stateChanged(Player::PlayState state) const;
 
     ActionManager* m_actionManager;

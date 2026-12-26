@@ -112,10 +112,23 @@ void PlayerControl::setProminent()
 {
     m_layout->setSpacing(6);
     m_playPause->setMinimumSize(42, 42);
-    m_playPause->setStyleSheet(u"QToolButton { border-radius: 20px; background: palette(highlight); }"
-                              u"QToolButton:hover { border: 1px solid palette(highlighted-text); }"
-                              u"QToolButton:focus { border: 2px solid palette(highlighted-text); }"
-                              u"QToolButton:disabled { background: palette(mid); }"_s);
+    updateProminentButtonPalette();
+}
+
+void PlayerControl::updateProminentButtonPalette() const
+{
+    const auto colours = palette();
+    const auto style
+        = u"QToolButton { border-radius: 20px; background: %1; }"
+          u"QToolButton:hover { border: 1px solid %2; }"
+          u"QToolButton:focus { border: 2px solid %2; }"
+          u"QToolButton:disabled { background: %3; }"_s
+              .arg(colours.color(QPalette::Active, QPalette::Highlight).name(QColor::HexArgb),
+                   colours.color(QPalette::Active, QPalette::HighlightedText).name(QColor::HexArgb),
+                   colours.color(QPalette::Disabled, QPalette::Mid).name(QColor::HexArgb));
+    if(m_playPause->styleSheet() != style) {
+        m_playPause->setStyleSheet(style);
+    }
 }
 
 QString PlayerControl::layoutName() const
@@ -217,6 +230,9 @@ void PlayerControl::changeEvent(QEvent* event)
     FyWidget::changeEvent(event);
     if(event->type() == QEvent::PaletteChange) {
         updateIcons();
+        if(!m_playPause->styleSheet().isEmpty()) {
+            updateProminentButtonPalette();
+        }
     }
 }
 
