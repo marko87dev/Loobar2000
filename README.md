@@ -1,5 +1,7 @@
 # loobar2000
 
+[English](README.md) · [Français](README.fr.md)
+
 loobar2000 0.2 is a customisable Hi-Fi player created by marko8787dev as a fork of Fooyin for Linux x86-64, Windows x86-64 and Apple Silicon macOS. Foobar2000 is the behavioural reference for migration and feature parity.
 
 [Downloads](https://github.com/marko87dev/Loobar2000/releases) · [Build instructions](BUILD.md) · [Project memory](MEMORY.MD) · [Parity matrix](docs/loobar2000/PARITE.md) · [Development plan](docs/loobar2000/PLAN.md)
@@ -64,7 +66,7 @@ loobar2000 0.2 is a customisable Hi-Fi player created by marko8787dev as a fork 
 
 ## Installation and documentation
 
-The current local packages and supported platforms are listed in the [validation report](docs/loobar2000/VALIDATION.md). To compile the player, see the [build instructions](BUILD.md).
+Download the Windows x86-64 installer or portable ZIP, or the Linux x86-64 AppImage, Ubuntu 24.04 DEB or Arch Linux package from [Releases](https://github.com/marko87dev/Loobar2000/releases). See the [validation report](docs/loobar2000/VALIDATION.md) for platform coverage and the [build instructions](BUILD.md) to compile the player.
 
 Choose **English** or **Français** under **Edit → Settings → General → Language**, then restart the player. **System language** uses French on a French system and English on other systems.
 
