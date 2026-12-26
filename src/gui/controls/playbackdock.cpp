@@ -164,7 +164,11 @@ void PlaybackDock::updateOutputFormat()
     m_format->setVisible(m_track.isValid() && format.isValid());
     if(format.isValid()) {
         const auto rate = locale().toString(format.sampleRate() / 1000.0, 'g', 6);
-        m_format->setText(tr("%1 · %2 kHz").arg(format.prettyFormat(), rate));
+        const auto sampleFormat = format.sampleFormat();
+        const auto bitDepth     = sampleFormat == SampleFormat::S24In32 ? 24 : format.bitsPerSample();
+        const bool floating     = sampleFormat == SampleFormat::F32 || sampleFormat == SampleFormat::F64;
+        const auto label        = floating ? tr("%1-bit float · %2 kHz") : tr("%1-bit PCM · %2 kHz");
+        m_format->setText(label.arg(bitDepth).arg(rate));
     }
 }
 

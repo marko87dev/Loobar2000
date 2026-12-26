@@ -37588,7 +37588,8 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <name>Fooyin::PlaybackDock</name>
     <message><source>Playback Dock</source><translation>Barre de lecture</translation></message>
     <message><source>Nothing playing</source><translation>Aucune lecture en cours</translation></message>
-    <message><source>%1 · %2 kHz</source><translation>%1 · %2 kHz</translation></message>
+    <message><source>%1-bit float · %2 kHz</source><translation>%1 bits flottants · %2 kHz</translation></message>
+    <message><source>%1-bit PCM · %2 kHz</source><translation>PCM %1 bits · %2 kHz</translation></message>
 </context>
 <context>
     <name>Fooyin::ThemeRegistry</name>
