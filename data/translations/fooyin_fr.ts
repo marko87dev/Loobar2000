@@ -23238,6 +23238,7 @@ Les modifications prennent effet la prochaine fois que la sortie PipeWire est in
 </context>
 <context>
     <name>Fooyin::PresetRegistry</name>
+    <message><source>Studio track list</source><translation>Liste de pistes Studio</translation></message>
     <message>
         <location filename="../../src/gui/playlist/presetregistry.cpp" line="53"/>
         <source>Track list</source>

@@ -32,7 +32,14 @@
                                             { "SearchBar": {} },
                                             {
                                                 "PlaylistTabs": {
-                                                    "Widgets": [{ "Playlist": {} }]
+                                                    "Widgets": [{
+                                                        "Playlist": {
+                                                            "Preset": 100,
+                                                            "CustomColumns": false,
+                                                            "ShowHeader": true,
+                                                            "AlternatingRows": true
+                                                        }
+                                                    }]
                                                 }
                                             }
                                         ]

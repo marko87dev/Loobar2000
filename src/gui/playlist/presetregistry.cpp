@@ -92,6 +92,16 @@ void PresetRegistry::loadDefaults()
           "<hr/>\n<right><b><sized=2>%year%</sized></b>"_s;
 
     addDefaultItem(preset);
+
+    PlaylistPreset studio;
+    studio.id                = 100;
+    studio.name              = tr("Studio track list");
+    studio.track.rowHeight   = 29;
+    studio.track.text.script = preset.track.text.script;
+    studio.columnLayout      = PlaylistColumnLayout{
+             .columns = {{8, Qt::AlignHCenter}, {1}, {2}, {5}, {9}, {7, Qt::AlignRight}},
+    };
+    addDefaultItem(studio);
 }
 } // namespace Fooyin
 

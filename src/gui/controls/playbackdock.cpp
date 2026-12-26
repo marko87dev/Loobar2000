@@ -173,7 +173,7 @@ void PlaybackDock::paintEvent(QPaintEvent* event)
     FyWidget::paintEvent(event);
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
-    painter.setPen(palette().mid());
+    painter.setPen(palette().color(QPalette::Mid));
     painter.setBrush(palette().alternateBase());
     painter.drawRoundedRect(QRectF{rect()}.adjusted(9.5, 2.5, -9.5, -2.5), 13, 13);
 }
