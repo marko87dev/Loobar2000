@@ -97,6 +97,14 @@ Le mode actuel accepte les DSP mono ou stéréo qui conservent le format et le n
 
 La construction du worker est reproductible via `ci/windows-foobar-dsp-worker.ps1`. Le code du worker est sous licence MIT et le SDK embarqué sous BSD à deux clauses. Leurs notices accompagnent les binaires. [Sources du worker](https://github.com/cwilliams5/foobar-dsp-host/tree/bb4456b66b3673a7cdeb18cd1a3a570f232706bc)
 
+## Interface Studio
+
+Studio s’ouvre par défaut dans un profil neuf de loobar2000 0.2. Dans un profil existant, le menu **Disposition → Studio** permet de l’activer. La barre de lecture regroupe la pochette, les commandes de transport, la recherche dans la piste, la sortie et le volume. Elle affiche le format négocié pendant la lecture. Le statut PCM bit-perfect reste dans la barre d’état. Les palettes Studio suivent le système par défaut et peuvent être sélectionnées explicitement dans les réglages d’interface. Voir [U01.01](PARITE.md#u0101--disposition-studio).
+
+- Sous Windows x86-64, le build MSVC a passé 924 tests. L’installateur NSIS, le ZIP portable et les empreintes vérifiées sont dans `build/artifacts/windows-studio`. Le résultat CTest est dans `build/artifacts/windows-studio-ctest.xml`. La capture `studio-apercu.png` présente la disposition chargée par un profil neuf en français, avec sept pistes et un statut PCM de démonstration.
+- Sous Ubuntu 24.04 x86-64, le build a passé 986 tests. Le paquet DEB a été installé et son exécutable a renvoyé la version 0.2. L’AppImage a démarré sur Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed. Les deux paquets, leurs empreintes vérifiées et les rapports sont dans `build/artifacts/linux-studio`.
+- La compilation native macOS ARM64 reste à faire.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.

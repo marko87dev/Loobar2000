@@ -4,7 +4,7 @@
 
 Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et la liberté de personnalisation de foobar2000. Le dépôt est un fork de Fooyin. foobar2000 Windows et macOS servent de références pour spécifier les comportements observables et la migration. L'identité visuelle de loobar2000 sera originale.
 
-## État au 25 décembre 2026
+## État au 26 décembre 2026
 
 - Dossier local : `F:\foobar2000`.
 - Branche locale : `loobar2000`. Distant amont : `upstream`, pointant vers https://github.com/fooyin/fooyin.git.
@@ -28,6 +28,7 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 - L’objectif audio prioritaire est la lecture PCM bit-perfect sur les trois cibles. Le choix de sortie propose ALSA exclusif, WASAPI exclusif à format exact et Core Audio avec réservation native. La validation matérielle nécessite une capture numérique et une comparaison échantillon par échantillon. La compilation et le test natifs macOS ARM64 font partie du prochain jalon. Voir [A04.03](docs/loobar2000/PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact).
 - Sous Windows x86-64, le périmètre des sorties directes inclut WASAPI exclusif, ASIO et WDM Kernel Streaming. Les deux dernières utilisent une instance privée de PortAudio et le SDK ASIO 2.3 sous GPLv3. La qualification exige un pilote ASIO x64 du constructeur et une sortie WDM/KS compatible pour faire les captures. Voir [A04.04](docs/loobar2000/PARITE.md#a0404--asio-et-kernel-streaming-sous-windows-x86-64).
 - La barre d’état affiche le statut PCM bit-perfect pendant la lecture. Elle utilise le transport réellement ouvert, les formats du moteur et les traitements configurés. La vérification au DAC reste un jalon distinct. Voir [A04.05](docs/loobar2000/PARITE.md#a0405--état-bit-perfect-pendant-la-lecture).
+- Studio est la disposition par défaut des nouveaux profils. Elle réunit bibliothèque et listes à gauche, pistes et recherche au centre, et lecture, pochette, sortie et volume en bas. Les profils existants peuvent sélectionner Studio depuis le menu de disposition. Les palettes Studio claire et sombre restent personnalisables. Les paquets et rapports sont répertoriés dans la [validation Studio](docs/loobar2000/VALIDATION.md#interface-studio).
 - Les anciens paquets, extractions de tests, images de transfert et dossiers intermédiaires sont déplacés dans `F:\foobar2000-archive-nettoyage-20261225-224413`. Le fichier `inventaire.csv` indique leur emplacement d’origine. Les builds incrémentaux, la VM Linux, les dépendances, les sources et les paquets utiles aux cibles restent dans le dossier du projet.
 - Référence Windows téléchargée auprès de l'éditeur et vérifiée Authenticode. Les manuels livrés avec l'installeur ont servi à inventorier les fonctions, sans intégrer leurs fichiers au fork.
 
