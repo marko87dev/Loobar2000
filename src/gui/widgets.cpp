@@ -28,6 +28,7 @@
 #include "controls/lovecontrol.h"
 #include "controls/mainmenubutton.h"
 #include "controls/outputselector.h"
+#include "controls/playbackdock.h"
 #include "controls/playercontrol.h"
 #include "controls/playlistcontrol.h"
 #include "controls/ratingcontrol.h"
@@ -333,6 +334,13 @@ void Widgets::registerWidgets()
                              tr("Player Controls"), {.supportsToolbar = true, .toolbarAreas = Qt::AllToolBarAreas});
     provider->setSubMenus(u"PlayerControls"_s, {tr("Controls")});
     provider->setAppearanceComponents(u"PlayerControls"_s, Component::ToolButton);
+
+    provider->registerWidget(u"PlaybackDock"_s, [this]() {
+        return new PlaybackDock(m_gui->actionManager(), m_core->playerController(), m_coverProvider,
+                                m_outputProfileManager, m_settings, m_window);
+    }, tr("Playback Dock"));
+    provider->setSubMenus(u"PlaybackDock"_s, {tr("Controls")});
+    provider->setLimit(u"PlaybackDock"_s, 1);
 
     provider->registerWidget(u"PlaylistControls"_s,
                              [this]() { return new PlaylistControl(m_core->playerController(), m_settings, m_window); },

@@ -44,6 +44,7 @@ public:
     void registerFontEntry(const QString& title, const QString& className, const QString& parentClassName = {});
 
     static QFont defaultFont(const QString& className, const QFont& systemFont);
+    [[nodiscard]] static FyTheme studioTheme(bool dark);
     [[nodiscard]] QFont resolveFont(const QString& className, const FyTheme& theme, const QFont& systemFont) const;
 
 protected:

@@ -162,6 +162,8 @@ set(SOURCES
     controls/mainmenubutton.h
     controls/outputselector.cpp
     controls/outputselector.h
+    controls/playbackdock.cpp
+    controls/playbackdock.h
     controls/playercontrol.cpp
     controls/playercontrol.h
     controls/playlistcontrol.cpp

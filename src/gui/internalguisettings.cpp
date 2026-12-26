@@ -121,7 +121,7 @@ GuiSettings::GuiSettings(SettingsManager* settingsManager)
     m_settings->createSetting<StarRatingSize>(17, u"Interface/StarRatingSize"_s);
     m_settings->createSetting<UseCustomRatingSymbols>(false, u"Interface/UseCustomRatingSymbols"_s);
     m_settings->createSetting<RatingSymbolFont>(QVariant{}, u"Interface/RatingSymbolFont"_s);
-    m_settings->createSetting<Style>(QString{}, u"Interface/Style"_s);
+    m_settings->createSetting<Style>(u"fooyin"_s, u"Interface/Style"_s);
     m_settings->createTempSetting<MainWindowPixelRatio>(1.0);
     m_settings->createSetting<SeekStepSmall>(4000, u"Interface/SeekIncrement"_s);
     m_settings->createSetting<SeekStepLarge>(30000, u"Interface/SeekIncrementLarge"_s);

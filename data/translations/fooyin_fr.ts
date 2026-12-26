@@ -35202,6 +35202,7 @@ Prenez %2 pour diviser un widget, ou %3 pour le remplacer.</translation>
 </context>
 <context>
     <name>Fooyin::Widgets</name>
+    <message><source>Playback Dock</source><translation>Barre de lecture</translation></message>
     <message>
         <location filename="../../src/gui/widgets.cpp" line="196"/>
         <source>Dummy</source>
@@ -37581,5 +37582,16 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <message><source>The audio driver interface is unavailable.</source><translation>L’interface du pilote audio est indisponible.</translation></message>
     <message><source>The audio driver stopped playback.</source><translation>Le pilote audio a arrêté la lecture.</translation></message>
     <message><source>The ASIO clock changed the sample rate during playback.</source><translation>L’horloge ASIO a changé la fréquence d’échantillonnage pendant la lecture.</translation></message>
+</context>
+<context>
+    <name>Fooyin::PlaybackDock</name>
+    <message><source>Playback Dock</source><translation>Barre de lecture</translation></message>
+    <message><source>Nothing playing</source><translation>Aucune lecture en cours</translation></message>
+    <message><source>%1 · %2 kHz</source><translation>%1 · %2 kHz</translation></message>
+</context>
+<context>
+    <name>Fooyin::ThemeRegistry</name>
+    <message><source>Studio Dark</source><translation>Studio sombre</translation></message>
+    <message><source>Studio Light</source><translation>Studio clair</translation></message>
 </context>
 </TS>

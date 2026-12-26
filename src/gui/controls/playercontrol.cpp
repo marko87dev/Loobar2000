@@ -108,6 +108,16 @@ QString PlayerControl::name() const
     return tr("Player Controls");
 }
 
+void PlayerControl::setProminent()
+{
+    m_layout->setSpacing(6);
+    m_playPause->setMinimumSize(42, 42);
+    m_playPause->setStyleSheet(u"QToolButton { border-radius: 20px; background: palette(highlight); }"
+                              u"QToolButton:hover { border: 1px solid palette(highlighted-text); }"
+                              u"QToolButton:focus { border: 2px solid palette(highlighted-text); }"
+                              u"QToolButton:disabled { background: palette(mid); }"_s);
+}
+
 QString PlayerControl::layoutName() const
 {
     return u"PlayerControls"_s;

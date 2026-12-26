@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
+        <file alias="layouts/00-studio.fyl">layouts/studio.fyl</file>
         <file alias="layouts/01-simple.fyl">layouts/simple.fyl</file>
         <file alias="layouts/02-vision.fyl">layouts/vision.fyl</file>
         <file alias="layouts/03-browser.fyl">layouts/browser.fyl</file>

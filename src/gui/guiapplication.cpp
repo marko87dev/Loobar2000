@@ -927,6 +927,9 @@ void GuiApplication::setupConnections()
 
     QObject::connect(m_layoutProvider.get(), &LayoutProvider::requestChangeLayout, m_editableLayout.get(),
                      &EditableLayout::changeLayout);
+    QObject::connect(m_layoutProvider.get(), &LayoutProvider::currentLayoutChanged, this, [this]() {
+        scheduleThemeUpdate();
+    });
     QObject::connect(m_editableLayout.get(), &EditableLayout::layoutChanged, m_searchController,
                      &SearchController::loadWidgets);
 
@@ -2006,7 +2009,10 @@ void GuiApplication::applyTheme()
         const auto systemFont = QApplication::font();
         m_settings->set<Settings::Gui::Internal::SystemFont>(systemFont);
 
-        const auto currTheme = m_settings->value<Settings::Gui::CustomTheme>().value<FyTheme>();
+        auto currTheme = m_settings->value<Settings::Gui::CustomTheme>().value<FyTheme>();
+        if(!currTheme.isValid() && m_layoutProvider->currentLayout().name() == u"Studio") {
+            currTheme = ThemeRegistry::studioTheme(QApplication::palette().color(QPalette::Window).lightness() < 128);
+        }
         if(currTheme.fonts.contains(QString{})) {
             QApplication::setFont(currTheme.fonts.value(QString{}));
         }

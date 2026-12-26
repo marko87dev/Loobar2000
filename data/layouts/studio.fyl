@@ -1,0 +1,50 @@
+{
+    "Name": "Studio",
+    "Widgets": [
+        {
+            "SplitterVertical": {
+                "Spacing": 6,
+                "Sizes": [560, 94, 24],
+                "Locked": [false, true, true],
+                "Widgets": [
+                    {
+                        "SplitterHorizontal": {
+                            "Spacing": 10,
+                            "Sizes": [244, 876],
+                            "Locked": [true, false],
+                            "Widgets": [
+                                {
+                                    "SplitterVertical": {
+                                        "Spacing": 8,
+                                        "Sizes": [345, 214],
+                                        "Widgets": [
+                                            { "LibraryTree": {} },
+                                            { "PlaylistOrganiser": {} }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "SplitterVertical": {
+                                        "Spacing": 6,
+                                        "Sizes": [32, 525],
+                                        "Locked": [true, false],
+                                        "Widgets": [
+                                            { "SearchBar": {} },
+                                            {
+                                                "PlaylistTabs": {
+                                                    "Widgets": [{ "Playlist": {} }]
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    { "PlaybackDock": {} },
+                    { "StatusBar": {} }
+                ]
+            }
+        }
+    ]
+}

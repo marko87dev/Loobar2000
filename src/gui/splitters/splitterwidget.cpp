@@ -496,6 +496,14 @@ void SplitterWidget::loadLayoutData(const QJsonObject& layout)
     if(layout.contains("State"_L1)) {
         restoreState(QByteArray::fromBase64(layout.value("State"_L1).toString().toUtf8()));
     }
+    else if(const auto sizes = layout.value("Sizes"_L1).toArray(); sizes.size() == m_splitter->count()) {
+        QList<int> initialSizes;
+        initialSizes.reserve(sizes.size());
+        for(const auto& size : sizes) {
+            initialSizes.push_back(std::max(1, size.toInt()));
+        }
+        m_splitter->setSizes(initialSizes);
+    }
 }
 
 void SplitterWidget::finalise()

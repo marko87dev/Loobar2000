@@ -372,5 +372,27 @@ void ThemeRegistry::loadDefaults()
                               .toolTipBase       = 0xcdd6f4,
                               .toolTipText       = 0x1e1e2e,
                               .placeholderText   = 0x7f849c}));
+    addDefaultItem(studioTheme(true));
+    addDefaultItem(studioTheme(false));
+}
+
+FyTheme ThemeRegistry::studioTheme(bool dark)
+{
+    if(dark) {
+        return makeTheme(tr("Studio Dark"), 11, 11,
+                         {.windowText = 0xe9eff5, .disabledText = 0x7d8c99, .button = 0x283544,
+                          .light = 0x465b6d, .midlight = 0x3c5062, .dark = 0x111924, .mid = 0x334457,
+                          .base = 0x17222f, .window = 0x131c28, .shadow = 0x0b111b,
+                          .highlight = 0x386c63, .disabledHighlight = 0x2a3a47, .highlightedText = 0xf3fffb,
+                          .link = 0x88dfc7, .linkVisited = 0xc3b9eb, .alternateBase = 0x202d3b,
+                          .toolTipBase = 0x283544, .toolTipText = 0xe9eff5, .placeholderText = 0xa2b2c2});
+    }
+    return makeTheme(tr("Studio Light"), 12, 12,
+                     {.windowText = 0x202d39, .disabledText = 0x687988, .button = 0xe3eaf0,
+                      .light = 0xffffff, .midlight = 0xe8eef2, .dark = 0xa3b1bc, .mid = 0xc4d1db,
+                      .base = 0xfafcfd, .window = 0xeaf0f4, .shadow = 0x687b8b,
+                      .highlight = 0x2e7061, .disabledHighlight = 0xc7d8d6, .highlightedText = 0xffffff,
+                      .link = 0x216d59, .linkVisited = 0x655383, .alternateBase = 0xf3f7fa,
+                      .toolTipBase = 0xfafcfd, .toolTipText = 0x202d39, .placeholderText = 0x536879});
 }
 } // namespace Fooyin

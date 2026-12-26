@@ -50,6 +50,7 @@ OutputSelector::OutputSelector(OutputProfileManager* profileManager, SettingsMan
     layout->addWidget(m_combo, 1);
 
     m_combo->setResizeToCurrentEnabled(false);
+    m_combo->setAccessibleName(tr("Output"));
     m_combo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
     m_label->setContentsMargins(5, 0, 0, 0);
     m_label->setContextMenuPolicy(Qt::CustomContextMenu);
