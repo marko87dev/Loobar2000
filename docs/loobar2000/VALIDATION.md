@@ -117,6 +117,14 @@ Le build x86-64 sous Arch Linux a réussi **986 tests** avec GCC 16.2.1, Qt 6.12
 
 Pour reconstruire le paquet, placer le `PKGBUILD` et `loobar2000-0.2.tar.gz` dans le même dossier puis exécuter `makepkg --syncdeps` avec un compte utilisateur Arch Linux. Pour installer le binaire, exécuter `sudo pacman -U ./loobar2000-0.2-1-x86_64.pkg.tar.zst`.
 
+## Disposition Contour
+
+Contour est disponible dans le menu **Disposition** de loobar2000 0.2. La galerie d’albums, la file, la pochette et la barre de lecture sont des panneaux du même éditeur de disposition que Studio et Ember. Les nouveaux profils démarrent sur Studio. Voir [U01.03](PARITE.md#u0103--disposition-contour).
+
+Les paquets x86-64 compilés passent 924 tests sous Windows et 986 sous Ubuntu. L’AppImage démarre sous Ubuntu 24.04, Debian 13, Fedora 44, Arch Linux et openSUSE Tumbleweed. Les binaires et leurs empreintes sont dans `build/artifacts/windows-contour` et `build/artifacts/linux-contour`. La compilation native macOS ARM64 reste à valider.
+
+La capture `build/artifacts/windows-contour/contour-apercu.png` montre le lecteur avec le thème Contour sombre et une bibliothèque de démonstration. La campagne utilise un profil isolé pour vérifier que Studio, Ember et Contour restent sélectionnables et qu’un réglage de panneau est restauré après un changement de disposition.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.

@@ -112,6 +112,12 @@ Pour chaque sous-cas, consigner version foobar2000, options et extensions, versi
 - **Reproduction**. Lancer une piste et placer une autre fenêtre au premier plan tout en laissant visibles les commandes de loobar2000. La portion lue, la portion restante et le niveau de volume doivent rester lisibles. Vérifier également l’aspect du curseur de volume quand la commande de volume est désactivée.
 - **Vérification visuelle automatisée**. Sous Windows, un profil isolé a chargé Ember puis Studio. Le test a rendu les deux curseurs dans les états actif, inactif et désactivé avec une palette dans laquelle la couleur de surbrillance inactive se confond avec le fond. Le défaut a été reproduit avec le paquet précédent. Avec le correctif, les rendus actif et inactif des curseurs activés sont identiques, et le rendu désactivé utilise sa palette dédiée.
 
+### U01.03 — Disposition Contour
+
+- **Référence**. loobar2000 0.2. L’espace donné aux pochettes et aux pistes à venir s’inspire de [Rox 2.2.0](https://rox.music/windows). Les panneaux, les commandes et l’édition de disposition utilisent les widgets de loobar2000.
+- **Reproduction**. Ajouter une bibliothèque dont les albums ont des pochettes, puis choisir **Disposition → Contour**. Déplier un album, lancer une piste et en ajouter à la file. Vérifier la galerie, la liste de pistes, la pochette, la file et le bandeau de lecture. Modifier un panneau, enregistrer la disposition, basculer vers Ember ou une disposition personnalisée et revenir à Contour. Vérifier que la modification est restaurée.
+- **Vérification**. Sous Windows, un profil isolé a démarré dans Studio, ouvert Ember puis Contour, indexé 40 pistes de démonstration et affiché la galerie, la pochette et la file. Le changement de taille des vignettes de la file a été enregistré et retrouvé après un aller-retour par Ember. La capture utilise un état de lecture de démonstration.
+
 ### E02.01 — DSP binaires Windows x86-64
 
 - **Référence**. ABI des composants Windows x64 de la famille foobar2000 v2, via le SDK foobar2000 embarqué par le [worker](https://github.com/cwilliams5/foobar-dsp-host/tree/bb4456b66b3673a7cdeb18cd1a3a570f232706bc). La référence générale du projet reste foobar2000 2.26.5. Le test vérifie les binaires via leurs services DSP et ne compare pas une capture de l’application foobar2000.
