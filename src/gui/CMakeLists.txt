@@ -896,6 +896,13 @@ set(SOURCES
     widgets/statuswidget.h
     dialog/signalpathdialog.cpp
     dialog/signalpathdialog.h
+    dialog/outputtestdialog.cpp
+    dialog/outputtestdialog.h
+    dialog/migrationdialog.cpp
+    dialog/migrationdialog.h
+    verification/pcmcomparisondialog.cpp
+    verification/pcmcomparisondialog.h
+    portableprofile.cpp
     widgets/swatchbutton.cpp
     widgets/swatchbutton.h
     widgets/textinputdialog.cpp

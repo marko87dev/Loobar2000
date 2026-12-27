@@ -19,6 +19,7 @@
 
 #include "outputpage.h"
 
+#include "dialog/outputtestdialog.h"
 #include "dialog/signalpathdialog.h"
 #include "playbacksettingsutils.h"
 
@@ -156,6 +157,11 @@ OutputPageWidget::OutputPageWidget(EngineController* engine, PlayerController* p
     auto* inspect = new QPushButton(tr("Inspect audio signal path"), this);
     deviceLayout->addWidget(inspect, row++, 1, Qt::AlignLeft);
     connect(inspect, &QPushButton::clicked, this, [this, player]() { showSignalPathDialog(player, this); });
+    auto* test = new QPushButton(tr("Test audio output"), this);
+    deviceLayout->addWidget(test, row++, 1, Qt::AlignLeft);
+    connect(test, &QPushButton::clicked, this, [this]() {
+        showOutputTestDialog(m_engine, m_outputBox->currentText(), m_deviceBox->currentData().toString(), this);
+    });
     deviceLayout->setColumnStretch(1, 1);
 
     const auto showNegotiatedFormat = [this](const Engine::PlaybackOutputInfo& info) {

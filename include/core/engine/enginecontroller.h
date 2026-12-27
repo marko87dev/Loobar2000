@@ -75,6 +75,11 @@ public:
      * @note @p name must be unique.
      */
     virtual void addOutput(const QString& name, OutputCreator output) = 0;
+    //! Copy an output factory for an independent, short diagnostic session.
+    [[nodiscard]] virtual OutputCreator outputCreator(const QString& /*name*/) const
+    {
+        return {};
+    }
 
 Q_SIGNALS:
     //! Emitted when output backend selection changes.

@@ -21,6 +21,8 @@
 
 #include "commandline.h"
 
+#include <gui/portableprofile.h>
+
 #include <core/application.h>
 #include <core/coresettings.h>
 #include <core/player/playercontroller.h>
@@ -295,6 +297,7 @@ int main(int argc, char** argv)
     }
 
     // Startup
+    Fooyin::Gui::applyScheduledProfile();
     Fooyin::Application coreApp;
     coreApp.startup();
     Fooyin::GuiApplication guiApp{&coreApp};

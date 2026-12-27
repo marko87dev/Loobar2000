@@ -19,6 +19,10 @@
 
 #include "guiapplication.h"
 
+#include "dialog/migrationdialog.h"
+#include "verification/pcmcomparisondialog.h"
+#include <gui/portableprofile.h>
+
 #include "artwork/artworkdialog.h"
 #include "artwork/artworkfinder.h"
 #include "artwork/artworksaveutils.h"
@@ -889,6 +893,22 @@ void GuiApplication::setupConnections()
     QObject::connect(m_fileMenu, &FileMenu::requestAddFolders, this, &GuiApplication::addFolders);
     QObject::connect(m_fileMenu, &FileMenu::requestAddStreamUrl, this, &GuiApplication::addStreamUrl);
     QObject::connect(m_fileMenu, &FileMenu::requestLoadPlaylist, this, &GuiApplication::loadPlaylist);
+    auto* migration = new QAction(tr("Import from foobar2000…"), m_mainWindow.get());
+    m_actionManager->actionContainer(Constants::Menus::File)->addAction(migration);
+    QObject::connect(migration, &QAction::triggered, this, [this] { showMigrationDialog(m_core, m_mainWindow.get()); });
+    auto* fileMenu       = m_actionManager->actionContainer(Constants::Menus::File);
+    auto* exportProfile  = new QAction(tr("Export portable profile…"), m_mainWindow.get());
+    auto* importProfile  = new QAction(tr("Import portable profile…"), m_mainWindow.get());
+    auto* restoreProfile = new QAction(tr("Restore previous profile…"), m_mainWindow.get());
+    fileMenu->addAction(exportProfile);
+    fileMenu->addAction(importProfile);
+    fileMenu->addAction(restoreProfile);
+    QObject::connect(exportProfile, &QAction::triggered, this,
+                     [this] { Gui::exportPortableProfile(m_mainWindow.get()); });
+    QObject::connect(importProfile, &QAction::triggered, this,
+                     [this] { Gui::importPortableProfile(m_core->engine(), m_mainWindow.get()); });
+    QObject::connect(restoreProfile, &QAction::triggered, this,
+                     [this] { Gui::restorePortableProfile(m_mainWindow.get()); });
     QObject::connect(m_fileMenu, &FileMenu::requestSavePlaylist, this, &GuiApplication::saveCurrentPlaylist);
     QObject::connect(m_fileMenu, &FileMenu::requestSaveAllPlaylists, this, &GuiApplication::saveAllPlaylist);
     QObject::connect(m_editMenu, &EditMenu::requestSearch, this, &GuiApplication::showSearchPlaylistDialog);
@@ -1717,6 +1737,18 @@ void GuiApplication::setupUtilitiesMenu()
     m_selectionController->registerTrackContextSubmenu(
         this, TrackContextMenuArea::Track, Constants::Menus::Context::TrackSelection,
         Constants::Menus::Context::Utilities, tr("Utilities"), Constants::Menus::Context::TrackFinalSeparator);
+
+    auto* compare = new QAction(tr("Compare PCM and run ABX…"), m_mainWindow.get());
+    QObject::connect(compare, &QAction::triggered, this, [this]() {
+        showPcmComparison(m_core->audioLoader(), m_selectionController->selectedTracks(), m_core->engine(),
+                          m_settings->value<Settings::Core::AudioOutput>(), m_mainWindow.get());
+    });
+    m_selectionController->registerTrackContextAction(
+        this, TrackContextMenuArea::Track, Constants::Menus::Context::Utilities, "Tracks.ComparePcm", compare->text(),
+        [compare](QMenu* menu, const TrackSelection& selection) {
+            compare->setEnabled(selection.tracks.size() == 2);
+            menu->addAction(compare);
+        });
 
     auto* verifyIntegrity = new QAction(tr("Verify integrity"), m_mainWindow.get());
     verifyIntegrity->setStatusTip(tr("Decode the selected tracks and report file or checksum errors"));

@@ -1246,6 +1246,12 @@ OutputDevices EngineHandler::getOutputDevices(const QString& output) const
     return {};
 }
 
+OutputCreator EngineHandler::outputCreator(const QString& name) const
+{
+    const auto it = m_outputs.find(name);
+    return it != m_outputs.end() ? it->second : OutputCreator{};
+}
+
 void EngineHandler::addOutput(const QString& name, OutputCreator output)
 {
     if(m_outputs.contains(name)) {
