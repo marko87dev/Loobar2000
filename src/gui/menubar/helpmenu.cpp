@@ -35,6 +35,7 @@
 #include <QIcon>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QMainWindow>
 #include <QMessageBox>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -191,6 +192,7 @@ void HelpMenu::checkForUpdates(bool manual)
         auto* dialog = new QMessageBox(QMessageBox::Information, tr("Software updates"), message, QMessageBox::Close,
                                        Utils::getMainWindow());
         dialog->setAttribute(Qt::WA_DeleteOnClose);
+        dialog->setModal(manualCheck);
         if(!download.isEmpty()) {
             auto* openRelease = dialog->addButton(tr("Open release page"), QMessageBox::ActionRole);
             connect(openRelease, &QPushButton::clicked, dialog, [download]() { QDesktopServices::openUrl(download); });
