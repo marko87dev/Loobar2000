@@ -38061,6 +38061,10 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
 <context>
     <name>PortableProfile</name>
     <message>
+        <source>Restart to finish recovering the pending profile first.</source>
+        <translation>Redémarre d’abord pour terminer la récupération du profil en attente.</translation>
+    </message>
+    <message>
         <source>Portable profile</source>
         <translation>Profil portable</translation>
     </message>

@@ -46,6 +46,11 @@ QString backupPath()
     return Utils::configPath() + u"/profile-rollback.json"_s;
 }
 
+QString transactionPath()
+{
+    return Utils::configPath() + u"/profile-transaction.json"_s;
+}
+
 bool allowedKey(const QString& key)
 {
     static const QStringList keys{
@@ -278,6 +283,14 @@ bool applyProfile(const QJsonObject& profile)
 void stage(const QJsonObject& profile, QWidget* parent)
 {
     const auto title = text("Portable profile");
+    if(QFileInfo::exists(pendingPath()) && QFileInfo::exists(transactionPath())) {
+        QMessageBox::warning(parent, title, text("Restart to finish recovering the pending profile first."));
+        return;
+    }
+    if(QFileInfo::exists(transactionPath()) && !QFile::remove(transactionPath())) {
+        QMessageBox::warning(parent, title, text("Could not save the pending profile."));
+        return;
+    }
     if(!save(pendingPath(), profile)) {
         QMessageBox::warning(parent, title, text("Could not save the pending profile."));
         return;
@@ -293,9 +306,9 @@ void applyScheduledProfile()
         return;
     }
     qRegisterMetaType<FyTheme>("FyTheme");
-    const auto pending = readProfile(path, true);
-    auto recoveryPath  = Utils::configPath() + u"/profile-transaction.json"_s;
-    auto original      = readProfile(recoveryPath, true);
+    const auto pending      = readProfile(path, true);
+    const auto recoveryPath = transactionPath();
+    auto original           = readProfile(recoveryPath, true);
     if(original.isEmpty() && !pending.isEmpty()) {
         original = snapshot(pending);
         if(!original.isEmpty() && !save(recoveryPath, original)) {
