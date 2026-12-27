@@ -76,9 +76,14 @@ public:
      */
     virtual void addOutput(const QString& name, OutputCreator output) = 0;
     //! Copy an output factory for an independent, short diagnostic session.
-    [[nodiscard]] virtual OutputCreator outputCreator(const QString& /*name*/) const
+    [[nodiscard]] OutputCreator outputCreator(const QString& name) const
     {
-        return {};
+        OutputCreator factory;
+        if(metaObject()->indexOfMethod("diagnosticOutputCreator(QString)") >= 0) {
+            QMetaObject::invokeMethod(const_cast<EngineController*>(this), "diagnosticOutputCreator",
+                                      Qt::DirectConnection, Q_RETURN_ARG(OutputCreator, factory), Q_ARG(QString, name));
+        }
+        return factory;
     }
 
 Q_SIGNALS:

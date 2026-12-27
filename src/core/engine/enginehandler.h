@@ -93,7 +93,7 @@ public:
 
     //! Register an audio output
     void addOutput(const QString& name, OutputCreator output) override;
-    [[nodiscard]] OutputCreator outputCreator(const QString& name) const override;
+    [[nodiscard]] Q_INVOKABLE OutputCreator diagnosticOutputCreator(const QString& name) const;
 
     void setDspChain(const Engine::DspChains& chain, const QString& preset = {});
     void updateLiveDspSettings(const Engine::LiveDspSettingsUpdate& update);
