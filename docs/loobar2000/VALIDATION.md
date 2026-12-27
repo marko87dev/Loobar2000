@@ -156,6 +156,13 @@ Le rapport `build/artifacts/linux-v0.4/alsa-loopback.log` enregistre le repli ex
 - Le scénario Windows interroge la release publique GitHub. Les essais couvrent la version déjà à jour, la détection manuelle et automatique d'une version plus récente et l'erreur réseau. Le réglage automatique est actif par défaut, au plus une vérification par jour. Pour l'utilisateur, le bouton d'une notification ouvre la page de téléchargement.
 - macOS ARM64 et DAC physiques restent à qualifier.
 
+## Chantiers complémentaires 0.5
+
+- **Windows x86-64**. 925 tests réussis, dont le chargement du DSP natif Gain PCM avec préservation du format et des trames. Les essais de l'application ont ouvert une sortie de test virtuelle et terminé la lecture du signal. Le comparateur a localisé un écart d'un échantillon à la trame 123. Les dix essais ABX ont abouti au bilan sans dévoiler X avant la fin.
+- **Migration et profils**. Un M3U8 synthétique de trois entrées a été importé depuis l'aperçu avec ordre et doublon préservés, puis l'import a été annulé. Le redémarrage d'un autre profil isolé a appliqué une valeur importée puis restauré la valeur précédente, avec une préférence extérieure préservée. La lecture directe du FPL et la récupération des statistiques de foobar2000 ne figurent pas dans cette implémentation.
+- **Linux x86-64**. 27 tests ciblés réussis sous Ubuntu, dont Gain PCM, le pipeline et ALSA. La capture noyau virtuelle a négocié `S32_LE` pour la source 24 bits à 96 kHz et a réservé les quatre sous-flux. L'exécutable a démarré hors écran et s'est fermé proprement.
+- Les journaux Windows et Linux sont dans `build/artifacts/roadmap-v05-windows` et `build/artifacts/roadmap-v05-linux`. La validation native macOS ARM64, les scénarios sur DAC physiques et la qualification des paquets 0.5 restent ouvertes.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.

@@ -34,7 +34,7 @@ Les phases sont décrites dans le [plan](PLAN.md). Les lignes se déclinent par 
 | T05 | Métadonnées en ligne et appariement | Partiel | P5 | Jeux de réponses enregistrés, édition avant application, erreur et limites de fournisseur. |
 | T06 | Renommer, copier, déplacer, prévisualiser et mettre à jour les chemins | Hérité | P5 | Collision, disque plein, montage distant, annulation et restauration. |
 | T07 | Intégrité de fichier et comparaison PCM | Partiel | P5 | Cas identiques, différents, lecture incomplète et pistes à fréquences incompatibles. |
-| T08 | Comparaison ABX en double aveugle | À développer | P5/P6 | Écoute alignée de deux sources, identité de X masquée pendant les essais, résultats statistiques reproductibles. Référence fonctionnelle : [ABX Comparator 2.2.3](https://www.foobar2000.org/components/view/foo_abx). Reproduction prévue : comparer deux sources autorisées à partir du même passage, enregistrer les réponses puis vérifier la révélation et le bilan de fin. Statut : prévu. |
+| T08 | Comparaison ABX en double aveugle | Partiel | P5/P6 | Écoute des quatre premières secondes des deux sources avec un gain commun. X est attribué au hasard à chaque essai et dévoilé après dix réponses. Référence fonctionnelle : [ABX Comparator 2.2.3](https://www.foobar2000.org/components/view/foo_abx). |
 | C01 | Convertisseur et presets, par piste/joint/chapitres | Hérité | P5 | Sortie valide, tags, chapitres, CUE et réapplication du même profil. |
 | C02 | Encodage externe, arguments, reprise et diagnostics | Partiel | P5 | Matrice codecs et CLI, espaces/Unicode, annulation et isolation des fichiers temporaires. |
 | C03 | DSP/ReplayGain en conversion, traitements après export | Partiel | P5 | Vérifier le pipeline exporté, les échecs par lot et leur visibilité. |
@@ -111,6 +111,30 @@ Pour chaque sous-cas, consigner version foobar2000, options et extensions, versi
 - **Reproduction**. Pendant la lecture, cliquer sur l'indicateur PCM ou ouvrir **Réglages → Lecture → Sortie → Inspecter le trajet audio**. Laisser le dialogue ouvert pendant un changement de sortie ou le passage vers une fréquence différente. Vérifier la source décodée, le format demandé, le format négocié et la cause du changement d'état. Sur ALSA, forcer une capture stéréo à 96 kHz en `S32_LE` avec une source 24 bits et vérifier le transport annoncé.
 - **Vérification**. Le banc Ubuntu x86-64 a compilé l'application, exécuté 26 tests pipeline/ALSA et obtenu l'ouverture exclusive en `S32_LE` sur `snd-aloop`. Le scénario Windows de l'interface a montré le trajet en français et sa mise à jour après changement simulé de périphérique, de format et de tramage. La mesure sur un DAC et la vérification native Apple Silicon restent ouvertes.
 
+### A12.02 — Test de sortie
+
+- **Référence**. loobar2000 0.4 pour la sonde ALSA et la sélection de périphérique. Le test de la 0.5 utilise une instance indépendante du module sélectionné.
+- **Reproduction**. Arrêter la lecture, puis choisir **Réglages → Lecture → Sortie → Tester la sortie audio**. Saisir la fréquence, le nombre de canaux et la profondeur, tester l'ouverture, puis écouter le signal à faible niveau si souhaité. Copier le rapport. Refaire l'ouverture avec un périphérique ALSA occupé ou limité à `S32_LE`.
+- **Vérification**. Sous Windows, le dialogue a ouvert une sortie virtuelle indépendante et joué jusqu'au bout le signal de test. Sous Linux, la boucle ALSA couvre le transport et la contention. Les pilotes physiques et la reconnexion réelle restent à qualifier.
+
+### D06.02 — Aperçu et migration de listes
+
+- **Référence**. foobar2000 2.26.5, formats d'export M3U/M3U8, PLS et CUE. Pour FPL, passer par un export M3U8.
+- **Reproduction**. Dans **Fichier → Importer depuis foobar2000**, choisir un export contenant un doublon et une piste manquante. Prévisualiser les chemins, créer les nouvelles listes, puis utiliser **Annuler cet import**. Tester également une fonction Title Formatting inconnue et un changement de préfixe de montage.
+- **Vérification**. Sous Windows, la prévisualisation et l'import d'un M3U8 synthétique ont donné trois pistes dans l'ordre, dont un doublon. L'annulation a retiré la liste créée. La validation croisée sur les exports foobar2000 et les cas CUE complexes restent ouverts.
+
+### R02.01 — Profil portable et restauration
+
+- **Référence**. loobar2000 0.4 pour les profils installés et portables, les réglages et l'export de dispositions.
+- **Reproduction**. Exporter un profil depuis **Fichier**, l'importer sur un profil isolé, associer la sortie locale et redémarrer. Restaurer la version précédente et vérifier qu'une préférence hors du profil importé conserve sa valeur.
+- **Vérification**. Sur un profil portable Windows isolé, le redémarrage a appliqué la valeur de volume importée et le suivant a restauré la valeur précédente. Une préférence hors du profil importé est restée identique. Le transfert des dispositions et du matériel entre les trois systèmes reste à qualifier.
+
+### T07.01 et T08 — Comparaison PCM et ABX
+
+- **Référence**. loobar2000 0.4 pour la vérification d'intégrité et [ABX Comparator 2.2.3](https://www.foobar2000.org/components/view/foo_abx) comme référence fonctionnelle.
+- **Reproduction**. Sélectionner deux pistes locales, puis **Utilitaires → Comparer le PCM et lancer un test ABX**. Pour le PCM, vérifier des pistes identiques et une différence d'un échantillon. Pour l'ABX, écouter A, B et X, répondre dix fois, puis vérifier la révélation et le bilan.
+- **Vérification**. Sous Windows, le comparateur a localisé une différence synthétique à la trame 123 et la session ABX sur sortie virtuelle a révélé les résultats après dix essais. L'écoute sur matériel physique reste ouverte.
+
 ### U01.01 — Disposition Studio
 
 - **Référence**. loobar2000 0.2. La disposition est spécifique au projet. La référence foobar2000 2.26.5 reste utilisée pour la personnalisation des dispositions.
@@ -147,3 +171,9 @@ Pour chaque sous-cas, consigner version foobar2000, options et extensions, versi
 - **Référence**. Le composant BS2B de foobar2000 repose sur la bibliothèque Bauer de Boris Mikhaylov. Le module loobar2000 utilise cette même bibliothèque en version 3.1.0. Les préréglages Défaut, Chu Moy et Jan Meier correspondent aux paramètres publiés par le projet. [Composant et bibliothèque BS2B](https://bs2b.sourceforge.net/download.html) · [Paramètres de la bibliothèque](https://bs2b.sourceforge.net/bs2b_lib.html)
 - **Vérifié**. Sur Ubuntu 24.04 x86-64, le test charge le vrai plugin Qt, choisit Jan Meier dans son dialogue, sérialise ses réglages et alimente la chaîne avec une impulsion stéréo synthétique. Le PCM produit sur deux blocs correspond à un appel direct à `libbs2b` à 48 et 96 kHz. Le test vérifie aussi la réinitialisation du filtre, la stabilité des horodatages et du format, le rejet d’un préréglage invalide et la préservation du PCM mono.
 - **Reproduction**. Compiler avec les en-têtes et la bibliothèque de développement `libbs2b`. Exécuter `ctest -R BauerCrossfeedIntegration --output-on-failure --no-tests=error` dans le dossier du build. La comparaison vise le moteur de traitement d’origine. Les écarts éventuels de précision ou de comportement entre hôtes restent à mesurer dans foobar2000.
+
+### E02.03 — Gain PCM natif
+
+- **Référence**. Le composant SDK Reference Gain sert de référence fonctionnelle pour une multiplication du signal. Le DSP natif Gain PCM de loobar2000 utilise un réglage en décibels et est intégré au gestionnaire DSP.
+- **Reproduction**. Compiler `test_pcm_gain` et exécuter `ctest -R PcmGainIntegration --output-on-failure --no-tests=error`. Vérifier l'unité à 0 dB et le facteur 0,1 à −20 dB, ainsi que le rejet des valeurs invalides et la conservation du format, du nombre de trames et de l'horodatage.
+- **Vérification**. Le test charge le vrai module natif x86-64 et réussit sous Windows et Ubuntu. La validation macOS ARM64 reste ouverte.
