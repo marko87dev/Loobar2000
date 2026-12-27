@@ -111,7 +111,7 @@ HelpMenu::HelpMenu(ActionManager* actionManager, QObject* parent)
     helpMenu->addAction(m_aboutAction);
 
     auto* updateTimer = new QTimer(this);
-    updateTimer->setInterval(std::chrono::hours{24});
+    updateTimer->setInterval(std::chrono::hours{1});
     connect(updateTimer, &QTimer::timeout, this, [this]() { checkForUpdates(false); });
     updateTimer->start();
     QTimer::singleShot(std::chrono::seconds{15}, this, [this]() { checkForUpdates(false); });

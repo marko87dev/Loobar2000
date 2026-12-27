@@ -105,6 +105,12 @@ Pour chaque sous-cas, consigner version foobar2000, options et extensions, versi
 - **Reproduction**. Choisir une sortie exacte de A04.03 ou A04.04. Pendant la lecture d’une piste PCM entière, regarder la barre d’état avec le volume à 0 dB et les DSP, ReplayGain, tramage et fondus désactivés. Le libellé **PCM bit-perfect** doit s’afficher. Activer un traitement, modifier le volume ou sélectionner une sortie partagée. Le libellé devient **Bit-perfect inactif** et une infobulle indique la première condition qui empêche la confirmation. Mettre la lecture en pause ou l’arrêter masque l’indicateur.
 - **Vérification logicielle**. `AudioConverterTest.ExplainsChangesThatPreventBitPerfectPcm` exerce le transport, le rééchantillonnage, la réduction de précision, la permutation des canaux et les traitements. `AudioPipelineTest.ReportsBitPerfectPcmOnlyForAnActiveExactTransport`, disponible avec `BUILD_SENSITIVE_TESTING=ON`, exerce aussi l’ouverture et la fermeture du backend, ainsi que l’actualisation du tramage.
 
+### A12.01 — Inspecteur du trajet audio
+
+- **Référence**. La 0.4 de loobar2000 pour l'indicateur PCM et le format négocié des réglages. L'inspecteur de la 0.5 en développement étend ce diagnostic.
+- **Reproduction**. Pendant la lecture, cliquer sur l'indicateur PCM ou ouvrir **Réglages → Lecture → Sortie → Inspecter le trajet audio**. Laisser le dialogue ouvert pendant un changement de sortie ou le passage vers une fréquence différente. Vérifier la source décodée, le format demandé, le format négocié et la cause du changement d'état. Sur ALSA, forcer une capture stéréo à 96 kHz en `S32_LE` avec une source 24 bits et vérifier le transport annoncé.
+- **Vérification**. Le banc Ubuntu x86-64 a compilé l'application, exécuté 26 tests pipeline/ALSA et obtenu l'ouverture exclusive en `S32_LE` sur `snd-aloop`. Le scénario Windows de l'interface a montré le trajet en français et sa mise à jour après changement simulé de périphérique, de format et de tramage. La mesure sur un DAC et la vérification native Apple Silicon restent ouvertes.
+
 ### U01.01 — Disposition Studio
 
 - **Référence**. loobar2000 0.2. La disposition est spécifique au projet. La référence foobar2000 2.26.5 reste utilisée pour la personnalisation des dispositions.

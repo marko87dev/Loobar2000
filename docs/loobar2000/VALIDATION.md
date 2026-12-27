@@ -149,6 +149,13 @@ Le rapport `build/artifacts/linux-v0.4/alsa-loopback.log` enregistre le repli ex
 - 986 tests CTest réussis sous Ubuntu et Arch. Une campagne Ubuntu avec les tests sensibles activés a réussi les 82 cas sélectionnés du moteur et du pipeline, dont l’indicateur bit-perfect, le rééchantillonnage, le passage sans blanc et la reprise.
 - Les journaux du banc sont dans `build/artifacts/linux-v0.4/pcm-audit`. Deux essais PipeWire avec un périphérique virtuel ont capturé 96 000 trames à 48 kHz où loobar2000 et un autre lecteur jouaient simultanément, avec le DEB puis l’AppImage.
 
+## Inspecteur audio et mises à jour 0.5
+
+- Ubuntu x86-64. Compilation et démarrage hors écran. Les 26 tests ciblés du pipeline et d'ALSA passent. La boucle `snd-aloop` confirme la négociation de `S32_LE` pour une source 24 bits à 96 kHz et la réservation sur quatre sous-flux. Les journaux sont dans `build/artifacts/inspector-v05-linux`.
+- Windows x86-64. Suite de 924 tests et scénario de l'inspecteur ouvert depuis l'indicateur PCM, avec mise à jour en français après une transition simulée du format et du périphérique. Les journaux sont dans `build/artifacts/inspector-v05-windows`.
+- Le scénario Windows interroge la release publique GitHub. Les essais couvrent la version déjà à jour, la détection manuelle et automatique d'une version plus récente et l'erreur réseau. Le réglage automatique est actif par défaut, au plus une vérification par jour. Pour l'utilisateur, le bouton d'une notification ouvre la page de téléchargement.
+- macOS ARM64 et DAC physiques restent à qualifier.
+
 ## Écarts et conditions de validation
 
 La campagne de sortie exclusive de loobar2000 0.2 est documentée dans [A04.03](PARITE.md#a0403--sortie-exclusive-et-format-pcm-exact). Les nouveaux paquets sont dans `build/artifacts/linux-exclusive` et `build/artifacts/windows-exclusive`. Le rapport de contention ALSA utilise la boucle noyau `snd-aloop` et la validation Windows utilise le paquet portable extrait avec un profil isolé.

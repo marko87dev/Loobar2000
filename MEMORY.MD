@@ -52,7 +52,7 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 
 ## Reprise
 
-Le [plan 0.5](docs/loobar2000/PLAN.md#feuille-de-route-05) fixe le prochain jalon. Commencer par l'inspecteur du trajet audio, puis le test de sortie. Enchaîner la migration foobar2000, les profils portables, la comparaison PCM, l'ABX et les portages natifs prioritaires. La qualification Apple Silicon avance dès qu'un exécuteur est disponible.
+Le [plan 0.5](docs/loobar2000/PLAN.md#feuille-de-route-05) fixe le prochain jalon. La branche de développement dispose de l'inspecteur du trajet audio et de la vérification des mises à jour dans **Aide**. Le prochain lot est le test de sortie, suivi de la migration foobar2000, des profils portables, de la comparaison PCM, de l'ABX et des portages natifs prioritaires. La qualification Apple Silicon dépend d'un exécuteur disponible.
 
 1. Reprendre les écarts et preuves de [validation](docs/loobar2000/VALIDATION.md). Compiler et tester le fork sur Mac ARM64 dès qu'un runner Apple Silicon est accessible.
 2. Qualifier les sorties audio et le gapless sur les périphériques du banc Hi-Fi, avec mesure au point de capture.
