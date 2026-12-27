@@ -13970,6 +13970,34 @@ Utilisé également dans les éditeurs de notation lorsque ‘Utilisez des symbo
         <source>Open the about dialog</source>
         <translation>Ouvrir la fenêtre &quot; À propos &quot;</translation>
     </message>
+    <message>
+        <source>Check for updates</source>
+        <translation>Rechercher des mises à jour</translation>
+    </message>
+    <message>
+        <source>Automatically check for updates</source>
+        <translation>Rechercher automatiquement les mises à jour</translation>
+    </message>
+    <message>
+        <source>Could not check for updates. Please try again later.</source>
+        <translation>Impossible de rechercher des mises à jour. Réessaie plus tard.</translation>
+    </message>
+    <message>
+        <source>You already have the latest version.</source>
+        <translation>Tu utilises déjà la dernière version.</translation>
+    </message>
+    <message>
+        <source>loobar2000 %1 is available. You have version %2.</source>
+        <translation>loobar2000 %1 est disponible. La version installée est la %2.</translation>
+    </message>
+    <message>
+        <source>Software updates</source>
+        <translation>Mises à jour</translation>
+    </message>
+    <message>
+        <source>Open release page</source>
+        <translation>Ouvrir la page de téléchargement</translation>
+    </message>
 </context>
 <context>
     <name>Fooyin::IconPickerDialog</name>
@@ -19866,6 +19894,10 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
         <location filename="../../src/gui/settings/playback/outputpage.cpp" line="171"/>
         <source>Device buffer: %L1 ms</source>
         <translation>Tampon du périphérique : %L1 ms</translation>
+    </message>
+    <message>
+        <source>Inspect audio signal path</source>
+        <translation>Inspecter le trajet audio</translation>
     </message>
 </context>
 <context>
@@ -31186,6 +31218,10 @@ Des valeurs plus élevées augmentent le détail et l&apos;utilisation de la mé
         <source>Buffering stream…</source>
         <translation>Un flux de tampons...</translation>
     </message>
+    <message>
+        <source>Inspect audio signal path</source>
+        <translation>Inspecter le trajet audio</translation>
+    </message>
 </context>
 <context>
     <name>Fooyin::SwatchButton</name>
@@ -37601,5 +37637,128 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <message><source>Studio Light</source><translation>Studio clair</translation></message>
     <message><source>Contour Dark</source><translation>Contour sombre</translation></message>
     <message><source>Contour Light</source><translation>Contour clair</translation></message>
+</context>
+<context>
+    <name>Fooyin::SignalPathDialog</name>
+    <message>
+        <source>Audio signal path</source>
+        <translation>Trajet audio</translation>
+    </message>
+    <message>
+        <source>Unavailable</source>
+        <translation>Indisponible</translation>
+    </message>
+    <message>
+        <source>%L1 Hz · %2-bit float · %3 channels</source>
+        <translation>%L1 Hz · %2 bits flottants · %3 canaux</translation>
+    </message>
+    <message>
+        <source>%L1 Hz · %2-bit PCM · %3 channels</source>
+        <translation>%L1 Hz · PCM %2 bits · %3 canaux</translation>
+    </message>
+    <message>
+        <source>Bit-perfect PCM to the output backend</source>
+        <translation>PCM bit-perfect jusqu’au module de sortie</translation>
+    </message>
+    <message>
+        <source>No active output</source>
+        <translation>Aucune sortie active</translation>
+    </message>
+    <message>
+        <source>Exact PCM transport is unconfirmed</source>
+        <translation>Le transport PCM exact reste à confirmer</translation>
+    </message>
+    <message>
+        <source>The output rate, channel layout or PCM precision differs from the decoded signal.</source>
+        <translation>La fréquence, la disposition des canaux ou la précision PCM diffère du signal décodé.</translation>
+    </message>
+    <message>
+        <source>Audio processing changes the signal</source>
+        <translation>Un traitement audio modifie le signal</translation>
+    </message>
+    <message>
+        <source>ReplayGain processing is enabled</source>
+        <translation>Le traitement ReplayGain est activé</translation>
+    </message>
+    <message>
+        <source>Playback gain differs from unity</source>
+        <translation>Le gain de lecture diffère de 0 dB</translation>
+    </message>
+    <message>
+        <source>Output dithering is enabled</source>
+        <translation>Le tramage de sortie est activé</translation>
+    </message>
+    <message>
+        <source>A fade or crossfade is enabled</source>
+        <translation>Un fondu ou un fondu enchaîné est activé</translation>
+    </message>
+    <message>
+        <source>Decoded source: %1</source>
+        <translation>Source décodée : %1</translation>
+    </message>
+    <message>
+        <source>Requested output: %1</source>
+        <translation>Format de sortie demandé : %1</translation>
+    </message>
+    <message>
+        <source>Negotiated output: %1</source>
+        <translation>Format de sortie négocié : %1</translation>
+    </message>
+    <message>
+        <source>Backend: %1</source>
+        <translation>Module de sortie : %1</translation>
+    </message>
+    <message>
+        <source>Device: %1</source>
+        <translation>Périphérique : %1</translation>
+    </message>
+    <message>
+        <source>Native PCM format: %1</source>
+        <translation>Format PCM natif : %1</translation>
+    </message>
+    <message>
+        <source>Significant bits reported by the driver: %1</source>
+        <translation>Bits utiles annoncés par le pilote : %1</translation>
+    </message>
+    <message>
+        <source>Sample rate change: %L1 → %L2 Hz</source>
+        <translation>Changement de fréquence : %L1 → %L2 Hz</translation>
+    </message>
+    <message>
+        <source>Wider integer transport preserves the source precision.</source>
+        <translation>Le conteneur entier plus large préserve la précision de la source.</translation>
+    </message>
+    <message>
+        <source>Device buffer: %L1 ms</source>
+        <translation>Tampon du périphérique : %L1 ms</translation>
+    </message>
+    <message>
+        <source>Output error: %1</source>
+        <translation>Erreur de sortie : %1</translation>
+    </message>
+    <message>
+        <source>DSP: %1</source>
+        <translation>DSP : %1</translation>
+    </message>
+    <message>
+        <source>ReplayGain: %L1 dB</source>
+        <translation>ReplayGain : %L1 dB</translation>
+    </message>
+    <message>
+        <source>Playback gain: %L1%</source>
+        <translation>Gain de lecture : %L1 %</translation>
+    </message>
+    <message>
+        <source>Dither enabled</source>
+        <translation>Tramage activé</translation>
+    </message>
+    <message>
+        <source>Fades or crossfade enabled</source>
+        <translation>Fondus ou fondu enchaîné activés</translation>
+    </message>
+    <message>
+        <source>The status describes the player and its output backend. It does not measure the DAC.</source>
+        <translation>Cet état décrit le trajet depuis le lecteur jusqu’au module de sortie. Il ne mesure pas le DAC.</translation>
+    </message>
 </context>
 </TS>

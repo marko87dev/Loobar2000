@@ -21,6 +21,7 @@
 
 #include "dialog/aboutdialog.h"
 
+#include <core/coresettings.h>
 #include <gui/guiconstants.h>
 #include <gui/iconloader.h>
 #include <utils/actions/actioncontainer.h>
@@ -28,16 +29,38 @@
 #include <utils/utils.h>
 
 #include <QAction>
+#include <QCoreApplication>
+#include <QDateTime>
 #include <QDesktopServices>
 #include <QIcon>
-#include <QMainWindow>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QMessageBox>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QTimer>
 #include <QUrl>
+#include <QVersionNumber>
+
+#include <chrono>
+#include <utility>
+
+namespace {
+constexpr auto AutoUpdatesKey       = "Updates/AutomaticCheck";
+constexpr auto LastCheckKey         = "Updates/LastCheck";
+constexpr auto LastNotificationKey  = "Updates/LastNotification";
+constexpr auto CheckIntervalSeconds = 24 * 60 * 60;
+constexpr auto MaxReleaseResponse   = 1024 * 1024;
+} // namespace
 
 namespace Fooyin {
 HelpMenu::HelpMenu(ActionManager* actionManager, QObject* parent)
     : QObject{parent}
     , m_actionManager{actionManager}
     , m_aboutAction{new QAction(tr("&About"), this)}
+    , m_updateNetwork{new QNetworkAccessManager(this)}
 {
     auto* helpMenu = m_actionManager->actionContainer(Constants::Menus::Help);
 
@@ -69,7 +92,111 @@ HelpMenu::HelpMenu(ActionManager* actionManager, QObject* parent)
     helpMenu->addAction(scripting);
     helpMenu->addAction(searching);
     helpMenu->addAction(faq);
+    auto* checkUpdates = new QAction(tr("Check for updates"), this);
+    connect(checkUpdates, &QAction::triggered, this, [this]() { checkForUpdates(true); });
+    helpMenu->addAction(checkUpdates);
+
+    auto* automaticUpdates = new QAction(tr("Automatically check for updates"), this);
+    automaticUpdates->setCheckable(true);
+    automaticUpdates->setChecked(FySettings{}.value(QLatin1String(AutoUpdatesKey), true).toBool());
+    connect(automaticUpdates, &QAction::toggled, this, [this](bool enabled) {
+        FySettings settings;
+        settings.setValue(QLatin1String(AutoUpdatesKey), enabled);
+        if(enabled) {
+            checkForUpdates(false);
+        }
+    });
+    helpMenu->addAction(automaticUpdates);
     helpMenu->addAction(m_aboutAction);
+
+    auto* updateTimer = new QTimer(this);
+    updateTimer->setInterval(std::chrono::hours{24});
+    connect(updateTimer, &QTimer::timeout, this, [this]() { checkForUpdates(false); });
+    updateTimer->start();
+    QTimer::singleShot(std::chrono::seconds{15}, this, [this]() { checkForUpdates(false); });
+}
+
+void HelpMenu::checkForUpdates(bool manual)
+{
+    if(m_updateReply) {
+        m_manualUpdateCheck = m_manualUpdateCheck || manual;
+        return;
+    }
+
+    FySettings settings;
+    const auto now       = QDateTime::currentSecsSinceEpoch();
+    const auto lastCheck = settings.value(QLatin1String(LastCheckKey)).toLongLong();
+    if(!manual
+       && (!settings.value(QLatin1String(AutoUpdatesKey), true).toBool()
+           || (lastCheck <= now && now - lastCheck < CheckIntervalSeconds))) {
+        return;
+    }
+
+    settings.setValue(QLatin1String(LastCheckKey), now);
+    m_manualUpdateCheck = manual;
+    QNetworkRequest request{QUrl{QStringLiteral("https://api.github.com/repos/marko87dev/Loobar2000/releases/latest")}};
+    request.setRawHeader("Accept", "application/vnd.github+json");
+    request.setRawHeader("User-Agent", "loobar2000");
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    request.setTransferTimeout(10000);
+    m_updateReply = m_updateNetwork->get(request);
+    m_updateReply->setReadBufferSize(MaxReleaseResponse);
+    connect(m_updateReply, &QNetworkReply::readyRead, this, [this]() {
+        if(m_updateReply->bytesAvailable() >= MaxReleaseResponse) {
+            m_updateReply->abort();
+        }
+    });
+    connect(m_updateReply, &QNetworkReply::finished, this, [this]() {
+        auto* reply            = std::exchange(m_updateReply, nullptr);
+        const bool manualCheck = std::exchange(m_manualUpdateCheck, false);
+        const bool success     = reply->error() == QNetworkReply::NoError
+                              && reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200;
+        const auto release     = success ? QJsonDocument::fromJson(reply->readAll()).object() : QJsonObject{};
+        reply->deleteLater();
+
+        FySettings settings;
+        if(!manualCheck && !settings.value(QLatin1String(AutoUpdatesKey), true).toBool()) {
+            return;
+        }
+
+        const auto tag = release.value(QStringLiteral("tag_name")).toString();
+        static const QRegularExpression stableTag{QStringLiteral(R"(^v([0-9]{1,6}\.[0-9]{1,6}(?:\.[0-9]{1,6})?)$)")};
+        const auto match     = stableTag.match(tag);
+        const auto version   = QVersionNumber::fromString(match.captured(1)).normalized();
+        const auto installed = QVersionNumber::fromString(QCoreApplication::applicationVersion()).normalized();
+
+        QString message;
+        QUrl download;
+        if(version.isNull() || installed.isNull() || release.value(QStringLiteral("draft")).toBool(true)
+           || release.value(QStringLiteral("prerelease")).toBool(true)) {
+            if(manualCheck) {
+                message = tr("Could not check for updates. Please try again later.");
+            }
+        }
+        else if(version <= installed) {
+            if(manualCheck) {
+                message = tr("You already have the latest version.");
+            }
+        }
+        else if(manualCheck || settings.value(QLatin1String(LastNotificationKey)).toString() != tag) {
+            settings.setValue(QLatin1String(LastNotificationKey), tag);
+            message  = tr("loobar2000 %1 is available. You have version %2.")
+                           .arg(match.captured(1), QCoreApplication::applicationVersion());
+            download = QUrl{QStringLiteral("https://github.com/marko87dev/Loobar2000/releases/tag/") + tag};
+        }
+
+        if(message.isEmpty()) {
+            return;
+        }
+        auto* dialog = new QMessageBox(QMessageBox::Information, tr("Software updates"), message, QMessageBox::Close,
+                                       Utils::getMainWindow());
+        dialog->setAttribute(Qt::WA_DeleteOnClose);
+        if(!download.isEmpty()) {
+            auto* openRelease = dialog->addButton(tr("Open release page"), QMessageBox::ActionRole);
+            connect(openRelease, &QPushButton::clicked, dialog, [download]() { QDesktopServices::openUrl(download); });
+        }
+        dialog->show();
+    });
 }
 
 void HelpMenu::refreshApplicationIcon()

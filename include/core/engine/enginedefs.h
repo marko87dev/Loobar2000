@@ -163,6 +163,23 @@ struct PlaybackOutputInfo
     bool operator==(const PlaybackOutputInfo&) const = default;
 };
 
+struct PlaybackSignalPath
+{
+    PlaybackOutputInfo output;
+    AudioFormat source;
+    AudioFormat requested;
+    QString backend;
+    QString transportFormat;
+    QString error;
+    PcmPathState state{PcmPathState::Unavailable};
+    int significantBits{0};
+    bool exact{false};
+    bool dither{false};
+    bool fades{false};
+
+    bool operator==(const PlaybackSignalPath&) const = default;
+};
+
 //! Analysis frame types produced by the analysis bus.
 enum AnalysisDataType : uint32_t
 {
@@ -363,6 +380,7 @@ Q_DECLARE_METATYPE(Fooyin::Engine::AboutToFinishContext)
 Q_DECLARE_METATYPE(Fooyin::Engine::PlaybackItem)
 Q_DECLARE_METATYPE(Fooyin::Engine::TrackCommitContext)
 Q_DECLARE_METATYPE(Fooyin::Engine::PlaybackOutputInfo)
+Q_DECLARE_METATYPE(Fooyin::Engine::PlaybackSignalPath)
 Q_DECLARE_METATYPE(Fooyin::Engine::PcmPathState)
 Q_DECLARE_METATYPE(Fooyin::Engine::AnalysisDataTypes)
 Q_DECLARE_METATYPE(Fooyin::LevelFrame)

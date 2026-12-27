@@ -19,6 +19,7 @@
 
 #include "statuswidget.h"
 
+#include "dialog/signalpathdialog.h"
 #include "guistyleutils.h"
 #include "internalguisettings.h"
 
@@ -122,7 +123,7 @@ public:
     StatusLabel* m_statusText;
     StatusLabel* m_messageText;
     StatusLabel* m_selectionText;
-    QLabel* m_pcmStatus;
+    QToolButton* m_pcmStatus;
 
     QString m_playingScript;
     QString m_selectionScript;
@@ -154,7 +155,7 @@ StatusWidgetPrivate::StatusWidgetPrivate(StatusWidget* self, Application* core, 
     , m_statusText{new StatusLabel(m_self)}
     , m_messageText{new StatusLabel(m_self)}
     , m_selectionText{new StatusLabel(m_self)}
-    , m_pcmStatus{new QLabel(m_self)}
+    , m_pcmStatus{new QToolButton(m_self)}
 {
     auto* layout = new QHBoxLayout(m_self);
     layout->setContentsMargins(5, 0, 5, 0);
@@ -179,6 +180,11 @@ StatusWidgetPrivate::StatusWidgetPrivate(StatusWidget* self, Application* core, 
     m_playingText->hide();
     m_messageText->hide();
     m_pcmStatus->setObjectName(u"playbackPcmStatus"_s);
+    m_pcmStatus->setAutoRaise(true);
+    m_pcmStatus->setFocusPolicy(Qt::StrongFocus);
+    m_pcmStatus->setAccessibleName(tr("Inspect audio signal path"));
+    QObject::connect(m_pcmStatus, &QToolButton::clicked, this,
+                     [this]() { showSignalPathDialog(m_playerController, m_self); });
     auto pcmFont = m_pcmStatus->font();
     pcmFont.setBold(true);
     m_pcmStatus->setFont(pcmFont);

@@ -73,6 +73,7 @@ public:
     [[nodiscard]] QString decoder() const;
     /** Returns current post-DSP output and processing information. */
     [[nodiscard]] Engine::PlaybackOutputInfo playbackOutputInfo() const;
+    [[nodiscard]] Engine::PlaybackSignalPath playbackSignalPath() const;
     [[nodiscard]] Engine::PcmPathState pcmPathState() const;
     /** Returns @c true if the current track can be seeked. */
     [[nodiscard]] bool currentTrackSeekable() const;
@@ -149,6 +150,7 @@ public:
     void setBitrate(int bitrate);
     void setDecoder(const QString& decoder);
     void setPlaybackOutputInfo(const Fooyin::Engine::PlaybackOutputInfo& info);
+    void setPlaybackSignalPath(const Fooyin::Engine::PlaybackSignalPath& path);
     void setPcmPathState(Fooyin::Engine::PcmPathState state);
     void setCurrentTrackSeekable(bool seekable);
 
@@ -220,6 +222,7 @@ Q_SIGNALS:
     void positionChangedSeconds(uint64_t seconds);
     void bitrateChanged(int bitrate);
     void playbackOutputInfoChanged(const Fooyin::Engine::PlaybackOutputInfo& info);
+    void playbackSignalPathChanged(const Fooyin::Engine::PlaybackSignalPath& path);
     void pcmPathStateChanged(Fooyin::Engine::PcmPathState state);
     void positionMoved(uint64_t ms);
     void abRepeatRangeChanged();

@@ -115,6 +115,8 @@ EngineHandler::EngineHandler(std::shared_ptr<AudioLoader> audioLoader, PlayerCon
     QObject::connect(m_engine, &AudioEngine::bitrateChanged, m_playerController, &PlayerController::setBitrate);
     QObject::connect(m_engine, &AudioEngine::playbackOutputInfoChanged, m_playerController,
                      &PlayerController::setPlaybackOutputInfo);
+    QObject::connect(m_engine, &AudioEngine::playbackSignalPathChanged, m_playerController,
+                     &PlayerController::setPlaybackSignalPath);
     QObject::connect(m_engine, &AudioEngine::pcmPathStateChanged, m_playerController,
                      &PlayerController::setPcmPathState);
     QObject::connect(m_engine, &AudioEngine::stateChanged, this, &EngineHandler::handleStateChange);
@@ -1250,6 +1252,12 @@ void EngineHandler::addOutput(const QString& name, OutputCreator output)
         qCWarning(ENG_HANDLER) << "Output" << name << "already registered";
         return;
     }
-    m_outputs.emplace(name, std::move(output));
+    m_outputs.emplace(name, [name, create = std::move(output)]() {
+        auto backend = create();
+        if(backend) {
+            backend->setProperty(OutputBackendNameProperty, name);
+        }
+        return backend;
+    });
 }
 } // namespace Fooyin

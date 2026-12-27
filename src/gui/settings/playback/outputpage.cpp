@@ -19,6 +19,7 @@
 
 #include "outputpage.h"
 
+#include "dialog/signalpathdialog.h"
 #include "playbacksettingsutils.h"
 
 #include <core/coresettings.h>
@@ -34,6 +35,7 @@
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QPushButton>
 #include <QSizePolicy>
 #include <QSpinBox>
 
@@ -151,6 +153,9 @@ OutputPageWidget::OutputPageWidget(EngineController* engine, PlayerController* p
     m_negotiatedFormat->setTextInteractionFlags(Qt::TextSelectableByMouse);
     deviceLayout->addWidget(formatLabel, row, 0, Qt::AlignTop);
     deviceLayout->addWidget(m_negotiatedFormat, row++, 1);
+    auto* inspect = new QPushButton(tr("Inspect audio signal path"), this);
+    deviceLayout->addWidget(inspect, row++, 1, Qt::AlignLeft);
+    connect(inspect, &QPushButton::clicked, this, [this, player]() { showSignalPathDialog(player, this); });
     deviceLayout->setColumnStretch(1, 1);
 
     const auto showNegotiatedFormat = [this](const Engine::PlaybackOutputInfo& info) {

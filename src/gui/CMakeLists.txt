@@ -894,6 +894,8 @@ set(SOURCES
     widgets/specialvaluespinbox.cpp
     widgets/statuswidget.cpp
     widgets/statuswidget.h
+    dialog/signalpathdialog.cpp
+    dialog/signalpathdialog.h
     widgets/swatchbutton.cpp
     widgets/swatchbutton.h
     widgets/textinputdialog.cpp

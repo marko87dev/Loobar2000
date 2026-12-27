@@ -205,6 +205,7 @@ Q_SIGNALS:
     void bitrateChanged(int bitrate);
     void volumeChanged(double volume);
     void playbackOutputInfoChanged(const Fooyin::Engine::PlaybackOutputInfo& info);
+    void playbackSignalPathChanged(const Fooyin::Engine::PlaybackSignalPath& path);
     void pcmPathStateChanged(Fooyin::Engine::PcmPathState state);
 
     void levelReady(const Fooyin::LevelFrame& frame);

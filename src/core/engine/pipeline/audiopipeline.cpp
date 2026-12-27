@@ -449,6 +449,7 @@ void AudioPipeline::setOutput(std::unique_ptr<AudioOutput> output)
         }
 
         pipeline.m_outputUnit.setOutput(std::move(output));
+        pipeline.m_requestedOutputFormat = {};
         pipeline.m_outputUnit.setOutputSupportsVolume(!pipeline.m_outputUnit.output()
                                                       || pipeline.m_outputUnit.output()->supportsVolumeControl());
 
@@ -543,7 +544,8 @@ bool AudioPipeline::init(const AudioFormat& format)
                                             std::memory_order_release);
         }
 
-        if(pipeline.m_outputUnit.output()->init(pipeline.m_renderer.outputFormat())) {
+        pipeline.m_requestedOutputFormat = pipeline.m_renderer.outputFormat();
+        if(pipeline.m_outputUnit.output()->init(pipeline.m_requestedOutputFormat)) {
             const AudioFormat actualFormat = pipeline.m_outputUnit.output()->format();
 
             const bool sampleRateMismatch
@@ -659,6 +661,8 @@ void AudioPipeline::uninit()
     }
 
     enqueueAndWait([](AudioPipeline& pipeline) {
+        pipeline.m_requestedOutputFormat = {};
+        pipeline.setLastInitError({});
         if(pipeline.m_outputUnit.output() && pipeline.m_outputUnit.output()->initialised()) {
             pipeline.m_outputUnit.output()->uninit();
         }
@@ -1428,14 +1432,19 @@ AudioPipeline::RuntimeOutputInfo AudioPipeline::runtimeOutputInfo() const
 {
     return onAudioThread([](const AudioPipeline& pipeline) {
         RuntimeOutputInfo info;
-        info.bufferFrames = pipeline.m_outputUnit.bufferFrames();
-        info.inputFormat  = pipeline.m_renderer.inputFormat();
-        info.dither       = pipeline.m_ditherEnabled;
-        info.fading       = pipeline.m_outputFader.isFading();
+        info.bufferFrames    = pipeline.m_outputUnit.bufferFrames();
+        info.inputFormat     = pipeline.m_renderer.inputFormat();
+        info.requestedFormat = pipeline.m_requestedOutputFormat;
+        info.error           = pipeline.lastInitError();
+        info.dither          = pipeline.m_ditherEnabled;
+        info.fading          = pipeline.m_outputFader.isFading();
         if(const auto* output = pipeline.m_outputUnit.output()) {
-            info.device = output->device();
+            info.device      = output->device();
+            info.backendName = output->property(OutputBackendNameProperty).toString();
             if(output->initialised() && pipeline.m_outputUnit.isOutputInitialized()) {
-                info.format = pipeline.m_renderer.outputFormat();
+                info.format          = pipeline.m_renderer.outputFormat();
+                info.nativePcmFormat = output->property(NativePcmFormatProperty).toString();
+                info.significantBits = output->property(NativePcmSignificantBitsProperty).toInt();
                 info.exactPcmTransport
                     = output->format() == info.format && output->property(ExactPcmTransportProperty).toBool();
             }

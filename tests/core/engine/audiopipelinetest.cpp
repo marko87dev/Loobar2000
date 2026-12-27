@@ -441,12 +441,19 @@ TEST(AudioPipelineTest, ReportsBitPerfectPcmOnlyForAnActiveExactTransport)
     AudioPipeline pipeline;
     auto output = std::make_unique<FakeAudioOutput>();
     output->setProperty(ExactPcmTransportProperty, true);
+    output->setProperty(OutputBackendNameProperty, u"Test backend"_s);
+    output->setProperty(NativePcmFormatProperty, u"S24_LE"_s);
+    output->setProperty(NativePcmSignificantBitsProperty, 24);
     pipeline.setOutput(std::move(output));
     pipeline.start();
     ASSERT_TRUE(pipeline.init(source));
 
     const auto runtime = pipeline.runtimeOutputInfo();
     EXPECT_EQ(runtime.inputFormat, source);
+    EXPECT_EQ(runtime.requestedFormat.sampleFormat(), SampleFormat::S24In32);
+    EXPECT_EQ(runtime.backendName, u"Test backend"_s);
+    EXPECT_EQ(runtime.nativePcmFormat, u"S24_LE"_s);
+    EXPECT_EQ(runtime.significantBits, 24);
     EXPECT_TRUE(runtime.exactPcmTransport);
     Engine::PlaybackOutputInfo info;
     info.format = runtime.format;
@@ -457,6 +464,8 @@ TEST(AudioPipelineTest, ReportsBitPerfectPcmOnlyForAnActiveExactTransport)
     pipeline.uninit();
     EXPECT_FALSE(pipeline.runtimeOutputInfo().exactPcmTransport);
     EXPECT_FALSE(pipeline.runtimeOutputInfo().format.isValid());
+    EXPECT_FALSE(pipeline.runtimeOutputInfo().requestedFormat.isValid());
+    EXPECT_TRUE(pipeline.runtimeOutputInfo().nativePcmFormat.isEmpty());
     pipeline.stop();
 }
 
@@ -477,6 +486,7 @@ TEST(AudioPipelineTest, AutomaticallyResamplesToBackendSampleRate)
 
     ASSERT_TRUE(pipeline.init(inputFormat));
     EXPECT_EQ(pipeline.outputFormat().sampleRate(), 48000);
+    EXPECT_EQ(pipeline.runtimeOutputInfo().requestedFormat.sampleRate(), 44100);
 
     auto stream = StreamFactory::createStream(inputFormat, 8192);
     std::vector<double> samples(4096, 0.25);

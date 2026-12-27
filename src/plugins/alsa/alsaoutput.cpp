@@ -813,6 +813,8 @@ bool AlsaOutput::initAlsa()
                       .arg(QString::fromLatin1(snd_pcm_format_name(requestedFormat)));
         return false;
     }
+    setProperty(NativePcmFormatProperty, QString::fromLatin1(snd_pcm_format_name(m_alsaFormat)));
+    setProperty(NativePcmSignificantBitsProperty, std::max(0, significantBits));
 
     if(checkError(snd_pcm_get_params(handle, &m_bufferSize, &m_periodSize), "Failed to read ALSA buffer size")) {
         return false;

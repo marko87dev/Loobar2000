@@ -34,6 +34,7 @@ Les phases sont décrites dans le [plan](PLAN.md). Les lignes se déclinent par 
 | T05 | Métadonnées en ligne et appariement | Partiel | P5 | Jeux de réponses enregistrés, édition avant application, erreur et limites de fournisseur. |
 | T06 | Renommer, copier, déplacer, prévisualiser et mettre à jour les chemins | Hérité | P5 | Collision, disque plein, montage distant, annulation et restauration. |
 | T07 | Intégrité de fichier et comparaison PCM | Partiel | P5 | Cas identiques, différents, lecture incomplète et pistes à fréquences incompatibles. |
+| T08 | Comparaison ABX en double aveugle | À développer | P5/P6 | Écoute alignée de deux sources, identité de X masquée pendant les essais, résultats statistiques reproductibles. Référence fonctionnelle : [ABX Comparator 2.2.3](https://www.foobar2000.org/components/view/foo_abx). Reproduction prévue : comparer deux sources autorisées à partir du même passage, enregistrer les réponses puis vérifier la révélation et le bilan de fin. Statut : prévu. |
 | C01 | Convertisseur et presets, par piste/joint/chapitres | Hérité | P5 | Sortie valide, tags, chapitres, CUE et réapplication du même profil. |
 | C02 | Encodage externe, arguments, reprise et diagnostics | Partiel | P5 | Matrice codecs et CLI, espaces/Unicode, annulation et isolation des fichiers temporaires. |
 | C03 | DSP/ReplayGain en conversion, traitements après export | Partiel | P5 | Vérifier le pipeline exporté, les échecs par lot et leur visibilité. |

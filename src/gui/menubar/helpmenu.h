@@ -23,6 +23,8 @@
 #include <QPointer>
 
 class QAction;
+class QNetworkAccessManager;
+class QNetworkReply;
 
 namespace Fooyin {
 class ActionManager;
@@ -39,9 +41,13 @@ public:
 
 private:
     void showAboutDialog();
+    void checkForUpdates(bool manual);
 
     ActionManager* m_actionManager;
     QAction* m_aboutAction;
     QPointer<AboutDialog> m_aboutDialog;
+    QNetworkAccessManager* m_updateNetwork;
+    QNetworkReply* m_updateReply{nullptr};
+    bool m_manualUpdateCheck{false};
 };
 } // namespace Fooyin

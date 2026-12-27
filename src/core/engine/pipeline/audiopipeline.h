@@ -135,6 +135,11 @@ public:
         QString device;
         int bufferFrames{0};
         AudioFormat inputFormat;
+        AudioFormat requestedFormat;
+        QString backendName;
+        QString nativePcmFormat;
+        QString error;
+        int significantBits{0};
         bool exactPcmTransport{false};
         bool dither{false};
         bool fading{false};
@@ -679,6 +684,7 @@ private:
     RenderPhase m_renderPhase;
 
     SampleFormat m_outputBitdepth;
+    AudioFormat m_requestedOutputFormat;
     bool m_ditherEnabled;
     bool m_autoResampleEnabled;
     QStringList m_preferredResamplerNames;
