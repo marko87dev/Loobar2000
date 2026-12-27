@@ -12557,6 +12557,26 @@ Ces paramètres ne s&apos;appliquent qu&apos;au titre.</translation>
         <source>Display</source>
         <translation>Affichage</translation>
     </message>
+    <message>
+        <source>Compare PCM and run ABX…</source>
+        <translation>Comparer le PCM et lancer un test ABX…</translation>
+    </message>
+    <message>
+        <source>Import from foobar2000…</source>
+        <translation>Importer depuis foobar2000…</translation>
+    </message>
+    <message>
+        <source>Export portable profile…</source>
+        <translation>Exporter un profil portable…</translation>
+    </message>
+    <message>
+        <source>Import portable profile…</source>
+        <translation>Importer un profil portable…</translation>
+    </message>
+    <message>
+        <source>Restore previous profile…</source>
+        <translation>Restaurer le profil précédent…</translation>
+    </message>
 </context>
 <context>
     <name>Fooyin::GuiBackgroundPage</name>
@@ -19898,6 +19918,10 @@ Supprime l&apos;original : supprime le fichier ou la balise précédent après l
     <message>
         <source>Inspect audio signal path</source>
         <translation>Inspecter le trajet audio</translation>
+    </message>
+    <message>
+        <source>Test audio output</source>
+        <translation>Tester la sortie audio</translation>
     </message>
 </context>
 <context>
@@ -37759,6 +37783,357 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
     <message>
         <source>The status describes the player and its output backend. It does not measure the DAC.</source>
         <translation>Cet état décrit le trajet depuis le lecteur jusqu’au module de sortie. Il ne mesure pas le DAC.</translation>
+    </message>
+</context>
+<context>
+    <name>Fooyin::MigrationDialog</name>
+    <message>
+        <source>Choose playlists and preview…</source>
+        <translation>Choisir les listes de lecture et afficher l’aperçu…</translation>
+    </message>
+    <message>
+        <source>Create new playlists</source>
+        <translation>Créer les nouvelles listes de lecture</translation>
+    </message>
+    <message>
+        <source>Undo this import</source>
+        <translation>Annuler cet import</translation>
+    </message>
+    <message>
+        <source>Import from foobar2000</source>
+        <translation>Importer depuis foobar2000</translation>
+    </message>
+    <message>
+        <source>Paste a Title Formatting script to check its functions.</source>
+        <translation>Colle un script de mise en forme de titre pour vérifier ses fonctions.</translation>
+    </message>
+    <message>
+        <source>Export your playlists as M3U8, M3U, PLS or CUE. Use the optional path fields when moving between computers.</source>
+        <translation>Exporte tes listes de lecture en M3U8, M3U, PLS ou CUE. Indique les préfixes de chemin si tu changes de machine.</translation>
+    </message>
+    <message>
+        <source>Old path prefix</source>
+        <translation>Ancien préfixe de chemin</translation>
+    </message>
+    <message>
+        <source>New path prefix</source>
+        <translation>Nouveau préfixe de chemin</translation>
+    </message>
+    <message>
+        <source>Title Formatting</source>
+        <translation>Mise en forme de titre</translation>
+    </message>
+    <message>
+        <source>Use script for the window title</source>
+        <translation>Utiliser le script dans le titre de la fenêtre</translation>
+    </message>
+    <message>
+        <source>The script is now used for the window title.</source>
+        <translation>Le titre de la fenêtre utilise désormais le script.</translation>
+    </message>
+    <message>
+        <source>All function names in the script were recognised.</source>
+        <translation>Tous les noms de fonction du script sont reconnus.</translation>
+    </message>
+    <message>
+        <source>Unrecognised functions: %1</source>
+        <translation>Fonctions inconnues : %1</translation>
+    </message>
+    <message>
+        <source>Playlist exports (*.m3u *.m3u8 *.pls *.cue *.fpl)</source>
+        <translation>Exports de listes de lecture (*.m3u *.m3u8 *.pls *.cue *.fpl)</translation>
+    </message>
+    <message>
+        <source>Fill both path prefixes or leave them both empty.</source>
+        <translation>Renseigne les deux préfixes de chemin ou laisse-les tous deux vides.</translation>
+    </message>
+    <message>
+        <source>Reading playlist exports…</source>
+        <translation>Lecture des listes exportées…</translation>
+    </message>
+    <message>
+        <source>Export this playlist as M3U8 in foobar2000 first.</source>
+        <translation>Exporte d’abord cette liste en M3U8 depuis foobar2000.</translation>
+    </message>
+    <message>
+        <source>Metadata unavailable: %1</source>
+        <translation>Métadonnées indisponibles : %1</translation>
+    </message>
+    <message>
+        <source>File missing: %1</source>
+        <translation>Fichier introuvable : %1</translation>
+    </message>
+    <message>
+        <source>No tracks could be read from this export.</source>
+        <translation>Aucune piste lisible dans cet export.</translation>
+    </message>
+    <message>
+        <source>%1 — %L2 track entries</source>
+        <translation>%1 — %L2 entrées</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>New playlists created: %L1</source>
+        <translation>Nouvelles listes créées : %L1</translation>
+    </message>
+    <message>
+        <source>The imported playlists were moved to the removed playlists list.</source>
+        <translation>Les listes importées ont été déplacées dans les listes supprimées.</translation>
+    </message>
+</context>
+<context>
+    <name>Fooyin::OutputTestDialog</name>
+    <message>
+        <source>Test opening</source>
+        <translation>Tester l’ouverture</translation>
+    </message>
+    <message>
+        <source>Play a quiet test tone</source>
+        <translation>Jouer un signal de test à faible niveau</translation>
+    </message>
+    <message>
+        <source>Test audio output</source>
+        <translation>Tester la sortie audio</translation>
+    </message>
+    <message>
+        <source>16-bit PCM</source>
+        <translation>PCM 16 bits</translation>
+    </message>
+    <message>
+        <source>24-bit PCM</source>
+        <translation>PCM 24 bits</translation>
+    </message>
+    <message>
+        <source>32-bit PCM</source>
+        <translation>PCM 32 bits</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>Sortie</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Fréquence d’échantillonnage</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>Canaux</translation>
+    </message>
+    <message>
+        <source>Sample format</source>
+        <translation>Format d’échantillon</translation>
+    </message>
+    <message>
+        <source>Stop playback to release the selected output before testing it.</source>
+        <translation>Arrête la lecture pour libérer la sortie avant de la tester.</translation>
+    </message>
+    <message>
+        <source>The selected backend is unavailable.</source>
+        <translation>Le module de sortie sélectionné est indisponible.</translation>
+    </message>
+    <message>
+        <source>Testing…</source>
+        <translation>Test en cours…</translation>
+    </message>
+    <message>
+        <source>Could not open this output.</source>
+        <translation>Impossible d’ouvrir cette sortie.</translation>
+    </message>
+    <message>
+        <source>Requested: %L1 Hz · %2 bits · %3 channels</source>
+        <translation>Demandé : %L1 Hz · %2 bits · %3 canaux</translation>
+    </message>
+    <message>
+        <source>Opened: %1</source>
+        <translation>Ouvert : %1</translation>
+    </message>
+    <message>
+        <source>Exact transport reported by the backend</source>
+        <translation>Transport exact annoncé par le module de sortie</translation>
+    </message>
+    <message>
+        <source>Exact transport is unconfirmed</source>
+        <translation>Le transport exact reste à confirmer</translation>
+    </message>
+    <message>
+        <source>Native format: %1</source>
+        <translation>Format natif : %1</translation>
+    </message>
+    <message>
+        <source>The device opened, but the test tone did not complete.</source>
+        <translation>Le périphérique s’est ouvert. La lecture du signal de test est incomplète.</translation>
+    </message>
+</context>
+<context>
+    <name>Fooyin::PcmComparisonDialog</name>
+    <message>
+        <source>Could not decode track %1.</source>
+        <translation>Impossible de décoder la piste %1.</translation>
+    </message>
+    <message>
+        <source>Sample rate or channel layout differs between the two tracks.</source>
+        <translation>La fréquence ou la disposition des canaux diffère entre les deux pistes.</translation>
+    </message>
+    <message>
+        <source>Could not read the decoded PCM.</source>
+        <translation>Impossible de lire le PCM décodé.</translation>
+    </message>
+    <message>
+        <source>A track contains non-finite samples.</source>
+        <translation>Une piste contient des échantillons non finis.</translation>
+    </message>
+    <message>
+        <source>Listen to A</source>
+        <translation>Écouter A</translation>
+    </message>
+    <message>
+        <source>Listen to B</source>
+        <translation>Écouter B</translation>
+    </message>
+    <message>
+        <source>Listen to X</source>
+        <translation>Écouter X</translation>
+    </message>
+    <message>
+        <source>X is A</source>
+        <translation>X est A</translation>
+    </message>
+    <message>
+        <source>X is B</source>
+        <translation>X est B</translation>
+    </message>
+    <message>
+        <source>PCM comparison and ABX</source>
+        <translation>Comparaison PCM et ABX</translation>
+    </message>
+    <message>
+        <source>Decoding and comparing PCM…</source>
+        <translation>Décodage et comparaison PCM…</translation>
+    </message>
+    <message>
+        <source>The selected output could not play the excerpt. Check the output settings.</source>
+        <translation>La sortie sélectionnée n’a pas pu lire l’extrait. Vérifie ses réglages.</translation>
+    </message>
+    <message>
+        <source>%L1 Hz · %2 channels</source>
+        <translation>%L1 Hz · %2 canaux</translation>
+    </message>
+    <message>
+        <source>Frames in A: %L1 · Frames in B: %L2</source>
+        <translation>Trames dans A : %L1 · Trames dans B : %L2</translation>
+    </message>
+    <message>
+        <source>First difference at frame %L1 (counting from zero).</source>
+        <translation>Première différence à la trame %L1 (numérotation à partir de zéro).</translation>
+    </message>
+    <message>
+        <source>Maximum sample difference: %1</source>
+        <translation>Écart maximal des échantillons : %1</translation>
+    </message>
+    <message>
+        <source>The decoded samples are identical.</source>
+        <translation>Les échantillons décodés sont identiques.</translation>
+    </message>
+    <message>
+        <source>ABX uses the same opening excerpt and gain for both sources. Identify X in %1 trials.</source>
+        <translation>Le test ABX utilise le début des deux pistes et applique le même gain. Identifie X sur %1 essais.</translation>
+    </message>
+    <message>
+        <source>Stop playback before listening to the ABX excerpts.</source>
+        <translation>Arrête la lecture avant d’écouter les extraits ABX.</translation>
+    </message>
+    <message>
+        <source>Trial %1. X was %2. Your answer was %3.</source>
+        <translation>Essai %1. X était %2. Ta réponse était %3.</translation>
+    </message>
+    <message>
+        <source>%1 of %2 correct. Probability of at least this score by chance: %L3%.</source>
+        <translation>%1 bonnes réponses sur %2. Probabilité d’obtenir au moins ce score par hasard : %L3 %.</translation>
+    </message>
+    <message>
+        <source>Trial %1 of %2. Listen to the new X before answering.</source>
+        <translation>Essai %1 sur %2. Écoute le nouveau X avant de répondre.</translation>
+    </message>
+</context>
+<context>
+    <name>PortableProfile</name>
+    <message>
+        <source>Portable profile</source>
+        <translation>Profil portable</translation>
+    </message>
+    <message>
+        <source>Could not save the pending profile.</source>
+        <translation>Impossible d’enregistrer le profil en attente.</translation>
+    </message>
+    <message>
+        <source>The profile is ready. Restart loobar2000 to apply it.</source>
+        <translation>Le profil est prêt. Redémarre loobar2000 pour l’appliquer.</translation>
+    </message>
+    <message>
+        <source>The pending profile could not be validated or backed up.</source>
+        <translation>Le profil en attente n’a pas pu être validé ou sauvegardé.</translation>
+    </message>
+    <message>
+        <source>Import failed. The previous profile was restored.</source>
+        <translation>Échec de l’import. Le profil précédent a été restauré.</translation>
+    </message>
+    <message>
+        <source>Import failed. The recovery copy is kept for the next startup.</source>
+        <translation>Échec de l’import. La copie de secours est conservée pour le prochain démarrage.</translation>
+    </message>
+    <message>
+        <source>Export portable profile</source>
+        <translation>Exporter un profil portable</translation>
+    </message>
+    <message>
+        <source>loobar2000 profiles (*.loobarprofile)</source>
+        <translation>Profils loobar2000 (*.loobarprofile)</translation>
+    </message>
+    <message>
+        <source>Could not export the profile.</source>
+        <translation>Impossible d’exporter le profil.</translation>
+    </message>
+    <message>
+        <source>Import portable profile</source>
+        <translation>Importer un profil portable</translation>
+    </message>
+    <message>
+        <source>This profile is invalid or uses an unsupported version.</source>
+        <translation>Ce profil est invalide ou utilise une version incompatible.</translation>
+    </message>
+    <message>
+        <source>Keep current output</source>
+        <translation>Garder la sortie actuelle</translation>
+    </message>
+    <message>
+        <source>Match the audio output</source>
+        <translation>Associer une sortie audio</translation>
+    </message>
+    <message>
+        <source>Output in the saved profile: %1</source>
+        <translation>Sortie dans le profil enregistré : %1</translation>
+    </message>
+    <message>
+        <source>Apply %1 settings and %2 layouts after restarting? A recovery copy will be saved.</source>
+        <translation>Appliquer %1 réglages et %2 dispositions au redémarrage ? Une copie de secours sera sauvegardée.</translation>
+    </message>
+    <message>
+        <source>There is no profile backup to restore.</source>
+        <translation>Aucune sauvegarde de profil à restaurer.</translation>
+    </message>
+    <message>
+        <source>Restore the previous profile after restarting?</source>
+        <translation>Restaurer le profil précédent au redémarrage ?</translation>
+    </message>
+</context>
+<context>
+    <name>PcmLevel</name>
+    <message>
+        <source>PCM Gain</source>
+        <translation>Gain PCM</translation>
     </message>
 </context>
 </TS>

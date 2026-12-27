@@ -927,6 +927,7 @@ target_link_libraries(
     PRIVATE #
         Fooyin::CorePrivate
         Qt::Svg
+        ZLIB::ZLIB
     PUBLIC #
         Fooyin::Core
         Fooyin::Utils

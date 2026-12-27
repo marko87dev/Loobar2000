@@ -12,6 +12,7 @@
 #include <utils/fypaths.h>
 
 #include <QCoreApplication>
+#include <QDataStream>
 #include <QDir>
 #include <QFileDialog>
 #include <QInputDialog>
@@ -19,6 +20,9 @@
 #include <QJsonObject>
 #include <QMessageBox>
 #include <QSaveFile>
+#include <QtEndian>
+
+#include <zlib.h>
 
 using namespace Qt::StringLiterals;
 
@@ -63,6 +67,70 @@ bool allowedKey(const QString& key)
         || key.startsWith(u"GlobalShortcuts/") || key.startsWith(u"GlobalShortcutTargets/");
 }
 
+bool skipValue(QDataStream& stream)
+{
+    quint32 length = 0;
+    stream >> length;
+    return stream.status() == QDataStream::Ok
+        && (length == 0xffffffffU
+            || (length <= stream.device()->bytesAvailable()
+                && stream.skipRawData(static_cast<int>(length)) == static_cast<int>(length)));
+}
+
+bool validDspData(const QByteArray& data, bool presets)
+{
+    if(data.isEmpty()) {
+        return true;
+    }
+    if(data.size() < 5) {
+        return false;
+    }
+    const auto length = qFromBigEndian<quint32>(data.constData());
+    if(length < 4 || length > 4 * 1024 * 1024) {
+        return false;
+    }
+    QByteArray bytes(length, Qt::Uninitialized);
+    uLongf decodedLength = length;
+    if(uncompress(reinterpret_cast<Bytef*>(bytes.data()), &decodedLength,
+                  reinterpret_cast<const Bytef*>(data.constData() + 4), static_cast<uLong>(data.size() - 4))
+           != Z_OK
+       || decodedLength != length) {
+        return false;
+    }
+    QDataStream stream{bytes};
+    stream.setVersion(QDataStream::Qt_6_0);
+    const auto readChain = [&stream, presets]() {
+        for(int scope = 0; scope < 2; ++scope) {
+            quint32 count = 0;
+            stream >> count;
+            if(count > stream.device()->bytesAvailable() / (presets ? 22 : 18)) {
+                return false;
+            }
+            for(quint32 index = 0; index < count; ++index) {
+                if(!skipValue(stream) || (presets && !skipValue(stream)) || stream.skipRawData(10) != 10
+                   || !skipValue(stream)) {
+                    return false;
+                }
+            }
+        }
+        return stream.status() == QDataStream::Ok;
+    };
+    quint32 first = 0;
+    stream >> first;
+    if(!presets) {
+        return first == 1 && readChain() && stream.atEnd();
+    }
+    if(first > stream.device()->bytesAvailable() / 20) {
+        return false;
+    }
+    for(quint32 index = 0; index < first; ++index) {
+        if(stream.skipRawData(8) != 8 || !skipValue(stream) || !readChain()) {
+            return false;
+        }
+    }
+    return stream.status() == QDataStream::Ok && stream.atEnd();
+}
+
 QJsonValue encode(const QString& key, const QVariant& value)
 {
     if(!value.isValid()) {
@@ -86,7 +154,9 @@ QVariant decode(const QString& key, const QJsonValue& value)
     if(key == u"DSP/ActiveChain" || key == u"DSP/ChainPresets") {
         const auto bytes
             = QByteArray::fromBase64Encoding(value.toString().toLatin1(), QByteArray::AbortOnBase64DecodingErrors);
-        return value.isString() && bytes ? QVariant{bytes.decoded} : QVariant{};
+        return value.isString() && bytes && validDspData(bytes.decoded, key == u"DSP/ChainPresets")
+                 ? QVariant{bytes.decoded}
+                 : QVariant{};
     }
     return value.toVariant();
 }
