@@ -13,7 +13,7 @@ endif()
 
 project(
     loobar2000
-    VERSION 0.4
+    VERSION 0.5
     DESCRIPTION "A customisable music player"
     HOMEPAGE_URL "https://www.fooyin.org"
     LANGUAGES CXX

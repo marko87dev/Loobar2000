@@ -1,6 +1,6 @@
 # Maintainer: marko8787dev
 pkgname=loobar2000
-pkgver=0.4
+pkgver=0.5
 pkgrel=1
 pkgdesc='Customisable Hi-Fi music player'
 arch=('x86_64')

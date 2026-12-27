@@ -12,7 +12,7 @@ Créer un lecteur Hi-Fi natif et extensible avec la profondeur fonctionnelle et 
 - La [release 0.3](https://github.com/marko87dev/Loobar2000/releases/tag/v0.3) introduit Contour. Les paquets Windows, Linux et Arch ont été recompilés et vérifiés. La validation macOS ARM64 reste ouverte. Voir la [validation 0.3](docs/loobar2000/VALIDATION.md#livraison-03).
 - Sur le dépôt loobar2000, la matrice **Build** se lance à la demande. Le contrôle Clang-format reste automatique pour les modifications du code ou de sa configuration et les workflows dédiés Windows et macOS restent accessibles.
 - La [release 0.2](https://github.com/marko87dev/Loobar2000/releases/tag/v0.2) regroupe l’installateur et le portable Windows, l’AppImage Linux, le paquet Ubuntu et le paquet natif Arch Linux. Le workflow amont de remplacement automatique des fichiers de release est limité au dépôt Fooyin.
-- Créateur de loobar2000 : marko8787dev. Version du projet : `0.4`.
+- Créateur de loobar2000 : marko8787dev. Version du projet : `0.5` en cours de qualification. Dernière version publiée : `0.4`.
 - Base : Fooyin `v0.16.2`, commit `c7596b2ac1f511df8411b7d7026e2582b455732d`. Conserver l'historique, les crédits et les en-têtes existants. Voir [COPYING](COPYING) et les notices par fichier.
 - Référence initiale de parité : foobar2000 2.26.5 sur Windows et macOS, options et composants versionnés séparément.
 - Cibles de livraison confirmées : Linux x86-64, Windows x86-64, macOS Apple Silicon ARM64. Les configurations Linux ARM64 et Windows ARM64 sont des acquis amont à préserver lorsqu'elles ne ralentissent pas le périmètre. Mobile, Apple TV et Mac Intel sont hors du premier cycle desktop.
