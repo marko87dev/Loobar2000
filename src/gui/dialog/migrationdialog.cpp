@@ -51,6 +51,7 @@ public:
 
 private:
     void preview();
+    Q_INVOKABLE void previewFiles(const QStringList& paths);
     void showPreview();
     void import();
     void undo();
@@ -198,8 +199,12 @@ QStringList MigrationDialog::unsupportedFunctions() const
 
 void MigrationDialog::preview()
 {
-    const auto paths = QFileDialog::getOpenFileNames(this, windowTitle(), {},
-                                                     tr("Playlist exports (*.m3u *.m3u8 *.pls *.cue *.fpl)"));
+    previewFiles(QFileDialog::getOpenFileNames(this, windowTitle(), {},
+                                               tr("Playlist exports (*.m3u *.m3u8 *.pls *.cue *.fpl)")));
+}
+
+void MigrationDialog::previewFiles(const QStringList& paths)
+{
     if(paths.empty()) {
         return;
     }

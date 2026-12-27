@@ -5,6 +5,8 @@
 #include <core/engine/audioconverter.h>
 #include <core/engine/enginecontroller.h>
 
+#include <QApplication>
+#include <QClipboard>
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QDialog>
@@ -96,9 +98,12 @@ OutputTestDialog::OutputTestDialog(EngineController* engine, QString backend, QS
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
     buttons->addButton(m_open, QDialogButtonBox::ActionRole);
     buttons->addButton(m_tone, QDialogButtonBox::ActionRole);
+    auto* copy = buttons->addButton(tr("Copy test report"), QDialogButtonBox::ActionRole);
     layout->addRow(buttons);
     connect(m_open, &QPushButton::clicked, this, [this]() { startTest(false); });
     connect(m_tone, &QPushButton::clicked, this, [this]() { startTest(true); });
+    connect(copy, &QPushButton::clicked, this,
+            [this]() { QApplication::clipboard()->setText(m_backend + u'\n' + m_result->toPlainText()); });
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::close);
     connect(&m_watcher, &QFutureWatcher<Result>::finished, this, [this]() { showResult(m_watcher.result()); });
 }

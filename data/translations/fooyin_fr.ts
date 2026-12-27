@@ -37887,6 +37887,10 @@ Les cotes intermédiaires sont arrondies à une, deux, trois, quatre ou cinq ét
 <context>
     <name>Fooyin::OutputTestDialog</name>
     <message>
+        <source>Copy test report</source>
+        <translation>Copier le rapport de test</translation>
+    </message>
+    <message>
         <source>Test opening</source>
         <translation>Tester l’ouverture</translation>
     </message>
