@@ -2,6 +2,8 @@
 
 #include "migrationdialog.h"
 
+#include "internalguisettings.h"
+
 #include <core/application.h>
 #include <core/engine/audioloader.h>
 #include <core/playlist/playlisthandler.h>
@@ -9,6 +11,7 @@
 #include <core/playlist/playlistparser.h>
 #include <core/scripting/scriptregistry.h>
 #include <core/scripting/scripttypes.h>
+#include <utils/settings/settingsmanager.h>
 
 #include <QBuffer>
 #include <QDialog>
@@ -129,6 +132,8 @@ MigrationDialog::MigrationDialog(Application* core, QWidget* parent)
     layout->addRow(tr("Old path prefix"), m_oldRoot);
     layout->addRow(tr("New path prefix"), m_newRoot);
     layout->addRow(tr("Title Formatting"), m_script);
+    auto* useTitle = new QPushButton(tr("Use script for the window title"), this);
+    layout->addRow(useTitle);
     layout->addRow(m_preview);
     layout->addRow(m_report);
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
@@ -138,6 +143,14 @@ MigrationDialog::MigrationDialog(Application* core, QWidget* parent)
     connect(m_preview, &QPushButton::clicked, this, &MigrationDialog::preview);
     connect(m_apply, &QPushButton::clicked, this, &MigrationDialog::import);
     connect(m_undo, &QPushButton::clicked, this, &MigrationDialog::undo);
+    useTitle->setEnabled(false);
+    connect(m_script, &QPlainTextEdit::textChanged, this, [this, useTitle]() {
+        useTitle->setEnabled(!m_script->toPlainText().trimmed().isEmpty() && unsupportedFunctions().isEmpty());
+    });
+    connect(useTitle, &QPushButton::clicked, this, [this]() {
+        m_core->settingsManager()->set<Settings::Gui::Internal::WindowTitleTrackScript>(m_script->toPlainText());
+        m_report->appendPlainText(tr("The script is now used for the window title."));
+    });
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::close);
     connect(&m_pending, &QFutureWatcher<std::vector<ImportedPlaylist>>::finished, this, &MigrationDialog::showPreview);
     for(auto* field : {m_oldRoot, m_newRoot}) {
@@ -145,7 +158,10 @@ MigrationDialog::MigrationDialog(Application* core, QWidget* parent)
     }
     connect(m_script, &QPlainTextEdit::textChanged, this, [this]() {
         if(!m_pending.isRunning() && m_plan.empty()) {
-            m_report->setPlainText(unsupportedFunctions().join(u'\n'));
+            const auto problems = unsupportedFunctions();
+            m_report->setPlainText(problems.empty() && !m_script->toPlainText().isEmpty()
+                                       ? tr("All function names in the script were recognised.")
+                                       : problems.join(u'\n'));
         }
     });
 }
@@ -174,7 +190,7 @@ QStringList MigrationDialog::unsupportedFunctions() const
     if(!names.empty()) {
         return {tr("Unrecognised functions: %1").arg(names.join(u", "_s))};
     }
-    return script.isEmpty() ? QStringList{} : QStringList{tr("All function names in the script were recognised.")};
+    return {};
 }
 
 void MigrationDialog::preview()
@@ -225,12 +241,15 @@ void MigrationDialog::preview()
                     QBuffer input{&content};
                     input.open(QIODevice::ReadOnly);
                     PlaylistParser::ReadPlaylistEntry reader;
-                    reader.readTrack = [this, &reader, &entry, &audio](const Track& original) {
+                    reader.readTrack = [this, &reader, &entry, &audio, &oldRoot, &newRoot](const Track& original) {
                         if(m_cancelled.load()) {
                             reader.cancel = true;
                             return original;
                         }
                         auto track = original;
+                        if(!track.isRemote()) {
+                            track.setFilePath(mappedPath(track.filepath(), oldRoot, newRoot));
+                        }
                         if(!track.isRemote() && QFileInfo::exists(track.filepath())) {
                             if(!audio->readTrackMetadata(track)) {
                                 entry.problems.push_back(tr("Metadata unavailable: %1").arg(track.filepath()));

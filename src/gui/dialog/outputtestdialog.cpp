@@ -159,6 +159,9 @@ void OutputTestDialog::startTest(bool playTone)
                               m_channels->value()};
     m_open->setEnabled(false);
     m_tone->setEnabled(false);
+    m_rate->setEnabled(false);
+    m_channels->setEnabled(false);
+    m_format->setEnabled(false);
     m_result->setPlainText(tr("Testing…"));
     m_watcher.setFuture(QtConcurrent::run(&OutputTestDialog::probe, std::move(create), m_device, request, playTone));
 }
@@ -167,6 +170,9 @@ void OutputTestDialog::showResult(const Result& result)
 {
     m_open->setEnabled(true);
     m_tone->setEnabled(true);
+    m_rate->setEnabled(true);
+    m_channels->setEnabled(true);
+    m_format->setEnabled(true);
     if(!result.format.isValid()) {
         m_result->setPlainText(result.error.isEmpty() ? tr("Could not open this output.") : result.error);
         return;

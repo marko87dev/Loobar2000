@@ -2,6 +2,8 @@
 
 #include <gui/portableprofile.h>
 
+#include "internalguisettings.h"
+
 #include <core/coresettings.h>
 #include <core/engine/enginecontroller.h>
 #include <gui/guipaths.h>
@@ -54,6 +56,8 @@ bool allowedKey(const QString& key)
         u"Engine/GaplessPlayback"_s,
         u"DSP/ActiveChain"_s,
         u"DSP/ActivePreset"_s,
+        u"DSP/ChainPresets"_s,
+        u"Interface/WindowTitleTrackScript"_s,
     };
     return keys.contains(key) || key.startsWith(u"KeyboardShortcuts/") || key.startsWith(u"KeyboardShortcutTargets/")
         || key.startsWith(u"GlobalShortcuts/") || key.startsWith(u"GlobalShortcutTargets/");
@@ -67,7 +71,7 @@ QJsonValue encode(const QString& key, const QVariant& value)
     if(key == u"Theme/CustomTheme") {
         return QJsonDocument::fromJson(FyThemeFile::toJson(value.value<FyTheme>())).object();
     }
-    if(key == u"DSP/ActiveChain") {
+    if(key == u"DSP/ActiveChain" || key == u"DSP/ChainPresets") {
         return QString::fromLatin1(value.toByteArray().toBase64());
     }
     return QJsonValue::fromVariant(value);
@@ -79,7 +83,7 @@ QVariant decode(const QString& key, const QJsonValue& value)
         const auto theme = FyThemeFile::fromJson(QJsonDocument{value.toObject()}.toJson());
         return theme ? QVariant::fromValue(*theme) : QVariant{};
     }
-    if(key == u"DSP/ActiveChain") {
+    if(key == u"DSP/ActiveChain" || key == u"DSP/ChainPresets") {
         const auto bytes
             = QByteArray::fromBase64Encoding(value.toString().toLatin1(), QByteArray::AbortOnBase64DecodingErrors);
         return value.isString() && bytes ? QVariant{bytes.decoded} : QVariant{};
@@ -122,7 +126,8 @@ QJsonObject readProfile(const QString& path, bool internal)
     const auto layouts = profile.value(u"layouts"_s).toObject();
     for(auto it = layouts.begin(); it != layouts.end(); ++it) {
         if(!safeLayoutName(it.key())
-           || ((!it.value().isNull() || !internal) && !FyLayout{it.value().toObject()}.isValid())) {
+           || ((!it.value().isNull() || !internal)
+               && !FyLayout{QJsonDocument{it.value().toObject()}.toJson()}.isValid())) {
             return {};
         }
     }
@@ -153,7 +158,7 @@ QJsonObject snapshot(const QJsonObject& targets = {})
         QFile layout{directory.filePath(name)};
         if(layout.open(QIODevice::ReadOnly) && layout.size() <= MaxProfileSize) {
             const auto value = QJsonDocument::fromJson(layout.readAll()).object();
-            if(FyLayout{value}.isValid()) {
+            if(FyLayout{QJsonDocument{value}.toJson()}.isValid()) {
                 layouts.insert(name, value);
                 continue;
             }
@@ -217,6 +222,7 @@ void applyScheduledProfile()
     if(!QFileInfo::exists(path)) {
         return;
     }
+    qRegisterMetaType<FyTheme>("FyTheme");
     const auto pending = readProfile(path, true);
     auto recoveryPath  = Utils::configPath() + u"/profile-transaction.json"_s;
     auto original      = readProfile(recoveryPath, true);

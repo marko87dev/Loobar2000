@@ -22,6 +22,7 @@ set(FOOYIN_KNOWN_PLUGINS
     mpg123
     notify
     opus
+    pcmlevel
     oscilloscope
     nowplaying
     openmpt
@@ -62,6 +63,7 @@ set(FOOYIN_DEFAULT_PLUGINS
     lyrics
     mpg123
     opus
+    pcmlevel
     oscilloscope
     openmpt
     pipewire

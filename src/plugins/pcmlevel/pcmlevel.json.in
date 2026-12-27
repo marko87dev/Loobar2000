@@ -1,0 +1,9 @@
+{
+    "Name": "PCM Gain",
+    "Version": "${FOOYIN_VERSION}",
+    "Author": "marko8787dev",
+    "Category": "Audio.DSP",
+    "Description": "Adjusts PCM gain in decibels",
+    "DescriptionFr": "Ajuste le gain PCM en décibels",
+    "Url": "https://github.com/marko87dev/Loobar2000"
+}
