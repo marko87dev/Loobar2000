@@ -376,6 +376,11 @@ void GuiApplication::startup()
 void GuiApplication::shutdown()
 {
     qApp->removeEventFilter(this);
+    auto dialogs = m_mainWindow->findChildren<QDialog*>();
+    dialogs.removeIf([](const QDialog* dialog) { return !dialog->property("loobarDiagnosticDialog").toBool(); });
+    for(auto* dialog : dialogs) {
+        delete dialog;
+    }
 
     FyStateSettings stateSettings;
     m_logWidget->saveState(stateSettings);

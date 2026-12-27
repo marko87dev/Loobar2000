@@ -73,6 +73,7 @@ OutputTestDialog::OutputTestDialog(EngineController* engine, QString backend, QS
     , m_result{new QPlainTextEdit(this)}
 {
     setWindowTitle(tr("Test audio output"));
+    setProperty("loobarDiagnosticDialog", true);
     setAttribute(Qt::WA_DeleteOnClose);
     resize(530, 320);
     m_rate->setRange(8000, 768000);
@@ -104,7 +105,9 @@ OutputTestDialog::OutputTestDialog(EngineController* engine, QString backend, QS
 
 OutputTestDialog::~OutputTestDialog()
 {
-    m_watcher.waitForFinished();
+    if(m_watcher.isRunning()) {
+        m_watcher.waitForFinished();
+    }
 }
 
 OutputTestDialog::Result OutputTestDialog::probe(const OutputCreator& create, const QString& device,

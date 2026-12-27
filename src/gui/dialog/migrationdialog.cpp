@@ -120,6 +120,7 @@ MigrationDialog::MigrationDialog(Application* core, QWidget* parent)
     , m_undo{new QPushButton(tr("Undo this import"), this)}
 {
     setWindowTitle(tr("Import from foobar2000"));
+    setProperty("loobarDiagnosticDialog", true);
     setAttribute(Qt::WA_DeleteOnClose);
     resize(710, 490);
     m_script->setPlaceholderText(tr("Paste a Title Formatting script to check its functions."));
@@ -169,7 +170,9 @@ MigrationDialog::MigrationDialog(Application* core, QWidget* parent)
 MigrationDialog::~MigrationDialog()
 {
     m_cancelled.store(true);
-    m_pending.waitForFinished();
+    if(m_pending.isRunning()) {
+        m_pending.waitForFinished();
+    }
 }
 
 QStringList MigrationDialog::unsupportedFunctions() const

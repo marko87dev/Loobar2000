@@ -232,6 +232,7 @@ PcmComparisonDialog::PcmComparisonDialog(std::shared_ptr<AudioLoader> loader, co
                  new QPushButton(tr("X is B"), this)}
 {
     setWindowTitle(tr("PCM comparison and ABX"));
+    setProperty("loobarDiagnosticDialog", true);
     setWindowModality(Qt::WindowModal);
     setAttribute(Qt::WA_DeleteOnClose);
     resize(620, 360);
@@ -279,8 +280,12 @@ PcmComparisonDialog::PcmComparisonDialog(std::shared_ptr<AudioLoader> loader, co
 PcmComparisonDialog::~PcmComparisonDialog()
 {
     m_cancelled.store(true);
-    m_comparing.waitForFinished();
-    m_listening.waitForFinished();
+    if(m_comparing.isRunning()) {
+        m_comparing.waitForFinished();
+    }
+    if(m_listening.isRunning()) {
+        m_listening.waitForFinished();
+    }
 }
 
 void PcmComparisonDialog::showComparison()
