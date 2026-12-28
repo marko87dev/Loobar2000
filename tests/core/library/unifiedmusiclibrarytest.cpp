@@ -580,8 +580,28 @@ TEST_F(StatisticsKeyMigrationTest, ExistingEmptyDestinationParticipatesInLovedMe
 TEST_F(StatisticsKeyMigrationTest, StatisticsQueryFailureKeepsOriginalTrack)
 {
     const DbConnectionProvider dbProvider{context().dbPool};
-    DbQuery rename{dbProvider.db(), u"ALTER TABLE TrackStats RENAME TO UnavailableTrackStats"_s};
-    ASSERT_TRUE(rename.exec()) << rename.lastError().text().toStdString();
+    const auto execute = [&dbProvider](const QString& sql) {
+        DbQuery query{dbProvider.db(), sql};
+        return query.exec() ? testing::AssertionSuccess()
+                            : testing::AssertionFailure() << query.lastError().text().toStdString();
+    };
+    QString originalView;
+    {
+        DbQuery definition{dbProvider.db(),
+                           u"SELECT sql FROM sqlite_master WHERE type = 'view' AND name = 'TracksView'"_s};
+        ASSERT_TRUE(definition.exec()) << definition.lastError().text().toStdString();
+        ASSERT_TRUE(definition.next());
+        originalView = definition.value(0).toString();
+    }
+
+    // Keep the view readable while hiding the real table name from the migration query.
+    // SQLite builds differ in whether ALTER TABLE updates references in views.
+    ASSERT_TRUE(execute(u"DROP VIEW TracksView"_s));
+    ASSERT_TRUE(execute(u"ALTER TABLE TrackStats RENAME TO UnavailableTrackStats"_s));
+    auto readableView = originalView;
+    readableView.replace(u"TrackStats"_s, u"UnavailableTrackStats"_s);
+    ASSERT_NE(readableView, originalView);
+    ASSERT_TRUE(execute(readableView));
 
     DbQuery readable{dbProvider.db(), u"SELECT StatisticsKey FROM TracksView WHERE TrackID = :id"_s};
     readable.bindValue(u":id"_s, m_originalTrack.id());
@@ -594,8 +614,9 @@ TEST_F(StatisticsKeyMigrationTest, StatisticsQueryFailureKeepsOriginalTrack)
     ASSERT_TRUE(waitForCondition([&]() { return write.finished.isFinished(); }));
     EXPECT_EQ(write.finished.result().failed, 1);
 
-    DbQuery restore{dbProvider.db(), u"ALTER TABLE UnavailableTrackStats RENAME TO TrackStats"_s};
-    ASSERT_TRUE(restore.exec()) << restore.lastError().text().toStdString();
+    ASSERT_TRUE(execute(u"DROP VIEW TracksView"_s));
+    ASSERT_TRUE(execute(u"ALTER TABLE UnavailableTrackStats RENAME TO TrackStats"_s));
+    ASSERT_TRUE(execute(originalView));
     DbQuery stored{dbProvider.db(), u"SELECT Title, StatisticsKey FROM Tracks WHERE TrackID = :id"_s};
     stored.bindValue(u":id"_s, m_originalTrack.id());
     ASSERT_TRUE(stored.exec()) << stored.lastError().text().toStdString();
